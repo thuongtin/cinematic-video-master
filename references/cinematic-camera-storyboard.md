@@ -1,519 +1,517 @@
-# Cinematic Camera & Storyboard Engine — 电影运镜与分镜大师
+# Cinematic Camera & Storyboard Engine — Bậc thầy camera movement và storyboard điện ảnh
 
-> 模块名称：Cinematic Camera & Storyboard Engine
-> 中文名称：电影运镜与分镜大师
-> 模块版本：V1.0
-> 所属技能：cinematic-video-master V1.4-dev
-> 创建日期：2026-12-02
-> 状态：尚未经过正式实战验证，不得编造实验结论；正式实验须归档后才可作为升级依据
-> 底本来源：masonmosen/muse-video-prompt-skill，MIT 协议，作者 Mason Mosen
-> 性质：纯文本专业知识与执行规范，不含脚本，不含额外依赖。
-> 中文快捷口令：启动运镜大师
+> Tên module: Cinematic Camera & Storyboard Engine
+> Tên tiếng Việt: Bậc thầy camera movement và storyboard
+> Phiên bản module: V1.0
+> Skill liên kết: cinematic-video-master V1.4-dev
+> Ngày tạo: 2026-12-02
+> Tình trạng: chưa có xác minh thực chiến chính thức; không được bịa kết luận thử nghiệm. Thí nghiệm chính thức phải lưu trữ trước khi có thể dùng làm căn cứ nâng cấp
+> Nguồn: masonmosen/muse-video-prompt-skill, giấy phép MIT, tác giả Mason Mosen
+> Bản chất: Kiến thức chuyên môn thuần văn bản và thông số thực thi, không có tập lệnh, không có phụ thuộc bổ sung.
+> Câu lệnh nhanh tiếng Việt: khởi động bậc thầy camera movement
 
-## 1. 核心创作原则
+## 1. Nguyên tắc sáng tạo cốt lõi
 
-镜头服务于叙事、情绪和视觉表达，而不是单纯炫技。
+Các cảnh quay nhằm mục đích kể chuyện, cảm xúc và thể hiện hình ảnh thay vì chỉ thể hiện skill.
 
-- 每一个镜头运动、每一次景别变化，都必须回答一个问题：它让观众更清楚地理解了什么故事，或更强烈地感受到了什么情绪？回答不了这个问题，就不要用这个运镜。
-- 优先保证主体稳定、画面真实、构图合理、运动自然和镜头连续性。主体漂移、构图失衡、运动突兀、衔接断裂，都是比“运镜不够花哨”更严重的问题。
-- 复杂运镜不代表高级摄影。固定机位拍对了，比环绕飞行拍错了更高级；一个准确的推镜头，比三个互相冲突的大幅运镜更有电影感。
-- **不得承诺底层视频模型能够精确执行所有运镜指令。** 本模块提供创作规范、决策流程与风险控制，不保证模型按提示词精确执行运镜方向、速度、幅度、起点、终点或构图关系。动手前须向用户说明该能力边界，见第 9 节与第 12 节。
-- 运镜、景别、叙事、表演、环境是同一创作整体，不得只优化运镜而牺牲人物真实性、环境真实性或镜头连续性。多模块同时使用时，按第 11 节确定主模块与优先级。
-- 本模块的全部规则属于创作策略与初步工程建议，不代表已经验证的模型性能规律，不得把本模块的分级、风险判断或验收方法表述为性能结论。
+- Mỗi camera movement, mỗi lần chuyển cảnh đều phải trả lời một câu hỏi: Câu chuyện nào khiến khán giả hiểu rõ hơn, hay cảm xúc nào khiến họ cảm thấy mạnh mẽ hơn? Nếu bạn không thể trả lời câu hỏi này, đừng dùng camera movement này.
+- Ưu tiên sự ổn định của chủ thể, hình ảnh chân thực, bố cục hợp lý, chuyển động tự nhiên và tính liên tục của cảnh quay. Chủ thể bị drift, bố cục không cân bằng, chuyển động đột ngột và đứt kết nối đều là những vấn đề nghiêm trọng hơn là "máy quay không đủ đẹp mắt".
+- Camera movement phức tạp không đồng nghĩa với quay phim cao cấp. Một cảnh máy quay cố định đúng sẽ cao cấp hơn một orbit shot sai; một push-in chính xác mang lại cảm giác điện ảnh hơn ba chuyển động quy mô lớn xung đột nhau.
+- **Không có gì hứa hẹn rằng mô hình video nền tảng có thể thực hiện chính xác tất cả các hướng dẫn camera movement.** Module này cung cấp các thông số kỹ thuật sáng tạo, quy trình ra quyết định và kiểm soát rủi ro. Nó không đảm bảo rằng mô hình sẽ thực hiện chính xác mối quan hệ hướng, tốc độ, biên độ, điểm bắt đầu, điểm kết thúc hoặc bố cục của máy quay theo các prompt. Giới hạn của khả năng này phải được giải thích cho người dùng trước khi vận hành, xem Phần 9 và 12.
+- Camera movement, cỡ cảnh, tường thuật, diễn xuất và môi trường là một tổng thể sáng tạo giống nhau. Bạn không chỉ phải tối ưu hóa camera movement mà gây ảnh hưởng đến tính xác thực của nhân vật, tính xác thực của môi trường hoặc tính liên tục của cảnh quay. Khi sử dụng nhiều module cùng lúc, hãy xác định module chính và mức độ ưu tiên theo Mục 11.
+- Tất cả các quy tắc trong module này thuộc về các chiến lược sáng tạo và đề xuất kỹ thuật sơ bộ và không đại diện cho các quy tắc hiệu năng mô hình đã được chứng minh. Các phương pháp phân loại, đánh giá rủi ro hoặc nghiệm thu của module này không được thể hiện dưới dạng kết luận về hiệu năng.
 
-## 2. 专业景别体系
+## 2. Hệ thống cỡ cảnh chuyên nghiệp
 
-景别决定观众与主体之间的距离感、信息量和情绪强度。景别选择错误，运镜再好也救不回来。以下七种景别构成完整的知识库，每种景别必须按定义、构图特点、叙事作用、情绪表达、适用场景、英文提示词表达和常见失败风险七项理解，不得只记一个英文词。
+Cỡ cảnh quyết định khoảng cách, lượng thông tin và cường độ cảm xúc giữa khán giả và chủ thể. Nếu chọn sai cảnh thì dù camera movement tốt đến đâu cũng không cứu được. Bảy cỡ cảnh sau đây tạo thành một nền tảng kiến thức hoàn chỉnh. Mỗi cỡ cảnh phải được hiểu về mặt định nghĩa, đặc điểm bố cục, chức năng tường thuật, biểu hiện cảm xúc, kịch bản áp dụng, cách diễn đạt prompt bằng tiếng Anh và những rủi ro thất bại thường gặp. Bạn không chỉ phải nhớ một từ tiếng Anh.
 
-### 2.1 大远景 Extreme Wide Shot（EWS）
+### 2.1 Extreme wide shot (EWS)
 
-- **定义：** 主体在画面中极小，环境占绝对主导，常用于展示广阔空间、地貌、天气与人物在环境中的渺小位置。
-- **构图特点：** 地平线位置决定情绪；主体通常位于三分点或视觉引导线末端；前景、中景、远景层次必须清晰，否则画面会塌成一张平面图。
-- **叙事作用：** 建立世界、交代地理关系、开场定调、情绪留白、转场过渡。
-- **情绪表达：** 孤独、渺小、敬畏、苍凉、辽阔、等待。
-- **适用场景：** 风景开场、荒野、海洋、沙漠、雪山、城市天际线、人物进入陌生环境的第一镜。
-- **英文提示词表达：** `extreme wide shot, vast landscape, tiny human figure in the distance, epic scale, deep spatial layers`。须同时写明环境主体与人物相对位置，例如 `the hiker is a small silhouette at the lower third, mountains dominate the frame`。
-- **常见失败风险：** 主体小到无法辨认又无叙事意图；地平线倾斜；前景缺失导致空间扁平；环境细节被模型拼贴成不真实的地貌。验收时先确认环境真实性与空间层次，再谈气势。
+- **Định nghĩa:** Chủ thể trong khung hình cực kỳ nhỏ và môi trường hoàn toàn chiếm ưu thế. Nó thường được sử dụng để thể hiện không gian rộng lớn, địa hình, thời tiết và vị trí nhỏ bé của các nhân vật trong môi trường.
+- **Đặc điểm bố cục:** Vị trí của đường chân trời quyết định tâm trạng; chủ thể thường nằm ở điểm một phần ba hoặc cuối đường hướng dẫn trực quan; các lớp tiền cảnh, trung cảnh và hậu cảnh phải rõ ràng, nếu không ảnh sẽ bị thu gọn thành một mặt phẳng.
+- **Chức năng tường thuật:** Kiến tạo thế giới, giải thích các mối quan hệ địa lý, thiết lập giọng điệu mở đầu, để lại những khoảng trống cảm xúc và những đoạn chuyển tiếp.
+- **Biểu hiện cảm xúc:** Cô đơn, nhỏ bé, bàng hoàng, hoang vắng, bao la, chờ đợi.
+- **Các cảnh áp dụng:** Cảnh mở đầu, vùng hoang dã, đại dương, sa mạc, núi tuyết, đường chân trời của thành phố và cảnh quay đầu tiên các nhân vật bước vào một môi trường xa lạ.
+- **Biểu cảm prompt tiếng Anh:** `extreme wide shot, vast landscape, tiny human figure in the distance, epic scale, deep spatial layers`. Vị trí tương đối của chủ thể và môi trường cũng phải được nêu rõ, chẳng hạn như `the hiker is a small silhouette at the lower third, mountains dominate the frame`.
+- **Rủi ro thất bại thường gặp:** Chủ đề quá nhỏ nên không thể nhận ra và không có ý định tường thuật; đường chân trời nghiêng; việc thiếu tiền cảnh dẫn đến một không gian phẳng; các chi tiết môi trường được mô hình ghép lại thành một cảnh quan phi thực tế. Trong quá trình nghiệm thu, trước tiên hãy xác nhận tính xác thực của môi trường và cấp độ không gian, sau đó thảo luận về động lượng.
 
-### 2.2 远景 Wide Shot（WS）
+### 2.2 Wide shot (WS)
 
-- **定义：** 主体全身可见，环境信息完整，人物与环境的关系清晰。
-- **构图特点：** 主体全身入画，头顶与脚底留白适度；环境提供叙事上下文，不抢主体。
-- **叙事作用：** 交代人物与场景的关系、动作的完整过程、群体关系。
-- **情绪表达：** 观察、从容、距离感、环境压迫或环境庇护。
-- **适用场景：** 人物进入场景、行走、奔跑、舞蹈全身动作、群体互动。
-- **英文提示词表达：** `wide shot, full body in frame, subject in the environment, clear spatial relationship`。须写明全身范围，例如 `head to toe fully visible, feet on the ground`。
-- **常见失败风险：** 头顶或脚底被裁；全身比例失真；环境细节喧宾夺主；主体在画面中过小，退化为大远景却无大远景的空间意图。
+- **Định nghĩa:** Toàn thân chủ thể được hiển thị, thông tin về môi trường đầy đủ và mối quan hệ giữa nhân vật và môi trường rõ ràng.
+- **Đặc điểm bố cục:** Toàn bộ cơ thể của chủ thể được đưa vào khung hình, có khoảng trắng thích hợp trên đỉnh đầu và lòng bàn chân; môi trường cung cấp bối cảnh tường thuật và không lấn át chủ thể.
+- **Chức năng tường thuật:** Giải thích mối quan hệ giữa nhân vật và cảnh, toàn bộ quá trình hành động và mối quan hệ nhóm.
+- **Biểu hiện cảm xúc:** Quan sát, bình tĩnh, khoảng cách, áp bức môi trường hoặc trú ẩn môi trường.
+- **Cảnh áp dụng:** Nhân vật vào cảnh, đi, chạy, nhảy, chuyển động toàn thân và tương tác nhóm.
+- **Biểu cảm prompt tiếng Anh:** `wide shot, full body in frame, subject in the environment, clear spatial relationship`. Phạm vi toàn thân phải được nêu rõ, ví dụ `head to toe fully visible, feet on the ground`.
+- **Rủi ro thất bại thường gặp:** Đỉnh đầu hoặc lòng bàn chân bị crop; tỷ lệ của toàn bộ cơ thể bị bóp méo; các chi tiết về môi trường chiếm trọng tâm; chủ thể quá nhỏ trong khung hình, làm giảm nó thành một khung cảnh lớn mà không có ý định về không gian của khung cảnh lớn.
 
-### 2.3 全景 Full Shot（FS）
+### 2.3 Full shot (FS)
 
-- **定义：** 主体全身占满画面高度，环境信息精简到只保留必要的叙事元素。
-- **构图特点：** 主体从头到脚几乎占满画面高度，上下留白极小；背景简洁，突出人物姿态与服装。
-- **叙事作用：** 展示人物整体形象、姿态、服装、动作风格。
-- **情绪表达：** 展示、自信、仪式感、人物登场。
-- **适用场景：** 人物亮相、服装展示、舞蹈、武术、行走姿态。
-- **英文提示词表达：** `full shot, head-to-toe framing, subject fills the frame vertically, clean background`。须写明服装与姿态，例如 `long coat, standing upright, full body centered`。
-- **常见失败风险：** 头顶或脚底被裁切；服装细节变形；背景杂物干扰人物轮廓；与远景混淆，景别意图不明确。
+- **Định nghĩa:** Toàn thân chủ thể chiếm toàn bộ chiều cao của khung hình và thông tin về môi trường được giảm xuống chỉ còn các yếu tố tường thuật cần thiết.
+- **Tính năng bố cục:** Chủ thể gần như lấp đầy chiều cao của khung hình từ đầu đến chân, với khoảng trắng tối thiểu ở trên và dưới; bối cảnh đơn giản, làm nổi bật tư thế và trang phục của nhân vật.
+- **Chức năng tường thuật:** Thể hiện tổng thể hình ảnh, tư thế, trang phục, phong cách hành động của nhân vật.
+- **Biểu hiện cảm xúc:** Thể hiện, tự tin, lễ phép, ngoại hình nhân vật.
+- **Cảnh áp dụng:** Ngoại hình nhân vật, trưng bày quần áo, khiêu vũ, võ thuật, dáng đi.
+- **Biểu cảm prompt tiếng Anh:** `full shot, head-to-toe framing, subject fills the frame vertically, clean background`. Quần áo và tư thế phải được nêu rõ, chẳng hạn như `long coat, standing upright, full body centered`.
+- **Rủi ro thất bại thường gặp:** Phần đỉnh đầu hoặc lòng bàn chân bị cắt cụt; chi tiết quần áo bị biến dạng; vật dụng nền lộn xộn cản trở đường nét của nhân vật; bị nhầm với wide shot và mục đích phân biệt cảnh không rõ ràng.
 
-### 2.4 中景 Medium Shot（MS）
+### 2.4 Medium shot (MS)
 
-- **定义：** 主体从头顶到腰部或膝盖入画，是最常用、最稳定的叙事景别。
-- **构图特点：** 人物腰部以上或膝盖以上，面部与手部动作同时可见；背景保留适度信息，不抢戏。
-- **叙事作用：** 对话、日常互动、动作与表情并重、叙事主干。
-- **情绪表达：** 平等、自然、亲近而不侵入、日常真实感。
-- **适用场景：** 对话、讲解、日常活动、人物与环境的中等距离互动。
-- **英文提示词表达：** `medium shot, waist-up framing, face and hands visible, natural conversation distance`。须写明裁切位置，例如 `framed from the waist up`，避免模型在膝盖与腰部之间随意裁切。
-- **常见失败风险：** 裁切位置落在关节处（膝盖、手腕、肘部），视觉上像截肢；手部动作出画；面部过小，表情不可读。
+- **Định nghĩa:** Chủ thể đi vào khung hình từ đỉnh đầu đến thắt lưng hoặc đầu gối là cảnh tường thuật được sử dụng phổ biến và ổn định nhất.
+- **Đặc điểm bố cục:** Nhân vật ở trên thắt lưng hoặc trên đầu gối, đồng thời có thể nhìn thấy chuyển động của khuôn mặt và tay; nền giữ lại thông tin phù hợp và không chiếm trọng tâm.
+- **Chức năng tường thuật:** Đối thoại, tương tác hàng ngày, nhấn mạnh đồng đều vào hành động và lời thoại, đồng thời là xương sống của câu chuyện.
+- **Biểu hiện cảm xúc:** Bình đẳng, tự nhiên, gần gũi không xâm phạm, thực tế đời thường.
+- **Các tình huống áp dụng:** Đối thoại, giải thích, hoạt động hằng ngày, tương tác ở khoảng cách trung bình giữa các nhân vật và môi trường.
+- **Biểu cảm prompt tiếng Anh:** `medium shot, waist-up framing, face and hands visible, natural conversation distance`. Vị trí cắt phải được chỉ định, chẳng hạn như `framed from the waist up`, để ngăn mô hình bị cắt ngẫu nhiên giữa đầu gối và thắt lưng.
+- **Rủi ro thất bại thường gặp:** Vị trí cắt rơi vào các khớp (đầu gối, cổ tay, khuỷu tay), trông giống như bị cắt cụt chi; động tác tay bị ra khỏi khung; khuôn mặt quá nhỏ và biểu cảm không thể đọc được.
 
-### 2.5 中近景 Medium Close-up（MCU）
+### 2.5 Medium close-up (MCU)
 
-- **定义：** 主体从头顶到胸部入画，面部表情为主，手部动作为辅。
-- **构图特点：** 面部占画面主要区域，眼睛清晰；背景虚化或简化，突出人物情绪。
-- **叙事作用：** 情绪转折、反应、倾听、内心变化的起点。
-- **情绪表达：** 关注、紧张、温柔、怀疑、期待、克制。
-- **适用场景：** 对话中的反应镜头、情绪特写的前一步、人物独白。
-- **英文提示词表达：** `medium close-up, chest-up framing, face clearly visible, eyes in sharp focus, soft background`。须写明情绪方向，例如 `listening intently, slight frown, eyes fixed on the speaker`。
-- **常见失败风险：** 面部过大而失去环境上下文；眼睛失焦或变形；情绪描述与面部动作冲突，例如提示词同时写“微笑”和“悲伤”。
+- **Định nghĩa:** Đối tượng được lấy khung từ đỉnh đầu đến ngực, lấy biểu cảm khuôn mặt làm trọng tâm và cử động tay là phụ trợ.
+- **Đặc điểm bố cục:** Khuôn mặt chiếm diện tích chính trong khung hình, đôi mắt rõ nét; phông nền được làm mờ hoặc đơn giản hóa để làm nổi bật cảm xúc của nhân vật.
+- **Vai trò tường thuật:** Điểm khởi đầu cho quá trình chuyển đổi cảm xúc, phản ứng, lắng nghe và thay đổi nội tâm.
+- **Biểu hiện cảm xúc:** Quan tâm, căng thẳng, dịu dàng, nghi ngờ, mong chờ, kiềm chế.
+- **Cảnh áp dụng:** Cảnh quay phản ứng trong đoạn hội thoại, bước đầu tiên của cận cảnh cảm xúc và lời độc thoại của nhân vật.
+- **Biểu cảm prompt tiếng Anh:** `medium close-up, chest-up framing, face clearly visible, eyes in sharp focus, soft background`. Chiều hướng cảm xúc phải được nêu rõ, chẳng hạn như `listening intently, slight frown, eyes fixed on the speaker`.
+- **Rủi ro thất bại thường gặp:** Khuôn mặt quá lớn và làm mất bối cảnh môi trường; mắt bị mất tiêu điểm hoặc bị biến dạng; mô tả cảm xúc xung đột với chuyển động trên khuôn mặt, chẳng hạn như các prompt nói "nụ cười" và "nỗi buồn" cùng một lúc.
 
-### 2.6 特写 Close-up（CU）
+### 2.6 Close-up (CU)
 
-- **定义：** 主体面部或关键物体占满画面，细节即叙事。
-- **构图特点：** 面部或物体细节清晰，纹理、光影、微表情可读；背景几乎完全虚化或排除。
-- **叙事作用：** 揭示内心、强调关键细节、制造悬念、情绪高点。
-- **情绪表达：** 强烈、亲密、压迫、震撼、脆弱。
-- **适用场景：** 眼睛、嘴唇、手部动作、关键道具、情绪爆发前的一瞬。
-- **英文提示词表达：** `close-up, face fills the frame, detailed skin texture, eyes in sharp focus` 或物体特写 `close-up on the hands, detailed texture, shallow depth of field`。须写明特写对象与保留细节，例如 `close-up on her eyes, natural skin texture, no beauty filter`。
-- **常见失败风险：** 面部比例失真、五官漂移、皮肤过度磨皮或过度锐化；特写对象不明确，模型在面部与物体之间摇摆；与中近景混淆，景别意图不明确。
+- **Định nghĩa:** Khuôn mặt của chủ thể hoặc đối tượng chính lấp đầy khung hình và chi tiết mang tính tường thuật.
+- **Đặc điểm bố cục:** Các chi tiết của khuôn mặt hoặc vật thể rõ ràng và có thể đọc được kết cấu, ánh sáng và bóng tối cũng như các biểu cảm vi mô; nền gần như bị mờ hoặc bị loại trừ hoàn toàn.
+- **Chức năng tường thuật:** bộc lộ nội tâm, nhấn mạnh các tình tiết chính, tạo sự hồi hộp, đỉnh cao cảm xúc.
+- **Biểu hiện cảm xúc:** Dữ dội, thân mật, ngột ngạt, sốc, dễ bị tổn thương.
+- **Các cảnh áp dụng:** Mắt, môi, cử động tay, đạo cụ chính, khoảnh khắc trước khi bộc phát cảm xúc.
+- **Biểu hiện prompt tiếng Anh:** `close-up, face fills the frame, detailed skin texture, eyes in sharp focus` hoặc cận cảnh đồ vật `close-up on the hands, detailed texture, shallow depth of field`. Đối tượng cận cảnh và các chi tiết được giữ lại phải được nêu rõ, chẳng hạn như `close-up on her eyes, natural skin texture, no beauty filter`.
+- **Rủi ro thất bại thường gặp:** Biến dạng tỷ lệ khuôn mặt, các đặc điểm trên khuôn mặt bị trôi, làm mịn da quá mức hoặc sharpening quá mức; đối tượng cận cảnh không rõ ràng và mô hình dao động giữa khuôn mặt và đối tượng; nhầm lẫn với các cảnh quay giữa và cận cảnh, cũng như mục đích phân biệt cảnh không rõ ràng.
 
-### 2.7 极致特写 Extreme Close-up（ECU）
+### 2.7 Extreme close-up (ECU)
 
-- **定义：** 面部局部或物体局部占满画面，只保留一个视觉焦点。
-- **构图特点：** 只有一个焦点，例如一只眼睛、一滴眼泪、一枚戒指、颤抖的手指；其余全部排除或虚化。
-- **叙事作用：** 极端情绪、关键线索、时间凝固、感官放大。
-- **情绪表达：** 极致亲密、极致紧张、极致脆弱、极致专注。
-- **适用场景：** 眼睛的反光、手部的颤抖、道具的关键细节、情绪的最后一击。
-- **英文提示词表达：** `extreme close-up, single eye in frame, detailed iris and eyelashes, shallow depth of field`。须写明唯一焦点与排除项，例如 `only the eye is in focus, everything else out of frame`。
-- **常见失败风险：** 焦点不唯一，画面出现两个 competing 焦点；局部比例失真；模型把极致特写理解为普通特写，景别未到位；细节过度锐化，失去真实感。
+- **Định nghĩa:** Một phần khuôn mặt hoặc đối tượng lấp đầy gần như toàn bộ khung hình, chỉ để lại một tiêu điểm thị giác.
+- **Đặc điểm bố cục:** Chỉ có một tiêu điểm duy nhất như con mắt, giọt nước mắt, chiếc nhẫn, ngón tay run rẩy; phần còn lại bị loại bỏ hoặc làm mờ.
+- **Chức năng tường thuật:** Cảm xúc cực độ, manh mối chính, đóng băng thời gian, khuếch đại giác quan.
+- **Biểu hiện cảm xúc:** Cực kỳ thân mật, cực kỳ căng thẳng, cực kỳ dễ bị tổn thương, cực kỳ tập trung.
+- **Các cảnh áp dụng:** Sự phản chiếu của đôi mắt, sự run rẩy của đôi tay, các chi tiết chính của đạo cụ và cảm xúc cuối cùng.
+- **Biểu cảm prompt tiếng Anh:** `extreme close-up, single eye in frame, detailed iris and eyelashes, shallow depth of field`. Trọng tâm và loại trừ duy nhất phải được nêu rõ, ví dụ `only the eye is in focus, everything else out of frame`.
+- **Rủi ro thất bại thường gặp:** Trọng tâm không phải là duy nhất và có hai điểm trọng tâm cạnh tranh nhau trong khung hình; biến dạng tỷ lệ cục bộ; mô hình diễn giải những khung hình cận cảnh cực độ như những khung hình cận cảnh thông thường và không có tính năng nhận dạng cảnh; chi tiết bị làm sắc nét quá mức, mất đi tính chân thực.
 
-### 景别选用纪律
+### Quy tắc chọn cỡ cảnh
 
-- 单个 10 秒镜头默认只使用一种主要景别。景别变化本身就是一次叙事转折，须在分镜中写明变化的理由与时间点，不得在同一镜头内无理由地从大远景切到极致特写。
-- 景别与运镜不得互相抵消：大远景配大幅推进会失去空间感，特写配大幅环绕会失去焦点稳定。景别与运镜的组合须在 Decision Engine 第 5、7 步同时确认。
-- 景别描述须写进提示词的镜头语言一节，并与主体描述一致。不得只在中文方案中写景别，英文提示词中漏写景别。
-- 景别验收见第 10 节：景别与构图准确性 15 分，须按提示词逐项核对实际景别，不得用“看起来差不多”代替验收。
+- Theo mặc định, một cảnh quay dài 10 giây chỉ sử dụng một cỡ cảnh chính. Bản thân sự thay đổi cỡ cảnh đã là một bước ngoặt của câu chuyện. Lý do và thời điểm thay đổi phải được nêu trong storyboard. Không được phép cắt từ extreme wide shot sang extreme close-up mà không có lý do gì trong cùng một cảnh quay.
+- Cỡ cảnh và camera movement không được triệt tiêu lẫn nhau: wide shot với push-in mạnh sẽ làm mất cảm giác về không gian, close-up với orbit lớn sẽ mất ổn định tiêu điểm. Sự kết hợp giữa cỡ cảnh và camera movement phải được xác nhận đồng thời ở bước 5 và 7 của Decision Engine.
+- Phần mô tả cỡ cảnh phải được viết bằng phần ngôn ngữ quay của prompt và nhất quán với phần miêu tả chính. Không chỉ viết cỡ cảnh trong kế hoạch tiếng Việt mà bỏ sót cỡ cảnh trong các prompt tiếng Anh.
+- Để nghiệm thu lựa chọn cỡ cảnh, xem Phần 10: Độ chính xác của việc lựa chọn cỡ cảnh và bố cục là 15 điểm. Việc lựa chọn cỡ cảnh thực tế phải được kiểm tra từng mục theo prompt. "Trông giống nhau" không được sử dụng thay cho nghiệm thu.
 
-## 3. 专业运镜体系
+## 3. Hệ thống camera movement chuyên nghiệp
 
-镜头运动决定观众的视线如何移动、时间如何流逝、情绪如何推进。以下十三类镜头运动构成完整的知识库。**必须明确区分四类不同性质的运动，不得混为一谈：物理机位运动（相机本身在空间中移动）、光学变焦（焦距变化，机位不动）、焦点变化（清晰平面移动，机位与焦距可不变）、拍摄视角（相机位置与视点选择，本身不是运动）。** 混淆这四类是运镜提示词最常见的失败来源，例如把“推镜头”写成“zoom in”，把“焦点转换”写成“相机移动”，模型无法执行。
+Camera movement quyết định cách mắt khán giả chuyển động, thời gian trôi qua và cảm xúc dâng trào như thế nào. Mười ba loại camera movement sau đây tạo thành một cơ sở kiến thức hoàn chỉnh. **Bốn loại chuyển động có tính chất khác nhau phải được phân biệt rõ ràng và không được nhầm lẫn: chuyển động vật lý của máy quay (máy quay tự di chuyển trong không gian), optical zoom (rack focus, vị trí máy quay không di chuyển), thay đổi tiêu điểm (chuyển động rõ ràng của mặt phẳng, vị trí máy quay và tiêu cự có thể không thay đổi), góc quay (vị trí máy quay và lựa chọn điểm quan sát, không phải chuyển động thực chất).** Việc nhầm lẫn bốn loại này là nguyên nhân gây lỗi phổ biến nhất trong các prompt camera movement. Ví dụ: viết "push-in" là "phóng to" và viết "rack focus" là "di chuyển camera" sẽ khiến mô hình không thể thực thi.
 
-每种方式必须按运动定义、视觉效果、情绪作用、适用场景、英文指令、模型执行风险及验收方法七项理解。
+Mỗi phương pháp phải được hiểu theo bảy khía cạnh: định nghĩa chuyển động, hiệu ứng hình ảnh, hiệu ứng cảm xúc, kịch bản áp dụng, hướng dẫn bằng tiếng Anh, rủi ro khi thực hiện mô hình và cách nghiệm thu.
 
-### 3.1 固定机位 Static Shot
+### 3.1 Máy quay cố định — Static shot
 
-- **运动定义：** 相机位置、角度、焦距、焦点全部固定，不移动、不摇、不俯仰、不变焦。画面内的运动只来自主体与环境本身。
-- **视觉效果：** 稳定、真实、克制、时间感强；观众的注意力完全集中在画面内容上。
-- **情绪作用：** 平静、观察、等待、真实感、仪式感。
-- **适用场景：** 人像特写、对话、情绪静止时刻、需要主体绝对稳定的镜头。
-- **英文指令：** `static camera, fixed frame, no camera movement, locked-off shot`。
-- **模型执行风险：** 低风险。模型最容易执行的运镜之一，但仍可能出现微小漂移或无指令的缓慢推拉，须在验收时逐帧核对画面边缘是否稳定。
-- **验收方法：** 抽帧对比画面边缘固定参照物的位置，位置不变即通过；出现缓慢推拉或漂移即记为偏差。
+- **Định nghĩa chuyển động:** Vị trí, góc, tiêu cự và tiêu điểm của camera đều cố định, không di chuyển, rung lắc, tilt hoặc thu phóng. Chuyển động trong khung hình chỉ đến từ chủ thể và chính môi trường.
+- **Hiệu ứng hình ảnh:** Ổn định, chân thực, gò bó và có cảm giác mạnh mẽ về thời gian; sự chú ý của khán giả hoàn toàn tập trung vào nội dung của khung hình.
+- **Hiệu ứng cảm xúc:** Bình tĩnh, quan sát, chờ đợi, cảm giác thực tế, cảm giác nghi lễ.
+- **Cảnh áp dụng:** Cận cảnh chân dung, cuộc trò chuyện, khoảnh khắc tĩnh lặng về mặt cảm xúc, những cảnh quay yêu cầu chủ thể phải ổn định tuyệt đối.
+- **Lệnh tiếng Anh:** `static camera, fixed frame, no camera movement, locked-off shot`.
+- **Rủi ro khi thực hiện mô hình:** Rủi ro thấp. Đây là một trong những camera movement dễ dàng nhất để mô hình thực hiện nhưng vẫn có thể bị trôi nhẹ hoặc push/pull chậm mà không có hướng dẫn. Cần kiểm tra xem các cạnh của khung hình có ổn định từng khung hình trong quá trình nghiệm thu hay không.
+- **Cách nghiệm thu:** So sánh khung với vị trí của đối tượng tham chiếu cố định trong khung. Nếu vị trí không thay đổi thì sẽ qua; nếu có hiện tượng push/pull hoặc trôi chậm sẽ được ghi là sai lệch.
 
-### 3.2 推镜头 Dolly In
+### 3.2 Push-in — Dolly in
 
-- **运动定义：** 物理机位沿光轴向主体直线推进，焦距不变，主体在画面中逐渐变大，背景透视关系自然变化。
-- **视觉效果：** 接近、深入、聚焦、紧张感上升；背景被压缩，主体获得更多画面权重。
-- **情绪作用：** 关注、逼近、揭示、情绪升温。
-- **适用场景：** 从环境进入人物内心、揭示关键细节、情绪转折点。
-- **英文指令：** `slow dolly in, camera moves forward toward the subject at a constant speed, fixed focal length, no zoom`。必须写明“物理推进、焦距不变”，不得只写 `zoom in`。
-- **模型执行风险：** 中风险。风景模块 EXP-001 与 EXP-002 均要求推进，观察均为拉远/升高，见第 9 节。模型容易把推进执行为变焦、拉远或升高，须在方案中写明该风险与备用方案。
-- **验收方法：** 抽帧核对主体尺寸是否持续变大、背景透视是否自然变化、画面边缘参照物是否按推进规律移动；出现变焦感（主体变大但透视不变）或反向运动即记为偏差。
+- **Định nghĩa chuyển động:** Vị trí của máy quay vật lý tiến theo đường thẳng về phía chủ thể dọc theo trục quang, tiêu cự không đổi, chủ thể dần lớn hơn trong khung hình và mối quan hệ phối cảnh hậu cảnh thay đổi một cách tự nhiên.
+- **Hiệu ứng hình ảnh:** Cách tiếp cận, độ sâu, tiêu điểm và độ căng tăng lên; nền bị nén và chủ thể tăng trọng lượng khung hình hơn.
+- **Hiệu ứng cảm xúc:** Sự chú ý, cách tiếp cận, sự khám phá và sự ấm áp về mặt cảm xúc.
+- **Kịch bản áp dụng:** Nhập tâm nhân vật từ môi trường, tiết lộ những chi tiết chính và những bước ngoặt cảm xúc.
+- **Lệnh tiếng Anh:** `slow dolly in, camera moves forward toward the subject at a constant speed, fixed focal length, no zoom`. Nó phải viết là "camera tiến vật lý, tiêu cự không đổi", chứ không phải chỉ có `zoom in`.
+- **Rủi ro thực thi mô hình:** Rủi ro trung bình. module phong cảnh Cả EXP-001 và EXP-002 đều yêu cầu push-in nhưng quan sát là pull-out/crane lên, xem Phần 9. Mô hình có thể dễ dàng thực hiện push-in khi phóng to, pull-out hoặc tăng lên. Kế hoạch rủi ro và dự phòng này phải được ghi trong kế hoạch.
+- **Cách nghiệm thu:** Kiểm tra xem kích thước của đối tượng có tiếp tục tăng hay không, phối cảnh nền có thay đổi tự nhiên hay không và đối tượng tham chiếu ở rìa ảnh có di chuyển theo quy luật push-in hay không; nếu có cảm giác zoom (đối tượng trở nên lớn hơn nhưng phối cảnh không thay đổi) hoặc chuyển động ngược lại sẽ được ghi nhận là sai lệch.
 
-### 3.3 拉镜头 Dolly Out
+### 3.3 Pull-out — Dolly out
 
-- **运动定义：** 物理机位沿光轴远离主体直线后退，焦距不变，主体在画面中逐渐变小，环境信息逐渐展开。
-- **视觉效果：** 远离、揭示、释然、孤独感上升；环境获得更多画面权重。
-- **情绪作用：** 离开、告别、顿悟、渺小、释然。
-- **适用场景：** 场景揭示、人物离开、情绪收束、片尾拉远。
-- **英文指令：** `slow dolly out, camera moves backward away from the subject at a constant speed, fixed focal length, no zoom`。
-- **模型执行风险：** 中风险。模型容易把拉远执行为变焦拉远（zoom out），透视不变，空间感失真；也容易在拉远中附加升高或旋转。
-- **验收方法：** 抽帧核对主体尺寸是否持续变小、环境是否自然展开、透视是否变化；出现纯变焦感或附加旋转即记为偏差。
+- **Định nghĩa chuyển động:** Camera vật lý lùi dần ra xa chủ thể theo đường thẳng dọc theo trục quang học, tiêu cự không đổi, chủ thể nhỏ dần trong khung hình và thông tin môi trường dần lộ ra.
+- **Hiệu ứng hình ảnh:** Cảm giác về khoảng cách, sự mặc khải, sự nhẹ nhõm và cô đơn tăng lên; môi trường tăng thêm sức nặng thị giác.
+- **Hiệu ứng cảm xúc:** Ra đi, chia tay, giác ngộ, tầm thường, nhẹ nhõm.
+- **Cảnh áp dụng:** Tiết lộ cảnh, sự ra đi của nhân vật, cái kết đầy cảm xúc, cái kết của phim.
+- **Lệnh tiếng Anh:** `slow dolly out, camera moves backward away from the subject at a constant speed, fixed focal length, no zoom`.
+- **Rủi ro thực thi mô hình:** Rủi ro trung bình. Mô hình dễ dàng thực hiện pull-out thành zoom-out, phối cảnh không thay đổi và cảm giác không gian bị bóp méo; cũng dễ dàng thêm độ cao hoặc xoay trong quá trình pull-out.
+- **Cách nghiệm thu:** Kiểm tra khung hình để kiểm tra xem kích thước chủ thể có tiếp tục giảm hay không, môi trường có diễn ra tự nhiên hay không và phối cảnh có thay đổi hay không; nếu có cảm giác thu phóng thuần túy hoặc xoay thêm, nó sẽ được ghi là sai lệch.
 
-### 3.4 横向移动 Truck
+### 3.4 Truck — truck
 
-- **运动定义：** 物理机位沿与光轴垂直的方向横向平移，焦距与俯仰角不变，主体在画面中横向移动或保持相对位置而背景横向流过。
-- **视觉效果：** 扫描、跟随、揭示、空间展开；背景产生横向视差。
-- **情绪作用：** 观察、跟随、并行、揭示环境。
-- **适用场景：** 人物行走的侧面跟随、环境扫描、从一个主体横移到另一个主体。
-- **英文指令：** `slow truck left / truck right, camera moves laterally at a constant speed, fixed height and angle, no pan`。必须写明方向与“机位平移、非摇镜头”，不得与 Pan 混淆。
-- **模型执行风险：** 中风险。模型容易把横向移动执行为摇镜头（机位不动、角度转动），背景视差错误；也容易在横移中附加前后漂移。
-- **验收方法：** 抽帧核对背景视差是否符合平移规律（近景移动快、远景移动慢）、画面边缘是否按平移规律变化；出现角度转动感即记为偏差。
+- **Định nghĩa chuyển động:** Camera vật lý di chuyển ngang theo hướng vuông góc với trục quang, tiêu cự và góc tilt không thay đổi, chủ thể giữ nguyên truck hoặc duy trì vị trí tương đối trong khung hình trong khi hậu cảnh chảy ngang.
+- **Hiệu ứng hình ảnh:** Quét, theo dõi, tiết lộ, mở rộng không gian; nền tạo ra thị sai bên.
+- **Chức năng cảm xúc:** Quan sát, theo dõi, song song và bộc lộ môi trường.
+- **Các tình huống áp dụng:** Đi theo nhân vật, quan sát môi trường, di chuyển từ chủ đề này sang chủ đề khác.
+- **Lệnh tiếng Anh:** `slow truck left / truck right, camera moves laterally at a constant speed, fixed height and angle, no pan`. Hướng đi phải được nêu rõ ràng bằng "Camera dịch, không phải pan" và không được nhầm lẫn với Pan.
+- **Rủi ro thực thi mô hình:** Rủi ro trung bình. Mô hình dễ dàng chuyển đổi truck thành pan (vị trí camera đứng yên và góc quay), gây ra lỗi thị sai nền; nó cũng dễ dàng thêm độ trôi về phía trước và phía sau trong quá trình di chuyển ngang.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem thị sai nền có tuân theo quy luật truck hay không (cảnh gần di chuyển nhanh, cảnh xa di chuyển chậm) và cạnh của ảnh có thay đổi theo quy luật truck hay không; nếu có cảm giác quay góc thì ghi là sai lệch.
 
-### 3.5 跟拍 Tracking Shot
+### 3.5 Tracking shot
 
-- **运动定义：** 物理机位与运动主体保持相对位置同步移动，主体在画面中相对稳定，背景持续流过。
-- **视觉效果：** 陪伴、沉浸、动态稳定；观众与主体同行。
-- **情绪作用：** 同行、陪伴、紧张跟随、沉浸感。
-- **适用场景：** 人物行走、奔跑、骑行、车辆行驶的跟随镜头。
-- **英文指令：** `tracking shot, camera moves with the subject at the same speed, subject stays in frame, background flows past naturally`。须写明主体运动方式与速度，例如 `the camera tracks the walking woman from the side at walking speed`。
-- **模型执行风险：** 中到高风险。主体速度与机位速度须同步，模型容易出现主体漂移、速度不一致、背景流速错误。
-- **验收方法：** 抽帧核对主体在画面中的相对位置是否稳定、背景流速是否与主体速度匹配；主体明显漂移或忽快忽慢即记为偏差。
+- **Định nghĩa chuyển động:** Vị trí camera vật lý và chủ thể chuyển động duy trì vị trí tương đối và di chuyển đồng bộ. Chủ thể tương đối ổn định trong khung hình và hậu cảnh tiếp tục chảy qua.
+- **Hiệu ứng hình ảnh:** Sự đồng hành, hòa nhập, ổn định năng động; khán giả đi cùng chủ thể.
+- **Hiệu ứng cảm xúc:** Tình bạn, sự đồng hành, sự theo dõi mãnh liệt và sự đắm chìm.
+- **Các cảnh áp dụng:** Theo dõi cảnh các nhân vật đi bộ, chạy, cưỡi ngựa và điều khiển phương tiện.
+- **Lệnh tiếng Anh:** `tracking shot, camera moves with the subject at the same speed, subject stays in frame, background flows past naturally`. Chế độ di chuyển và tốc độ của đối tượng phải được nêu rõ, chẳng hạn như `the camera tracks the walking woman from the side at walking speed`.
+- **Rủi ro khi thực thi mô hình:** Rủi ro từ trung bình đến cao. Tốc độ chủ thể và tốc độ vị trí camera phải được đồng bộ hóa. Mô hình dễ bị trôi phần chủ thể, tốc độ không nhất quán và lỗi tốc độ dòng nền.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem vị trí tương đối của chủ thể trong khung hình có ổn định hay không và tốc độ dòng nền có khớp với tốc độ của chủ thể hay không; nếu đối tượng rõ ràng bị drift hoặc đột ngột di chuyển nhanh hơn hoặc chậm hơn, nó sẽ được ghi là sai lệch.
 
-### 3.6 摇镜头 Pan
+### 3.6 Pan
 
-- **运动定义：** 机位位置固定，相机绕垂直轴左右转动，水平扫过画面。
-- **视觉效果：** 扫视、寻找、揭示、视线引导；画面内容横向切换。
-- **情绪作用：** 寻找、发现、环顾、悬念。
-- **适用场景：** 从一个主体摇到另一个主体、环境扫描、人物环顾。
-- **英文指令：** `slow pan left / pan right, camera pans horizontally from a fixed position, no lateral movement`。必须写明“机位固定、角度转动”，不得与 Truck 混淆。
-- **模型执行风险：** 中风险。模型容易把摇镜头执行为横向移动，视差错误；也容易摇速不均、起止突兀。
-- **验收方法：** 抽帧核对画面是否绕固定视点转动、近景与远景是否按转动规律移动；出现平移视差即记为偏差。
+- **Định nghĩa chuyển động:** Vị trí camera cố định, camera xoay trái phải quanh trục tung và quét khung hình theo chiều ngang.
+- **Hiệu ứng hình ảnh:** Quét, tìm kiếm, tiết lộ, hướng dẫn thị giác; chuyển đổi ngang của nội dung khung hình.
+- **Hiệu ứng cảm xúc:** Tìm kiếm, khám phá, nhìn xung quanh, hồi hộp.
+- **Các tình huống áp dụng:** Xoay từ chủ đề này sang chủ đề khác, quét môi trường và quan sát xung quanh nhân vật.
+- **Lệnh tiếng Anh:** `slow pan left / pan right, camera pans horizontally from a fixed position, no lateral movement`. Phải viết là "vị trí cố định, góc quay" và không được nhầm lẫn với Truck.
+- **Rủi ro thực thi mô hình:** Rủi ro trung bình. Mô hình có xu hướng chuyển đổi pan thành truck, dẫn đến lỗi thị sai; nó cũng có xu hướng có tốc độ lắc lư không đồng đều và khởi động và dừng đột ngột.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem hình ảnh có xoay quanh điểm nhìn cố định hay không và các điểm nhìn cận cảnh và xa có di chuyển theo quy tắc xoay hay không; sự xuất hiện của thị sai tịnh tiến được ghi nhận là độ lệch.
 
-### 3.7 俯仰镜头 Tilt
+### 3.7 Tilt
 
-- **运动定义：** 机位位置固定，相机绕水平轴上下俯仰，从低处抬向高处或从高处俯向低处。
-- **视觉效果：** 仰望、俯视、揭示高度关系、视线上下移动。
-- **情绪作用：** 敬畏、压迫、发现、高度感。
-- **适用场景：** 从地面抬向天空、从人物面部俯向手部、建筑高度揭示。
-- **英文指令：** `slow tilt up / tilt down, camera tilts vertically from a fixed position, no height change`。必须写明“机位高度不变、角度俯仰”，不得与升降镜头混淆。
-- **模型执行风险：** 中风险。模型容易把俯仰执行为升降（机位高度变化），或俯仰角度过大导致构图失衡。
-- **验收方法：** 抽帧核对画面是否绕固定高度俯仰、地平线是否按俯仰规律移动；出现高度变化感即记为偏差。
+- **Định nghĩa chuyển động:** Vị trí camera cố định và camera di chuyển lên xuống tilt quanh trục ngang, từ thấp đến cao hoặc từ cao xuống thấp.
+- **Hiệu ứng hình ảnh:** Nhìn lên, nhìn xuống, bộc lộ mối quan hệ về chiều cao, di chuyển mắt lên xuống.
+- **Hiệu ứng cảm xúc:** Kinh ngạc, áp bức, khám phá, cảm giác cao độ.
+- **Cảnh áp dụng:** Tilt từ mặt đất lên bầu trời, tilt từ khuôn mặt nhân vật xuống bàn tay và để lộ chiều cao của tòa nhà.
+- **Lệnh tiếng Anh:** `slow tilt up / tilt down, camera tilts vertically from a fixed position, no height change`. Phải ghi "Độ cao camera không đổi và góc là tilt" và không được nhầm lẫn với crane movement.
+- **Rủi ro thực thi mô hình:** Rủi ro trung bình. Mô hình dễ dàng chuyển đổi tilt thành crane movement (thay đổi độ cao của camera) hoặc góc của tilt quá lớn dẫn đến bố cục không cân bằng.
+- **Cách nghiệm thu:** Chọn các khung để kiểm tra xem ảnh có quay quanh độ cao cố định tilt hay không và đường chân trời có di chuyển theo quy tắc tilt hay không; nếu có cảm giác thay đổi độ cao sẽ được ghi nhận là sai lệch.
 
-### 3.8 升降镜头 Crane / Pedestal
+### 3.8 Crane movement / Pedestal
 
-- **运动定义：** 物理机位在垂直方向上升或下降，角度与焦距可保持不变，画面获得高度变化。
-- **视觉效果：** 揭示、升华、俯瞰、高度感；环境从低角度展开到高角度全景。
-- **情绪作用：** 升华、揭示、超脱、俯瞰。
-- **适用场景：** 从地面升向空中全景、从高处降向人物、建筑与地貌的高度揭示。
-- **英文指令：** `slow crane up / pedestal down, camera rises / descends smoothly at a constant speed, fixed angle and focal length`。须写明起始与结束高度，例如 `from eye level to a high aerial view`。
-- **模型执行风险：** 中风险。模型容易把升降执行为俯仰，或在升降中附加前后漂移与旋转。
-- **验收方法：** 抽帧核对画面高度是否持续变化、地平线与主体相对位置是否按升降规律变化；出现俯仰感或附加旋转即记为偏差。
+- **Định nghĩa chuyển động:** Vị trí camera vật lý tăng hoặc giảm theo hướng thẳng đứng, góc và tiêu cự có thể không thay đổi và hình ảnh thay đổi nhiều.
+- **Hiệu ứng hình ảnh:** Tiết lộ, thăng hoa, bao quát, cảm nhận về độ cao; môi trường mở ra từ góc thấp đến toàn cảnh góc cao.
+- **Hiệu ứng cảm xúc:** Thăng hoa, bộc lộ, tách biệt và nhìn bao quát.
+- **Cảnh áp dụng:** Từ mặt đất crane lên toàn cảnh trên không, từ trên cao hạ xuống nhân vật, reveal chiều cao của tòa nhà và địa hình.
+- **Lệnh tiếng Anh:** `slow crane up / pedestal down, camera rises / descends smoothly at a constant speed, fixed angle and focal length`. Chiều cao bắt đầu và kết thúc phải được nêu rõ, ví dụ `from eye level to a high aerial view`.
+- **Rủi ro thực thi mô hình:** Rủi ro trung bình. Mô hình có thể dễ dàng triển khai crane movement dưới dạng tilt hoặc thêm độ lệch và xoay phía trước và phía sau vào crane movement.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem chiều cao của ảnh có tiếp tục thay đổi hay không và vị trí tương đối của đường chân trời và chủ thể có thay đổi theo quy tắc crane movement hay không; nếu có cảm giác tilt hoặc xoay thêm, nó sẽ được ghi là sai lệch.
 
-### 3.9 环绕镜头 Orbit
+### 3.9 Orbit shot
 
-- **运动定义：** 物理机位以主体为中心做圆弧或圆形运动，始终朝向主体，角度持续变化，背景环绕流过。
-- **视觉效果：** 环绕、审视、时间凝固、空间展开；主体稳定而环境旋转。
-- **情绪作用：** 审视、眩晕、仪式感、时间停滞、决定性时刻。
-- **适用场景：** 人物决定性时刻、产品展示、舞蹈、仪式场景。
-- **英文指令：** `slow orbit around the subject, camera circles the subject at a constant radius and speed, always facing the subject, no zoom`。须写明环绕角度范围，例如 `orbit 90 degrees around the subject`，不得要求完整 360 度环绕而不说明风险。
-- **模型执行风险：** 高风险。模型最难执行的运镜之一，容易出现主体漂移、角度跳变、背景撕裂、透视错误。风景模块已将环绕列为高风险，见第 9 节。
-- **验收方法：** 抽帧核对主体是否始终居中稳定、背景是否连续环绕、角度是否均匀变化；出现主体漂移、跳变或撕裂即记为偏差，视觉美感不能抵消该偏差。
+- **Định nghĩa chuyển động:** Camera vật lý di chuyển theo hình vòng cung hoặc vòng tròn lấy chủ thể làm trung tâm, luôn hướng về phía chủ thể, góc tiếp tục thay đổi và phông nền chảy xung quanh.
+- **Hiệu ứng hình ảnh:** Xung quanh, kiểm tra, đóng băng thời gian, mở rộng không gian; chủ thể ổn định trong khi môi trường xoay chuyển.
+- **Tác dụng cảm xúc:** Kiểm tra, chóng mặt, cảm giác nghi lễ, thời gian ứ đọng, khoảnh khắc quyết định.
+- **Cảnh áp dụng:** Những khoảnh khắc quyết định của nhân vật, cảnh trưng bày sản phẩm, điệu múa và nghi lễ.
+- **Lệnh tiếng Anh:** `slow orbit around the subject, camera circles the subject at a constant radius and speed, always facing the subject, no zoom`. Phạm vi góc bao quanh phải được nêu rõ, chẳng hạn như `orbit 90 degrees around the subject` và không được yêu cầu toàn bộ góc bao quanh 360 độ mà không giải thích các rủi ro.
+- **Rủi ro khi thực thi mô hình:** Rủi ro cao. Một trong những camera movement khó thực hiện nhất đối với mô hình vì nó dễ bị trôi chủ thể, nhảy góc, rách hậu cảnh và lỗi phối cảnh. module phong cảnh Xung quanh đã được phân loại là có nguy cơ cao, xem Phần 9.
+- **Cách nghiệm thu:** Kiểm tra xem chủ thể có luôn được căn giữa và ổn định hay không, hậu cảnh có được bao quanh liên tục hay không và góc có thay đổi đều hay không; nếu chủ thể trôi, nhảy hoặc xé rách hậu cảnh sẽ bị ghi là sai lệch và vẻ đẹp thị giác không thể bù đắp được cho sai lệch này.
 
-### 3.10 光学变焦 Zoom
+### 3.10 Optical zoom
 
-- **运动定义：** 机位不动，焦距变化，画面视野收窄（zoom in）或扩大（zoom out），透视关系基本不变。
-- **视觉效果：** 视野收窄或扩大，但空间透视不变；与推拉镜头的透视变化有本质区别。
-- **情绪作用：** 聚焦、揭示、突然注意、视野收缩或展开。
-- **适用场景：** 需要快速聚焦细节但机位无法移动时、视野的突然收窄或扩大。
-- **英文指令：** `slow zoom in / zoom out, camera stays fixed, focal length changes smoothly, no dolly movement`。必须写明“机位不动、焦距变化”，不得与 Dolly In / Dolly Out 混用。
-- **模型执行风险：** 中风险。模型容易把变焦执行为推拉，透视错误；也容易变焦速度不均、起止突兀。
-- **验收方法：** 抽帧核对透视是否基本不变、主体尺寸是否按变焦规律变化；出现透视变化即说明模型执行成了推拉，记为偏差。
+- **Định nghĩa về chuyển động:** Vị trí camera không di chuyển, tiêu cự thay đổi, trường nhìn của ảnh thu hẹp (phóng to) hoặc mở rộng (pull-out) và quan hệ phối cảnh về cơ bản không thay đổi.
+- **Hiệu ứng hình ảnh:** Trường nhìn được thu hẹp hoặc mở rộng nhưng phối cảnh không gian không thay đổi; về cơ bản nó khác với sự thay đổi phối cảnh của push-in/pull-out.
+- **Hiệu ứng cảm xúc:** Tập trung, khám phá, chú ý đột ngột, thu hẹp hoặc mở rộng tầm nhìn.
+- **Các tình huống áp dụng:** Khi bạn cần lấy nét nhanh vào chi tiết nhưng vị trí camera không thể di chuyển, trường nhìn đột nhiên thu hẹp hoặc mở rộng.
+- **Lệnh tiếng Anh:** `slow zoom in / zoom out, camera stays fixed, focal length changes smoothly, no dolly movement`. Phải nêu rõ "Vị trí camera không di chuyển, tiêu cự thay đổi" và không được trộn lẫn với Dolly In/Dolly Out.
+- **Rủi ro thực thi mô hình:** Rủi ro trung bình. Mô hình có xu hướng thực hiện thu phóng dưới dạng push/pull, dẫn đến lỗi phối cảnh; nó cũng có xu hướng có tốc độ thu phóng không đồng đều và khởi động và dừng đột ngột.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem phối cảnh về cơ bản có thay đổi hay không và kích thước chủ thể có thay đổi theo quy tắc thu phóng hay không. Nếu phối cảnh thay đổi nghĩa là mô hình đã bị đẩy và kéo, điều này được ghi nhận là sai lệch.
 
-### 3.11 焦点转换 Rack Focus
+### 3.11 Rack focus
 
-- **运动定义：** 机位与焦距可不变，清晰平面从一个主体转移到另一个主体，前景与背景的清晰/虚化关系互换。
-- **视觉效果：** 注意力转移、揭示、悬念、视线引导；画面内容不变，清晰关系变化。
-- **情绪作用：** 发现、转移、顿悟、注意力切换。
-- **适用场景：** 从前景人物转到背景人物、从人物转到关键道具、对话中的注意力转移。
-- **英文指令：** `rack focus from the foreground subject to the background subject, camera stays fixed, focus shifts smoothly`。须写明起始焦点与结束焦点，例如 `focus shifts from her face in the foreground to the man in the background`。
-- **模型执行风险：** 高风险。模型容易出现焦点跳变、全程虚化、全程清晰、焦点对象错误。
-- **验收方法：** 抽帧核对起始与结束焦点的清晰关系是否互换、转换是否平滑；出现跳变或全程不清即记为偏差。
+- **Định nghĩa chuyển động:** Vị trí và tiêu cự của máy quay có thể không thay đổi, mặt phẳng rõ ràng chuyển từ chủ thể này sang chủ thể khác và mối quan hệ rõ ràng/mờ giữa tiền cảnh và hậu cảnh được hoán đổi cho nhau.
+- **Hiệu ứng hình ảnh:** Chuyển sự chú ý, tiết lộ, hồi hộp, hướng dẫn thị giác; nội dung của khung hình không thay đổi nhưng mối quan hệ rõ ràng đã thay đổi.
+- **Hiệu ứng cảm xúc:** Khám phá, chuyển giao, nhận ra, chuyển đổi sự chú ý.
+- **Các tình huống áp dụng:** Chuyển sự chú ý từ nhân vật ở nền trước sang nhân vật ở nền, từ nhân vật sang đạo cụ chính và trong các cuộc hội thoại.
+- **Lệnh tiếng Anh:** `rack focus from the foreground subject to the background subject, camera stays fixed, focus shifts smoothly`. Tiêu điểm bắt đầu và tiêu điểm kết thúc phải được nêu rõ, chẳng hạn như `focus shifts from her face in the foreground to the man in the background`.
+- **Rủi ro khi thực thi mô hình:** Rủi ro cao. Mô hình có xu hướng bị nhảy nét, làm mờ hoàn toàn, rõ ràng hoàn toàn và lỗi đối tượng lấy nét.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem mối quan hệ rõ ràng giữa tiêu điểm bắt đầu và tiêu điểm kết thúc có bị hoán đổi cho nhau hay không và quá trình chuyển đổi có suôn sẻ hay không; nếu có bước nhảy vọt hoặc toàn bộ quá trình không rõ ràng, nó sẽ được ghi nhận là sai lệch.
 
-### 3.12 第一人称视角 POV
+### 3.12 First-person POV
 
-- **运动定义：** 相机即人物的眼睛，视点与人物视线一致，机位运动即人物头部与身体的运动。
-- **视觉效果：** 沉浸、代入、主观体验；观众即人物。
-- **情绪作用：** 代入、紧张、亲密、主观体验。
-- **适用场景：** 行走、奔跑、探索、对话中的主观视角、生活流。
-- **英文指令：** `first-person POV, the camera is the character's eyes, natural head movement, hands occasionally visible at the frame edge`。须写明“本人绝不入镜”或“只允许手或前臂偶尔出现在画面边缘”等强约束，见 `references/prompt-template.md` POV 变体。
-- **模型执行风险：** 高风险。模型容易让本人入镜、视点跳变、手部位置错误、运动幅度过大导致眩晕。
-- **验收方法：** 抽帧核对视点是否始终一致、本人是否入镜、手部是否按约束出现；本人入镜即记为严重偏差。
+- **Định nghĩa chuyển động:** Camera là mắt của nhân vật, góc nhìn phù hợp với hướng nhìn của nhân vật và camera movement là chuyển động của đầu và cơ thể nhân vật.
+- **Hiệu ứng hình ảnh:** Đắm chìm, thay thế, trải nghiệm chủ quan; khán giả là nhân vật.
+- **Hiệu ứng cảm xúc:** Thay thế, căng thẳng, thân mật, trải nghiệm chủ quan.
+- **Các tình huống áp dụng:** Đi bộ, chạy, khám phá, góc nhìn chủ quan trong đối thoại và dòng chảy cuộc sống.
+- **Lệnh tiếng Anh:** `first-person POV, the camera is the character's eyes, natural head movement, hands occasionally visible at the frame edge`. Phải nêu rõ những ràng buộc mạnh mẽ như "người cầm máy tuyệt đối không xuất hiện trong khung hình" hay "chỉ thỉnh thoảng bàn tay hoặc cẳng tay mới được phép xuất hiện ở rìa khung hình". Xem `references/prompt-template.md` POV để biết các biến thể.
+- **Rủi ro khi thực thi mô hình:** Rủi ro cao. Mô hình dễ khiến người xuất hiện trong khung hình, góc nhìn nhảy vọt, vị trí đặt tay sai, phạm vi chuyển động quá lớn gây chóng mặt.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem góc nhìn có luôn nhất quán hay không, người sở hữu góc nhìn/người cầm máy có lọt vào khung hình hay không và bàn tay có xuất hiện đúng ràng buộc hay không; nếu người sở hữu góc nhìn/người cầm máy lọt vào khung hình thì ghi là sai lệch nghiêm trọng.
 
-### 3.13 无人机航拍 Aerial Shot
+### 3.13 Drone aerial shot
 
-- **运动定义：** 相机在空中运动，机位高度、航向、俯仰角均可变化，视野为高空俯瞰或斜俯瞰。
-- **视觉效果：** 俯瞰、辽阔、空间展开、地貌揭示。
-- **情绪作用：** 自由、辽阔、敬畏、超脱。
-- **适用场景：** 地貌、海洋、森林、城市、长距离空间揭示。
-- **英文指令：** `aerial shot, drone flies slowly forward at a constant altitude, fixed pitch and heading, smooth gimbal-stabilized movement`。须写明高度、航向、俯仰角与稳定性约束，不得只写 `drone shot`。
-- **模型执行风险：** 中到高风险。风景模块 EXP-001 与 EXP-002 均未充分实现预期的固定航向向前推进，观察均为缓慢拉远/升高，见第 9 节。模型容易出现高度不稳、航向漂移、拉远代替推进。
-- **验收方法：** 抽帧核对高度是否稳定、航向是否固定、地面参照物是否按推进规律移动；出现拉远/升高代替推进即记为偏差，见风景模块第 12 节，不得仅凭二维抽帧断言实际三维飞行轨迹。
+- **Định nghĩa chuyển động:** Camera di chuyển trong không trung. Có thể thay đổi chiều cao, hướng bay và góc nghiêng của máy quay. Trường nhìn là chế độ xem mắt chim ở độ cao lớn hoặc chế độ xem mắt chim xiên.
+- **Hiệu ứng hình ảnh:** Tầm nhìn bao quát, sự rộng lớn, sự mở rộng không gian và sự khám phá về địa hình.
+- **Hiệu ứng cảm xúc:** Tự do, bao la, kính sợ và tách biệt.
+- **Các tình huống áp dụng:** Địa hình, đại dương, rừng, thành phố và khám phá không gian đường dài.
+- **Lệnh tiếng Anh:** `aerial shot, drone flies slowly forward at a constant altitude, fixed pitch and heading, smooth gimbal-stabilized movement`. Phải nêu rõ các ràng buộc về độ cao, hướng bay, góc tilt và độ ổn định. Đừng chỉ viết `drone shot`.
+- **Rủi ro khi thực thi mô hình:** Rủi ro từ trung bình đến cao. module phong cảnh Cả EXP-001 và EXP-002 đều không nhận ra đầy đủ chuyển động về phía trước dự kiến trên một hướng cố định và cả hai đều được quan sát thấy đang pull-out/crane lên từ từ, xem Phần 9. Mô hình dễ bị mất ổn định độ cao, trôi hướng và pull-out thay vì push-in.
+- **Cách nghiệm thu:** Trích xuất frame được sử dụng để kiểm tra xem độ cao có ổn định hay không, hướng đi cố định và đối tượng tham chiếu mặt đất có chuyển động theo quy luật push-in hay không; nếu pull-out/crane lên thay vì push-in thì nó được ghi nhận là độ lệch. Xem Phần 12 của module phong cảnh. Quỹ đạo bay ba chiều thực tế không thể được xác định chỉ dựa trên việc trích xuất frame 2D.
 
-### 运镜选用纪律
+### Quy tắc chọn camera movement
 
-- 单个 10 秒镜头默认只使用一种主要机位运动。复合运镜（同一镜头内组合两种以上大幅运镜，或同时改变高度、航向、焦距、俯仰角）属于高风险，须在 Decision Engine 第 7、8 步写明理由与风险，并经用户明确确认。
-- 运镜提示词优先采用简洁、明确、无冲突的物理运动描述，避免重复堆叠同一动作；时间轴改为 0-10 秒单一段落时，运镜本身只在镜头语言一节出现一次。不得宣称精简提示词一定能够改善运镜，见风景模块第 11 节。
-- 运镜指令须写进提示词的镜头语言一节，并与景别、主体、光线一致。不得只在中文方案中写运镜，英文提示词中漏写运镜。
-- 运镜验收见第 10 节：运镜指令执行准确性 20 分、镜头运动自然程度 15 分，须按提示词逐项核对实际运动，不得用“看起来差不多”代替验收。
+- Theo mặc định, một cảnh quay 10 giây chỉ sử dụng một camera movement chính. Camera movement phức hợp (kết hợp hai hoặc nhiều camera movement quy mô lớn trong cùng một cảnh quay hoặc thay đổi độ cao, hướng, tiêu cự, góc tilt cùng lúc) là rủi ro cao và lý do cũng như rủi ro phải được nêu trong bước 7 và 8 của Decision Engine và phải được người dùng xác nhận rõ ràng.
+- Ưu tiên sử dụng các mô tả chuyển động vật lý ngắn gọn, rõ ràng và không xung đột cho prompt camera movement để tránh lặp đi lặp lại cùng một hành động; khi dòng thời gian được thay đổi thành một đoạn duy nhất từ 0-10 giây, camera movement sẽ chỉ xuất hiện một lần trong phần Ngôn ngữ camera. Đừng cho rằng việc đơn giản hóa các prompt chắc chắn sẽ cải thiện camera movement, xem module phong cảnh Phần 11.
+- Hướng dẫn camera movement phải được viết trong phần Ngôn ngữ camera của prompt và phải phù hợp với cỡ cảnh, chủ thể, ánh sáng. Không được chỉ viết camera movement trong phương án tiếng Việt rồi bỏ sót camera movement trong prompt tiếng Anh.
+- Về Việc nghiệm thu camera movement, xem Phần 10: 20 điểm về độ chính xác khi thực hiện các hướng dẫn camera movement và 15 điểm về tính tự nhiên của camera movement. Các chuyển động thực tế phải được kiểm tra từng mục theo prompt. Không được sử dụng "Trông giống nhau" thay cho nghiệm thu.
 
 ## 4. Camera Decision Engine
 
-生成提示词之前，依次判断以下 12 项。判断顺序不得跳过，不得先写提示词再补决策。不确定的信息优先根据上下文判断，只有影响创作结果的重要信息才询问用户，避免为次要细节反复打断用户。
+Trước khi tạo prompt, hãy đánh giá 12 mục sau theo trình tự. Không được bỏ qua trình tự đánh giá và không được viết prompt trước rồi mới bổ sung quyết định. Thông tin chưa chắc chắn ưu tiên suy luận theo ngữ cảnh; chỉ hỏi người dùng những thông tin quan trọng ảnh hưởng đến kết quả sáng tạo, tránh làm gián đoạn người dùng liên tục vì chi tiết nhỏ.
 
-1. **用户创作目标与故事主题。** 一句话写明这条视频要讲什么、给谁看、想让观众感受到什么。目标不明确时，先问清目标再往下走。
-2. **单镜头视频或多镜头电影。** 单镜头只做一个景别与一种运镜；多镜头走第 6 节分镜引擎，先完成完整分镜方案，经用户确认后再逐个生成。
-3. **主要主体及视觉重点。** 主体是谁或什么，视觉重点是面部、手部、动作、环境还是道具。主体不明确时，运镜无从谈起。
-4. **需要表达的情绪。** 一句话写明情绪，例如平静、紧张、敬畏、温柔、孤独。情绪决定景别、角度与运镜速度，不得先定运镜再补情绪。
-5. **合适的景别。** 按第 2 节七种景别选择一种主要景别，并写明选择理由。景别与情绪、主体距离须一致。
-6. **合适的拍摄角度。** 按第 5 节选择平视、仰视、俯视、过肩视角或主观视角，并写明选择理由。角度与情绪、权力关系须一致。
-7. **主要镜头运动。** 按第 3 节十三类运镜选择一种主要机位运动，并写明选择理由。复合运镜须单独说明理由与风险。
-8. **运镜风险等级。** 按第 9 节评估低、中、高风险，并在方案中写明分级与理由。高风险运镜须明确说明真实性与稳定性风险，不得以“保证”承诺结果。
-9. **文生视频或图生视频。** 对人物一致性、微观纹理、地貌真实性要求较高时，默认优先建议图生视频；有参考图时先检查并分析参考图；没有参考图时先建议设计高质量参考图；技术路线确认后再写提示词。用户明确要求文生视频时，尊重用户选择。人像任务按人像模块第 7 节、风景任务按风景模块第 3 节执行，本模块不得覆盖其 Decision Engine。
-10. **参考图与目标画幅是否一致。** 优先使用与目标视频画幅一致的参考图；9:16 视频优先 9:16 参考图，16:9 视频优先 16:9 参考图。画幅不一致时，优先建议预先裁切并确认构图，另存新文件，不得覆盖原始参考图。用户不接受预先裁切时，在方案中注明画幅不一致的风险。
-11. **镜头时长与可执行性。** 单个生成镜头按实际工具支持的时长上限执行，当前为单条约 10 秒，见 `references/model-notes.md`。时长超过上限时走第 6 节分镜拆解，不得将长视频规划冒充一次性长视频生成能力。运镜幅度与时长须匹配：10 秒内不得安排三种以上大幅运镜。
-12. **验收标准及备用技术路线。** 按第 10 节写明本次的验收标准、适用满分与待验收项；同时写明备用技术路线，例如改用固定机位、改用地面摄影、改用更低风险的运镜、预先裁切参考图、调整创作等级。备用路线须在生成前写明，不得在失败后临时编造。
+1. **Mục tiêu sáng tạo của người dùng và chủ đề câu chuyện.** Trong một câu, hãy mô tả nội dung của video này, ai nên xem video và bạn muốn khán giả cảm nhận được điều gì. Khi mục tiêu không rõ ràng, hãy hỏi trước khi tiếp tục.
+2. **Video một cảnh quay hoặc video nhiều cảnh quay.** Với một cảnh quay đơn, chỉ sử dụng một cỡ cảnh và một camera movement; đối với nhiều cảnh quay, hãy sử dụng Phần 6 của công cụ tạo storyboard để hoàn thành phương án storyboard đầy đủ trước, sau khi người dùng xác nhận mới tạo từng cảnh.
+3. **Chủ thể chính và trọng tâm hình ảnh.** Chủ thể là ai hoặc cái gì, điểm nhấn thị giác là vào khuôn mặt, bàn tay, chuyển động, môi trường hay đạo cụ. Khi chủ thể chưa rõ thì không thể quyết định camera movement.
+4. **Cảm xúc cần thể hiện.** Viết cảm xúc trong một câu, chẳng hạn như bình tĩnh, hồi hộp, sợ hãi, dịu dàng, cô đơn. Cảm xúc quyết định khung cảnh, góc quay và tốc độ camera movement. Không được chọn camera movement trước rồi mới ghép cảm xúc vào sau.
+5. **Cỡ cảnh phù hợp.** Chọn một trong những cỡ cảnh chính từ bảy cỡ cảnh ở phần 2 và ghi rõ lý do lựa chọn. Cỡ cảnh, cảm xúc và khoảng cách chủ thể phải nhất quán.
+6. **Góc máy phù hợp.** Theo Mục 5, hãy chọn góc nhìn trực diện, hướng lên trên, trên cao, qua vai hoặc chủ quan và viết ra lý do cho sự lựa chọn của mình. Quan điểm phải phù hợp với cảm xúc và mối quan hệ quyền lực.
+7. **Camera movement chính.** Chọn một trong các chuyển động chính của camera theo mười ba loại camera movement trong Phần 3 và ghi rõ lý do lựa chọn. Những lý do và rủi ro đối với camera movement composite phải được giải thích riêng.
+8. **Mức độ rủi ro phạm vi.** Đánh giá rủi ro thấp, trung bình và cao theo Mục 9, đồng thời ghi lại cách phân loại và cơ sở lý luận trong kế hoạch. Camera movement rủi ro cao phải nêu rõ rủi ro về tính xác thực và tính ổn định, không được "đảm bảo" kết quả.
+9. **Text-to-video hoặc image-to-video.** Khi yêu cầu cao về tính nhất quán nhân vật, texture vi mô hoặc độ chân thực địa hình, mặc định ưu tiên đề xuất image-to-video. Nếu có ảnh tham khảo, trước tiên kiểm tra và phân tích ảnh; nếu chưa có, trước tiên đề xuất thiết kế ảnh tham khảo chất lượng cao; chỉ viết prompt sau khi lộ trình kỹ thuật đã xác nhận. Khi người dùng yêu cầu rõ text-to-video, tôn trọng lựa chọn đó. Tác vụ chân dung theo mục 7 của module chân dung, tác vụ phong cảnh theo mục 3 của module phong cảnh; module này không ghi đè Decision Engine của các module đó.
+10. **Ảnh tham khảo có phù hợp với tỷ lệ khung hình mục tiêu hay không.** Ưu tiên sử dụng ảnh tham khảo phù hợp với khung hình video mục tiêu; Video 9:16 ưu tiên cho ảnh tham khảo 9:16, video 16:9 ưu tiên cho ảnh tham khảo 16:9. Khi các tỷ lệ khung hình không khớp, trước tiên bạn nên crop trước và xác nhận bố cục, lưu file mới và không ghi đè lên ảnh tham khảo ban đầu. Nếu người dùng không chấp nhận crop trước, vẫn có thể tiếp tục nhưng phải ghi rõ rủi ro do tỷ lệ khung hình không khớp trong kế hoạch.
+11. **Thời lượng cảnh quay và khả năng thực hiện.** Một cảnh quay đơn được tạo theo giới hạn thời lượng tối đa mà công cụ thực tế hỗ trợ, hiện tại là khoảng 10 giây, xem `references/model-notes.md`. Nếu thời lượng vượt quá giới hạn trên, hãy chuyển đến Phần 6 để lập storyboard và chia nhỏ. Việc lập kế hoạch video dài không được coi là khả năng tạo video dài một lần. Biên độ và thời lượng camera movement phải phù hợp: không được phép có quá ba chuyển động lớn của camera trong vòng 10 giây.
+12. **Tiêu chuẩn nghiệm thu và các lộ trình kỹ thuật thay thế.** Theo Mục 10, nêu tiêu chí nghiệm thu, thang điểm tối đa áp dụng và các hạng mục chờ nghiệm thu; đồng thời, nêu lộ trình kỹ thuật thay thế, chẳng hạn như chuyển sang máy quay cố định, chuyển sang quay mặt đất, chuyển sang camera movement có rủi ro thấp hơn, ảnh tham khảo được crop trước và điều chỉnh mức độ sáng tạo. Các lộ trình thay thế phải được viết trước khi tạo, không được bịa tạm thời sau khi thất bại.
 
-**不确定信息的处理：** 优先根据上下文判断，例如用户说“帮我拍一段海边视频”，可默认 Level 2 电影美学、9:16 或 16:9 按用户历史偏好判断、情绪按场景推断，但须在方案中写明这些默认判断，并请用户确认。只有影响创作结果的重要信息才询问用户，例如故事主题完全缺失、主体完全缺失、时长与画幅完全缺失、音乐同步要求不明确且用户明确要求音乐同步。次要信息（例如具体云层形状、次要道具颜色）不得反复询问。
+**Xử lý thông tin không chắc chắn:** Ưu tiên phán đoán dựa trên ngữ cảnh. Ví dụ: nếu người dùng nói "Quay video về bãi biển cho tôi", đánh giá mặc định có thể là thẩm mỹ điện ảnh Level 2, 9:16 hoặc 16:9 dựa trên sở thích lịch sử của người dùng và cảm xúc dựa trên cảnh đó. Tuy nhiên, những nhận định mặc định này phải được ghi vào kế hoạch và người dùng phải xác nhận. Chỉ hỏi người dùng những thông tin quan trọng ảnh hưởng đến kết quả sáng tạo, chẳng hạn như chủ đề câu chuyện bị thiếu hoàn toàn, nội dung chính bị thiếu hoàn toàn, thời lượng và khung hình bị thiếu hoàn toàn, yêu cầu đồng bộ hóa âm nhạc không rõ ràng và người dùng yêu cầu rõ ràng đồng bộ hóa âm nhạc. Thông tin phụ (chẳng hạn như hình dạng đám mây cụ thể, màu sắc của đạo cụ phụ) không được hỏi lặp lại nhiều lần.
 
-## 5. 电影叙事与构图
+## 5. Tường thuật và bố cục điện ảnh
 
-### 5.1 镜头类型
+### 5.1 Cỡ cảnh quay
 
-- **建立镜头 Establishing Shot：** 交代时间、地点、空间关系与世界规则，通常为大远景或远景，放在片头或场景切换处。
-- **主体镜头 Master Shot：** 覆盖一场戏的完整动作与空间关系，通常为远景或中景，作为剪辑的基准镜头。
-- **情绪镜头 Emotional Shot：** 聚焦人物情绪变化，通常为中近景或特写，放在情绪转折点。
-- **细节镜头 Detail Shot：** 聚焦关键道具、手部动作或环境细节，通常为特写或极致特写，用于揭示线索或制造悬念。
-- **反应镜头 Reaction Shot：** 展示人物对事件的反应，通常为中近景或特写，与动作镜头成对出现。
-- **结束镜头 Closing Shot：** 收束情绪与叙事，通常为拉远、固定机位或大远景，留给观众回味空间。
+- **Thiết lập cảnh quay:** Giải thích về thời gian, địa điểm, mối quan hệ không gian và quy luật của thế giới, thường là wide shot hoặc extreme wide shot, đặt ở đầu phim hoặc ở chuyển cảnh.
+- **Cảnh quay chính:** Bao gồm toàn bộ hành động và mối quan hệ không gian của một cảnh, thường là wide shot hoặc medium shot và dùng làm cảnh quay tham chiếu để chỉnh sửa.
+- **Cảnh quay cảm xúc:** Tập trung vào những thay đổi cảm xúc của nhân vật, thường là medium close-up hoặc close-up, đặt ở bước ngoặt cảm xúc.
+- **Cảnh quay chi tiết:** Tập trung vào các đạo cụ chính, chuyển động của tay hoặc các chi tiết môi trường, thường là close-up hoặc extreme close-up, để tiết lộ manh mối hoặc tạo cảm giác hồi hộp.
+- **Cảnh phản ứng:** Thể hiện phản ứng của nhân vật trước một sự kiện, thường là medium close-up hoặc close-up, kết hợp với cảnh quay hành động.
+- **Cảnh kết thúc:** Kết thúc cảm xúc và câu chuyện, thường pull-out, máy quay cố định hoặc cảnh quay dài, để lại khoảng trống cho khán giả suy ngẫm.
 
-六种镜头类型不是必须全部使用的清单，而是分镜时的检查清单：每个镜头须写明它属于哪种类型，或明确说明它不属于任何一种但仍有存在的理由。
+Sáu kiểu cảnh quay không phải là danh sách bắt buộc phải sử dụng đầy đủ mà là một danh sách kiểm tra khi xây dựng storyboard: mỗi cảnh quay phải ghi rõ nó thuộc loại nào, hoặc nêu rõ không thuộc loại nào nhưng vẫn có lý do để tồn tại.
 
-### 5.2 构图原则
+### 5.2 Nguyên tắc bố cục
 
-- **三分法：** 主体位于三分线交点附近，画面平衡且有呼吸感。适用条件：大多数叙事镜头；不适用条件：需要强烈仪式感或对称美的镜头。
-- **中心构图：** 主体位于画面中心，稳定、庄重、直视。适用条件：人物亮相、仪式、对称场景；不适用条件：需要动感或留白的镜头。
-- **对称构图：** 左右或上下对称，秩序感与形式感强。适用条件：建筑、仪式、对称空间；不适用条件：自然风光的随意感、动态跟拍。
-- **引导线：** 道路、河流、光线、建筑线条引导视线到主体。适用条件：风景、空间揭示、纵深感；不适用条件：主体已足够突出、无需引导的特写。
-- **留白：** 画面留出空白区域，给情绪与想象留空间。适用条件：孤独、等待、敬畏、片尾；不适用条件：信息量大的群戏、需要填满画面的动作场面。
-- **前中后景：** 前景、中景、远景三层空间，纵深感强。适用条件：风景、空间揭示、环境叙事；不适用条件：特写、极致特写、背景已虚化的情绪镜头。
+- **Quy tắc phần ba:** Chủ thể nằm gần giao điểm của các đường chia ba, hình ảnh cân đối và có hơi thở. Điều kiện áp dụng: hầu hết các cảnh quay tường thuật; điều kiện không thể áp dụng: những khung hình đòi hỏi cảm giác trang trọng hoặc vẻ đẹp đối xứng.
+- **Bố cục trung tâm:** Chủ thể nằm ở trung tâm khung hình, ổn định, trang trọng, nhìn thẳng. Điều kiện áp dụng: ngoại hình nhân vật, nghi lễ, cảnh đối xứng; điều kiện không áp dụng được: những khung hình cần có chuyển động hoặc khoảng trống.
+- **Bố cục đối xứng:** Đối xứng trái và phải hoặc lên xuống đối xứng, mang lại cảm giác trật tự và hình thức mạnh mẽ. Điều kiện áp dụng: kiến trúc, nghi lễ, không gian đối xứng; Điều kiện không áp dụng được: tính ngẫu nhiên và động lực của cảnh quan thiên nhiên tracking shot.
+- **Đường dẫn:** Đường, sông, ánh sáng và đường kiến trúc dẫn đường ngắm tới đối tượng. Điều kiện áp dụng: cảnh quan, tiết lộ không gian, cảm giác về chiều sâu; điều kiện không áp dụng: cận cảnh trong đó chủ thể đủ nổi bật và không cần hướng dẫn.
+- **Khoảng trắng:** Để lại một vùng trống trên khung hình để dành không gian cho cảm xúc và trí tưởng tượng. Điều kiện áp dụng: cô đơn, chờ đợi, sợ hãi, kết thúc; Điều kiện không thể áp dụng: cảnh nhóm với lượng thông tin lớn, cảnh hành động cần lấp đầy khung hình.
+- **Tiền cảnh, trung cảnh và hậu cảnh:** Không gian ba chiều của tiền cảnh, giữa và ảnh xa mang lại cảm giác sâu sắc. Điều kiện áp dụng: cảnh quan, tiết lộ không gian, tường thuật môi trường; điều kiện không áp dụng được: cận cảnh, extreme close-up, cảnh quay cảm xúc với hậu cảnh mờ.
 
-以上原则须说明适用条件，避免机械套用。不得在同一镜头内同时强求三分法、中心构图与对称构图，三者互相冲突时须在方案中说明选择了哪一种及理由。
+Các nguyên tắc trên phải nêu rõ các điều kiện áp dụng để tránh áp dụng cơ học. Không được phép nhấn mạnh vào quy tắc một phần ba, bố cục trung tâm và bố cục đối xứng cùng một lúc trong cùng một khung hình. Nếu cả ba xung đột với nhau thì sự lựa chọn và lý do phải được giải thích trong kế hoạch.
 
-### 5.3 拍摄角度
+### 5.3 Góc quay
 
-- **平视 Eye Level：** 相机与主体视线平齐，平等、自然、日常。适用条件：大多数对话与日常叙事。
-- **仰视 Low Angle：** 相机低于主体向上拍，主体显得高大、有力量、有压迫感。适用条件：英雄登场、权力、敬畏；不适用条件：需要平等与亲近的对话。
-- **俯视 High Angle：** 相机高于主体向下拍，主体显得渺小、脆弱、被观察。适用条件：孤独、渺小、俯瞰；不适用条件：需要力量感的人物亮相。
-- **过肩视角 Over-the-Shoulder：** 相机越过一人肩膀拍另一人，空间关系与对话关系清晰。适用条件：对话、谈判、对峙；不适用条件：单人独白、无对话对象的镜头。
-- **主观视角 Subjective / POV：** 相机即人物眼睛，见第 3.12 节。适用条件：代入、沉浸、主观体验；不适用条件：需要展示人物本身的镜头。
+- **Eye Level — ngang tầm mắt:** Máy quay ngang tầm mắt với chủ thể, bình đẳng, tự nhiên và đời thường. Điều kiện áp dụng: Hầu hết các đoạn hội thoại và câu chuyện đời thường.
+- **Góc thấp:** Máy quay ở thấp hơn chủ thể và chụp hướng lên trên. Đối tượng có vẻ cao lớn, mạnh mẽ và áp bức. Điều kiện áp dụng: hero entrance, sức mạnh, sự kính phục; điều kiện không áp dụng: đối thoại đòi hỏi sự bình đẳng và thân mật.
+- **Góc cao:** Máy quay cao hơn chủ thể và chụp hướng xuống dưới. Đối tượng có vẻ nhỏ bé, mong manh và đang bị quan sát. Điều kiện áp dụng: cô đơn, tầm thường, bị khinh thường; điều kiện không thể áp dụng: những nhân vật cần có cảm giác quyền lực để xuất hiện.
+- **Góc nhìn qua vai:** Camera nhìn qua vai người này để quay người khác, mối quan hệ không gian và mối quan hệ đối thoại rất rõ ràng. Điều kiện áp dụng: đối thoại, đàm phán, đối đầu; điều kiện không thể áp dụng: độc thoại một người, cảnh quay không có đối tác đối thoại.
+- **Góc nhìn chủ quan/POV:** Camera là mắt của nhân vật, xem Mục 3.12. Điều kiện áp dụng: nhập vai, đắm chìm, trải nghiệm chủ quan; điều kiện không áp dụng: những cảnh quay cần thể hiện chính các nhân vật.
 
-角度与情绪、权力关系须一致，不得随意选择角度。角度须写进提示词的镜头语言一节，例如 `eye-level shot`、`low-angle shot`、`high-angle shot`、`over-the-shoulder shot`。
+Góc quay phải phù hợp với cảm xúc và mối quan hệ quyền lực, không được chọn góc độ một cách tùy tiện. Góc quay phải được viết bằng phần ngôn ngữ camera của prompt, chẳng hạn như `eye-level shot`, `low-angle shot`, `high-angle shot`, `over-the-shoulder shot`.
 
-### 5.4 轴线与连续性
+### 5.4 Trục và tính liên tục
 
-- **180 度轴线原则：** 同一场戏中，相机须保持在动作轴线的一侧，不得无理由地越轴。越轴会导致人物左右位置互换、视线方向混乱。确需越轴时，须在分镜中写明越轴的过渡镜头（例如插入中性角度的特写或全景作为缓冲），不得直接硬切越轴。
-- **视线匹配：** 人物看向画外时，下一镜头的被看对象须出现在视线方向上；视线方向错误，观众会以为人物在看空气。
-- **运动方向一致性：** 同一场戏中，人物或车辆的运动方向须保持一致，例如从左向右行走的镜头，下一镜头仍须从左向右，不得无理由反向。
-- **动作衔接：** 跨镜头的同一动作须在动作中点切开，前一镜头的动作结尾与后一镜头的动作开头须连续，不得在动作静止时切开再重新开始。
-- **构图衔接：** 相邻镜头的构图须有呼应或对比意图，不得出现主体位置跳变、景别跳变而无叙事理由。
-- **光线衔接：** 相邻镜头的光线方向、色温、明暗须一致，不得出现白天与黄昏在同一场戏中无理由交替。
-- **色彩连续性：** 相邻镜头的色彩基调须一致，不得出现冷暖色调的无理由跳变。色彩变化本身可以是叙事手段，但须在分镜中写明变化的理由与时间点。
+- **Nguyên tắc trục 180 độ:** Trong cùng một cảnh, camera phải nằm về một phía của trục hành động và không được cắt ngang trục mà không có lý do. Việc vượt qua trục sẽ khiến vị trí trái phải của nhân vật bị hoán đổi cho nhau và hướng nhìn bị nhầm lẫn. Khi một cảnh quay ngoài trục thực sự cần thiết, thì cảnh quay chuyển tiếp ngoài trục phải được nêu rõ trong storyboard (ví dụ: nên chèn một góc trung tính cận cảnh hoặc toàn cảnh làm đệm) và không được cắt trực tiếp cảnh quay ngoài trục.
+- **Khớp đường ngắm:** Khi nhân vật nhìn ra ngoài khung hình, vật thể được nhìn trong cảnh tiếp theo phải xuất hiện theo hướng nhìn; nếu hướng nhìn sai, khán giả sẽ tưởng rằng nhân vật đang nhìn vào không trung.
+- **Tính nhất quán về hướng chuyển động:** Trong cùng một cảnh, hướng chuyển động của nhân vật hoặc phương tiện phải nhất quán. Ví dụ: nếu một cảnh quay đang đi từ trái sang phải thì cảnh quay tiếp theo vẫn phải từ trái sang phải và không được đảo ngược mà không có lý do.
+- **Kết nối hành động:** Hành động giống nhau trong nhiều cảnh quay phải được cắt ở điểm giữa của hành động. Sự kết thúc của hành động trong lần quay trước phải liên tục với sự bắt đầu của hành động ở lần quay tiếp theo. Không được phép cắt và khởi động lại khi hành động vẫn còn.
+- **Kết nối bố cục:** Bố cục các cảnh quay liền kề phải có mục đích tạo tiếng vang hoặc tương phản, không được nhảy vọt về vị trí chủ thể, cảnh quay mà không có lý do tường thuật.
+- **Kết nối ánh sáng:** Hướng ánh sáng, nhiệt độ màu, ánh sáng và bóng râm của các ảnh liền kề phải nhất quán, ngày và hoàng hôn không được xen kẽ mà không có lý do trong cùng một cảnh.
+- **Tính liên tục của màu sắc:** Tông màu của các ảnh chụp liền kề phải nhất quán và không được có sự nhảy vọt vô lý giữa tông màu ấm và lạnh. Bản thân sự thay đổi màu sắc có thể là một công cụ kể chuyện, nhưng lý do và thời gian của sự thay đổi phải được nêu trong storyboard.
 
-以上原则适用于多镜头电影与长视频分镜；单镜头任务不适用轴线与衔接时，须在验收中标注 N/A，并报告实际适用满分，见第 10 节。
+Các nguyên tắc trên áp dụng cho phim có nhiều cảnh quay và storyboard video dài; khi các trục và kết nối không được áp dụng cho các nhiệm vụ một cảnh quay đơn, N/A phải được đánh dấu trong phần chấp nhận và phải báo cáo thang điểm tối đa áp dụng thực tế, xem Phần 10.
 
-## 6. 长视频自动分镜引擎
+## 6. Engine storyboard tự động cho video dài
 
-### 6.1 支持的时长与硬限制
+### 6.1 Thời lượng được hỗ trợ và giới hạn cứng
 
-- 支持 30 秒、60 秒、90 秒、180 秒及用户自定义时长的分镜规划。规划时长是**最终成片的目标时长**，不是单次生成的时长。
-- **当前单次生成按实际工具支持的时长上限执行，单条约 10 秒，时长不可控，见 `references/model-notes.md`。** 30 秒成片须拆成至少 3 段、60 秒至少 6 段，依此类推。**不得将长视频规划冒充一次性长视频生成能力，不得在方案或回复中写“一次生成 30 秒”“一次生成 60 秒”之类的表述。**
-- 每段生成后用接续标识接续，尽可能保持人物场景连贯，最后拼接，见 `references/stitch-workflow.md`。此处“尽可能保持”不是“保证”：不承诺跨段不换脸、不承诺场景不断裂。
-- **区分生成素材时长与最终剪辑使用时长。** 生成素材时长是每段实际生成的时长（约 10 秒）；最终剪辑使用时长是该段在成片中实际使用的时长（可能短于 10 秒，例如只取其中 4 秒）。分镜表中须同时写明两者，不得混淆。
+- Hỗ trợ lập kế hoạch storyboard 30 giây, 60 giây, 90 giây, 180 giây và thời lượng do người dùng xác định. Thời lượng lập kế hoạch là thời lượng mục tiêu của bộ phim cuối cùng, không phải thời lượng của một lần tạo.
+- **Việc tạo đơn hiện tại được tạo theo giới hạn thời lượng tối đa mà công cụ thực tế hỗ trợ. Lần tạo đơn kéo dài khoảng 10 giây và thời lượng không thể kiểm soát được. Xem `references/model-notes.md`.** Phim 30 giây phải chia thành ít nhất 3 phân đoạn, phim 60 giây phải chia thành ít nhất 6 phân đoạn, v.v. **Không được bỏ qua việc lập kế hoạch video dài vì khả năng tạo video dài một lần và các biểu thức như "tạo một lần trong 30 giây" hoặc "tạo một lần trong 60 giây" có thể không được ghi trong kế hoạch hoặc câu trả lời.**
+- Sau khi tạo mỗi đoạn, tiếp tục thêm dấu tiếp nối để giữ cho các nhân vật và cảnh được mạch lạc nhất có thể, cuối cùng là ghép chúng lại, xem `references/stitch-workflow.md`. "Giữ càng nhiều càng tốt" ở đây không phải là "đảm bảo": nó không hứa rằng khuôn mặt sẽ không thay đổi giữa các phân đoạn và nó không hứa rằng các cảnh quay sẽ không bị vỡ.
+- **Phân biệt giữa thời gian tạo tài liệu và thời gian chỉnh sửa cuối cùng.** Thời lượng của vật liệu được tạo là thời lượng được tạo thực tế của từng phân đoạn (khoảng 10 giây); thời lượng chỉnh sửa cuối cùng là thời lượng thực tế của phân đoạn được sử dụng trong phim hoàn chỉnh (có thể ngắn hơn 10 giây, chẳng hạn chỉ lấy 4 giây). Cả hai phải được nêu đồng thời trong storyboard và không được nhầm lẫn.
 
-### 6.2 分镜拆解原则
+### 6.2 Nguyên tắc phân rã storyboard
 
-- 根据故事结构、情绪变化和镜头作用拆解视频，不机械地将所有镜头设置为相同长度。开场建立镜头可以长，情绪转折镜头可以短，动作高潮镜头可以快切，片尾收束镜头可以长。
-- 每个镜头只承担一个主要叙事目的。同一镜头内不得同时承担建立世界、情绪转折、动作高潮与片尾收束四种目的。
-- 镜头数量与总时长须匹配：30 秒成片通常 3-5 个镜头，60 秒通常 5-8 个镜头，90 秒通常 7-10 个镜头，180 秒通常 12-18 个镜头。镜头过多会导致每个镜头过短、叙事碎片化；镜头过少会导致每个镜头过长、节奏拖沓。以上为参考范围，不是硬性规定，须按故事结构调整并在方案中说明理由。
-- 每个镜头的景别、角度、运镜须有变化意图，不得出现连续三个镜头景别、角度、运镜完全相同而无叙事理由的情况。
+- Chia nhỏ video theo cấu trúc câu chuyện, thay đổi tâm trạng và hiệu ứng cảnh quay mà không cần thiết lập một cách máy móc tất cả các cảnh quay có cùng độ dài. Cảnh quay mở đầu có thể dài, cảnh chuyển tiếp cảm xúc có thể ngắn, cảnh cao trào hành động có thể bị cắt nhanh và cảnh kết thúc có thể dài.
+-Mỗi cảnh quay chỉ phục vụ một mục đích tường thuật chính. Cùng một cảnh quay không thể phục vụ bốn mục đích là xây dựng thế giới, chuyển tiếp cảm xúc, cao trào hành động và kết thúc.
+- Số lượng cảnh quay phải phù hợp với tổng thời lượng: phim 30 giây thường có 3-5 cảnh quay, phim 60 giây thường có 5-8 cảnh quay, phim 90 giây thường có 7-10 cảnh quay, phim 180 giây thường có 12-18 cảnh quay. Quá nhiều cảnh quay sẽ khiến mỗi cảnh quay quá ngắn và câu chuyện bị rời rạc; quá ít cảnh quay sẽ khiến mỗi cảnh quay quá dài và nhịp điệu chậm lại. Trên đây là phạm vi tham khảo, không phải là quy tắc cứng nhắc. Nó phải được điều chỉnh theo cấu trúc câu chuyện và phải giải thích lý do trong kế hoạch.
+- Cỡ cảnh, góc máy, camera movement trong mỗi cảnh quay phải có chủ ý thay đổi. Không được có tình huống cảnh, góc, camera movement của ba cảnh quay liên tiếp giống hệt nhau mà không có lý do tường thuật.
 
-### 6.3 每个镜头的输出字段
+### 6.3 Trường đầu ra cho mỗi cảnh quay
 
-每个镜头必须输出以下 15 项，缺一项即为不完整的分镜方案：
+Mỗi cảnh quay phải xuất ra 15 mục sau. Nếu thiếu một cái, kế hoạch storyboard chưa hoàn chỉnh:
 
-1. **镜头编号：** Shot 01、Shot 02……按时间顺序编号，不得跳号。
-2. **起止时间：** 例如 0-8 秒、8-15 秒，须连续覆盖总时长，不得留空档或重叠。
-3. **镜头时长：** 该镜头在成片中的使用时长，例如 8 秒。
-4. **叙事目的：** 一句话写明该镜头要讲什么，例如“建立海边世界，交代人物孤独”。
-5. **景别与拍摄角度：** 例如“大远景、平视”或“中近景、过肩视角”，须与第 2、5 节一致。
-6. **画面内容：** 画面中有什么，主体、环境、光线、色彩的具体描述。
-7. **主体动作：** 主体在做什么，动作的起点与终点，例如“从画面左侧走向右侧，停下回头”。
-8. **运镜方式：** 一种主要机位运动，例如“缓慢推镜头”或“固定机位”，须与第 3 节一致。
-9. **光线与色彩：** 光线方向、色温、明暗、色彩基调，例如“黄昏侧光、暖色调”。
-10. **人物或环境一致性要求：** 须复用的 Continuity Bible 字段，见第 7 节，例如“服装：深蓝色外套；发型：短发；光线方向：左侧”。
-11. **参考图需求：** 是否需要参考图、参考图文件名（ASCII）、参考图用途（人物/环境/构图），无参考图时写“无，文生视频”。
-12. **独立英文视频提示词：** 该镜头可直接传入视频生成工具的完整英文提示词，按 `references/prompt-template.md` 六段式模板写，包含时长/画幅、主体、场景、剧情/节拍、镜头语言、声音、参考图说明、限制清单。
-13. **前后镜头衔接方案：** 前一镜头如何进入本镜头、本镜头如何进入下一镜头，例如“动作衔接：上一镜头行走动作中点切入本镜头”或“构图衔接：上一镜头主体在右侧，本镜头主体仍在右侧”。
-14. **音乐或环境声音建议：** 该镜头的音乐段落、环境音、台词建议，见第 8 节。无音乐时写“环境音：海浪声，无音乐”。
-15. **风险等级及备用方案：** 按第 9 节评估低、中、高风险，并写明备用方案，例如“高风险：环绕镜头，备用方案为固定机位 + 缓慢推镜头”。
+1. **Số cảnh quay:** Cảnh quay 01, Cảnh quay 02...được đánh số theo thứ tự thời gian, không được phép bỏ qua.
+2. **Thời gian bắt đầu và kết thúc:** Ví dụ: 0-8 giây, 8-15 giây, phải liên tục bao trùm toàn bộ thời lượng và không được phép có khoảng trống hoặc chồng chéo.
+3. **Thời lượng cảnh quay:** Thời lượng sử dụng cảnh quay này trong phim hoàn chỉnh, ví dụ: 8 giây.
+4. **Mục đích tường thuật:** Trong một câu, hãy nêu nội dung của cảnh quay, chẳng hạn như "Thiết lập một thế giới bên bờ biển và giải thích nỗi cô đơn của nhân vật".
+5. **Cỡ cảnh và góc quay chụp:** Ví dụ: "ảnh rộng, nhìn trực diện" hoặc "cảnh cận cảnh, nhìn qua vai" phải nhất quán với Mục 2 và 5.
+6. **Nội dung khung hình:** Nội dung trong khung hình, mô tả cụ thể về chủ thể, môi trường, ánh sáng và màu sắc.
+7. **Hành động của chủ thể:** Chủ thể đang làm gì, điểm bắt đầu và điểm kết thúc của hành động, chẳng hạn như "đi từ trái sang phải khung hình, dừng lại và nhìn lại".
+8. **Phương pháp camera movement:** Camera movement chính, chẳng hạn như "push-in chậm" hoặc "máy quay cố định", phải nhất quán với Mục 3.
+9. **Ánh sáng và màu sắc:** Hướng ánh sáng, nhiệt độ màu, ánh sáng và bóng râm, tông màu, chẳng hạn như "ánh sáng lúc hoàng hôn, tông màu ấm".
+10. **Yêu cầu về tính nhất quán nhân vật hoặc môi trường:** Các trường Continuity Bible phải được sử dụng lại, xem Phần 7, ví dụ: "Quần áo: áo khoác màu xanh đậm; kiểu tóc: tóc ngắn; hướng sáng: trái".
+11. **Yêu cầu về ảnh tham khảo:** Có cần ảnh tham khảo hay không, tên file ảnh tham khảo (ASCII), mục đích của ảnh tham khảo (nhân vật/môi trường/bố cục), nếu không có ảnh tham khảo, hãy viết "không có, text-to-video".
+12. **Prompt video tiếng Anh độc lập:** Cảnh quay này có thể được chuyển trực tiếp vào prompt tiếng Anh hoàn chỉnh của công cụ tạo video, được viết theo mẫu sáu đoạn `references/prompt-template.md`, bao gồm thời lượng/khung hình, chủ đề, cảnh, cốt truyện/nhịp điệu, ngôn ngữ quay, âm thanh, mô tả ảnh tham khảo và danh sách hạn chế.
+13. **Kế hoạch kết nối ảnh trước và ảnh sau:** Cách ảnh trước đi vào ảnh này và ảnh này đi vào ảnh tiếp theo như thế nào, chẳng hạn như "kết nối hành động: điểm giữa hành động đi bộ của ảnh trước cắt vào ảnh này" hoặc "kết nối bố cục: chủ thể của ảnh trước ở bên phải và chủ thể của ảnh này vẫn ở bên phải."
+14. **Gợi ý về âm nhạc hoặc âm thanh môi trường:** Để biết các đoạn nhạc, âm thanh môi trường và gợi ý hội thoại cho cảnh quay này, hãy xem Phần 8. Khi không có âm nhạc, hãy viết "Âm thanh môi trường: âm thanh của sóng, không có âm nhạc".
+15. **Mức độ rủi ro và phương án dự phòng:** Đánh giá mức độ rủi ro thấp, trung bình và cao theo Mục 9 và ghi ra phương án dự phòng như "Rủi ro cao: orbit shot, phương án dự phòng là máy quay cố định + chậm push-in".
 
-### 6.4 分镜工作流
+### 6.4 Workflow của storyboard
 
-- **默认先完成完整分镜方案，经用户确认后再逐个生成，不自动批量消耗额度。** 分镜方案本身不消耗视频生成额度；生成须逐个经用户明确确认，不得在用户只确认了分镜方案的情况下自动批量生成全部镜头。
-- 分镜方案确认后，逐个生成每个镜头，每段生成后抽帧自查，手工抽帧即可，不使用任何第三方脚本。音频、口型、动态连贯性必须明说、交用户终验。
-- 生成顺序默认按时间顺序逐个生成；用户要求先生成关键镜头时，尊重用户选择，但须在方案中注明生成顺序与衔接风险。
-- 分镜方案确认后如需修改镜头，须重新确认修改后的分镜表，不得在未确认的情况下直接生成修改后的镜头。
+- **Theo mặc định, kế hoạch storyboard hoàn chỉnh được hoàn thành trước, sau đó được tạo tuần tự sau khi người dùng xác nhận và hạn mức không được tự động sử dụng theo đợt.** Bản thân kế hoạch storyboard không tiêu tốn hạn mức tạo video; việc tạo phải được người dùng xác nhận rõ ràng từng cái một và tất cả các cảnh quay không được tự động tạo theo đợt khi người dùng chỉ xác nhận kế hoạch storyboard.
+- Sau khi kế hoạch storyboard được xác nhận, mỗi cảnh quay sẽ được tạo tuần tự. Sau khi mỗi phân đoạn được tạo ra, các khung sẽ được trích xuất để tự kiểm tra. Chỉ cần trích xuất frame theo cách thủ công mà không cần sử dụng bất kỳ tập lệnh nào của bên thứ ba. Âm thanh, lip-sync và tính mạch lạc của chuyển động phải được nêu rõ ràng và gửi cho người dùng để xác minh lần cuối.
+- Thứ tự lần tạo được mặc định tạo tuần tự theo thứ tự thời gian; khi người dùng yêu cầu tạo các ảnh chụp chính trước, lựa chọn của người dùng sẽ được tôn trọng, nhưng thứ tự tạo và rủi ro kết nối phải được ghi chú trong kế hoạch.
+- Nếu bạn cần sửa đổi cảnh quay sau khi kế hoạch storyboard được xác nhận, bạn phải xác nhận lại storyboard đã sửa đổi. Bạn không được trực tiếp tạo ảnh đã sửa đổi mà không có xác nhận.
 
-### 6.5 分镜表模板（示例格式，非实验结论）
+### 6.5 Mẫu storyboard (dạng mẫu, kết luận phi thực nghiệm)
 
 ```
-| 镜头 | 起止时间 | 时长 | 叙事目的 | 景别与角度 | 运镜 | 风险 |
-| Shot 01 | 0-8s | 8s | 建立世界 | 大远景、平视 | 固定机位 | 低 |
-| Shot 02 | 8-16s | 8s | 人物进入 | 远景、平视 | 缓慢推镜头 | 中 |
-| Shot 03 | 16-24s | 8s | 情绪转折 | 中近景、平视 | 固定机位 | 低 |
-| Shot 04 | 24-30s | 6s | 收束 | 远景、俯视 | 缓慢拉镜头 | 中 |
+| Cảnh quay | Mốc thời gian | Thời lượng | Mục đích tường thuật | Cỡ cảnh và góc quay | Camera movement | Rủi ro |
+| Shot 01 | 0-8s | 8s | Thiết lập thế giới | Extreme wide shot, eye level | Máy quay cố định | Thấp |
+| Shot 02 | 8-16s | 8s | Nhân vật xuất hiện | Wide shot, eye level | Push-in chậm | Trung bình |
+| Shot 03 | 16-24s | 8s | Chuyển cảm xúc | Medium close-up, eye level | Máy quay cố định | Thấp |
+| Shot 04 | 24-30s | 6s | Kết thúc | Wide shot, high angle | Pull-out chậm | Trung bình |
 ```
 
-上表仅为格式示例，不是某次实验的结果，不得作为已验证的性能结论引用。
+Bảng trên chỉ là một ví dụ về định dạng, không phải là kết quả của thử nghiệm và không được trích dẫn làm kết luận về hiệu năng đã được xác minh.
 
-## 7. 跨镜头一致性系统
+## 7. Hệ thống nhất quán xuyên cảnh quay
 
-### 7.1 Continuity Bible 连续性档案
+### 7.1 Continuity Bible — hồ sơ nhất quán
 
-每个多镜头项目必须建立一份 Continuity Bible，记录以下字段。字段缺失时，跨镜头一致性无从谈起：
+Mỗi dự án nhiều camera phải tạo một Continuity Bible ghi lại các trường sau. Khi thiếu các trường, tính nhất quán xuyên cảnh quay là không thể:
 
-- **人物面部特征：** 面部轮廓、眼睛、鼻子、嘴唇、肤色、年龄感，不得用“好看”“漂亮”之类的模糊词代替具体特征。
-- **发型：** 长度、颜色、发型、发际线、是否戴帽子或头饰。
-- **服装：** 上衣、下装、鞋子、颜色、款式、材质、配饰，不得在不同镜头中无理由更换服装。
-- **道具：** 关键道具的名称、外观、颜色、位置、用途。
-- **环境：** 地点、地貌、建筑、植被、水文、地面材质。
-- **时间：** 一天中的时间、季节、天气。
-- **天气：** 晴、阴、雨、雪、雾、风，不得在同一场戏中无理由变化。
-- **光线方向：** 光源方向（左侧、右侧、正面、背面、顶部）、色温、明暗。
-- **色彩基调：** 冷色调、暖色调、中性色调、具体主色。
-- **空间方向：** 人物左右位置、运动方向、视线方向、轴线位置。
-- **关键动作：** 贯穿全片的关键动作、姿态、手势。
+- **Đặc điểm khuôn mặt của nhân vật:** Đường nét khuôn mặt, mắt, mũi, môi, màu da, tuổi tác. Không được sử dụng những từ mơ hồ như "đẹp" và "đẹp" để thay thế những đặc điểm cụ thể.
+- **Kiểu tóc:** Độ dài, màu sắc, kiểu tóc, đường chân tóc, dù đội mũ hay vương miện.
+- **Quần áo:** Áo, quần, giày, màu sắc, kiểu dáng, chất liệu, phụ kiện. Không được thay quần áo mà không có lý do trong những cảnh quay khác nhau.
+- **Đạo cụ:** Tên, hình dáng, màu sắc, vị trí và mục đích của đạo cụ chính.
+- **Môi trường:** Vị trí, địa hình, tòa nhà, thảm thực vật, thủy văn và vật liệu nền đất.
+- **Thời gian:** Thời gian trong ngày, mùa, thời tiết.
+- **Thời tiết:** Nắng, mây, mưa, tuyết, sương mù, gió, không được thay đổi vô cớ trong cùng một khung cảnh.
+- **Hướng ánh sáng:** Hướng nguồn sáng (trái, phải, trước, sau, trên), nhiệt độ màu, ánh sáng và bóng râm.
+- **Tông màu:** Tông lạnh, tông ấm, tông trung tính, tông màu chủ đạo cụ thể.
+- **Hướng không gian:** Vị trí bên trái và bên phải của nhân vật, hướng di chuyển, hướng nhìn và vị trí trục.
+- **Các hành động chính:** Các hành động, tư thế và cử chỉ chính xuyên suốt bộ phim.
 
-Continuity Bible 须在分镜方案确认前建立，并在每个镜头的第 10 项“人物或环境一致性要求”中引用相关字段。人物描述在全片各段逐字复用，改写是变脸第一诱因，见 `references/prompt-template.md` 写作纪律。
+Continuity Bible phải được thiết lập trước khi kế hoạch storyboard được xác nhận và các trường liên quan phải được tham chiếu trong Mục 10 "Yêu cầu về tính nhất quán của nhân vật hoặc môi trường" của mỗi cảnh quay. Mô tả nhân vật được sử dụng lại nguyên văn trong mọi phần của phim. Viết lại là nguyên nhân hàng đầu gây đổi mặt. Xem `references/prompt-template.md` Kỷ luật viết.
 
-### 7.2 参考素材复用
+### 7.2 Tái sử dụng tài liệu tham khảo
 
-- 优先复用经过确认的参考素材。已确认的参考图、已生成的关键镜头尾帧、已确认的人物描述，优先在后续镜头中复用，不得每个镜头重新设计人物或环境。
-- 参考图只传 ASCII 文件名；临时目录的文件可能被清理，传图前先确认文件存在。预先裁切参考图时另存新文件，不得覆盖原始参考图。
-- 人像任务以参考图为唯一人物视觉依据，减少重复的外貌描述，不擅自重新设计五官。风景任务以可靠参考照片为准，未经核实的地理细节不得冒充事实。
+- Ưu tiên tái sử dụng các ảnh/tài liệu tham khảo đã xác nhận. Ảnh tham khảo đã được xác nhận, khung hình cuối cùng được tạo của các cảnh quay chính và mô tả nhân vật đã được xác nhận sẽ được ưu tiên sử dụng lại trong các cảnh quay tiếp theo. Nhân vật hoặc môi trường không được phép thiết kế lại cho mỗi lần quay.
+- Chỉ tên file ASCII của ảnh tham khảo được truyền đi; các file trong thư mục tạm thời có thể bị xóa, vì vậy hãy xác nhận rằng file đó tồn tại trước khi tải ảnh lên. Khi crop trước ảnh tham khảo, hãy lưu file mới và không ghi đè lên ảnh tham khảo gốc.
+- Tác vụ chân dung sử dụng ảnh tham khảo làm cơ sở trực quan duy nhất cho nhân vật, giảm bớt những mô tả ngoại hình lặp đi lặp lại và không thiết kế lại nét mặt khi chưa được phép. Việc chỉ định phong cảnh dựa trên các khung hình tham khảo đáng tin cậy và các chi tiết địa lý chưa được xác minh không được coi là thực tế.
 
-### 7.3 尾帧接续与风险
+### 7.3 Tiếp tục khung cuối và rủi ro
 
-- 如工具支持，可建议使用上一镜头尾帧作为下一镜头参考，但须同时说明三项风险：**身份漂移**（人物面部可能逐渐偏离原始参考）、**画质衰减**（多次接续后画质可能下降）、**误差累积**（每段的小偏差会累积成大偏差）。
-- 尾帧接续的目标是尽可能保持连贯，不保证完全连贯。接续标识可接续同一生成上下文，见 `references/model-notes.md`。
-- **不得承诺人物或场景绝对一致。** 不承诺跨段不换脸、不承诺场景不断裂、不承诺服装发型全程不变。动手前须向用户说明该能力边界。
-- 跨镜头一致性验收见第 10 节：主体与场景稳定性 15 分、镜头连续性与衔接 15 分，须按 Continuity Bible 逐项核对，不得用“看起来差不多”代替验收。
+- Nếu công cụ hỗ trợ, nên sử dụng khung hình cuối cùng của cảnh quay trước làm tham chiếu cho cảnh quay tiếp theo, nhưng phải giải thích cùng lúc ba rủi ro: **trôi lệch danh tính** (khuôn mặt nhân vật có thể lệch dần so với tham chiếu ban đầu), **suy giảm chất lượng hình ảnh** (chất lượng hình ảnh có thể giảm sau nhiều kết nối) và **tích lũy lỗi** (những sai lệch nhỏ trong mỗi phân đoạn sẽ tích lũy thành sai lệch lớn).
+- Mục tiêu của việc tiếp tục khung hình cuối cùng là duy trì tính liên tục nhiều nhất có thể nhưng tính liên tục hoàn toàn không được đảm bảo. Mã continuation có thể tiếp tục bối cảnh tạo tương tự, xem `references/model-notes.md`.
+- **Không hứa hẹn sự nhất quán tuyệt đối về nhân vật hoặc cảnh quay.** Chúng tôi không hứa rằng khuôn mặt sẽ không thay đổi giữa các phân đoạn, cảnh quay sẽ không bị gián đoạn cũng như quần áo và kiểu tóc sẽ không thay đổi trong toàn bộ quá trình. Giới hạn của khả năng này phải được giải thích cho người dùng trước khi hành động.
+- Để nghiệm thu tính nhất quán xuyên cảnh quay, xem Phần 10: 15 điểm cho độ ổn định của chủ thể và cảnh, 15 điểm cho tính liên tục và kết nối của ảnh và phải được kiểm tra từng mục theo Continuity Bible. "Trông giống nhau" không được dùng thay cho nghiệm thu.
 
-## 8. 音乐与剪辑协作
+## 8. Hợp tác âm nhạc và chỉnh sửa
 
-### 8.1 音乐驱动的分镜
+### 8.1 Storyboard dựa trên âm nhạc
 
-- 支持根据用户提供的音乐时长、歌词、段落结构、节拍信息设计分镜。音乐信息须由用户提供，或由用户明确授权从其提供的音乐文件中读取。
-- 分镜须与音乐段落结构对齐：前奏、主歌、副歌、桥段、尾奏分别对应不同的镜头节奏与情绪强度。副歌段落通常对应情绪高点与更快切镜，前奏与尾奏通常对应更长的建立与收束镜头。
-- 歌词关键句须对应具体的镜头与画面内容，例如歌词“回到海边”对应人物走向海边的镜头。歌词与画面不一致时，须在方案中说明。
+- Hỗ trợ thiết kế storyboard dựa trên thời lượng nhạc, lời bài hát, cấu trúc đoạn văn và thông tin beat do người dùng cung cấp. Thông tin âm nhạc phải do người dùng cung cấp hoặc được người dùng ủy quyền rõ ràng để được đọc từ các file nhạc do người dùng cung cấp.
+- Phân cảnh phải phù hợp với cấu trúc của các đoạn nhạc: phần giới thiệu, đoạn thơ, đoạn điệp khúc, nhịp cầu, phần kết tuần tự tương ứng với tiết tấu cảnh quay và cường độ cảm xúc khác nhau. Đoạn điệp khúc thường tương ứng với những đoạn cao trào đầy cảm xúc và những đoạn cắt nhanh hơn, trong khi phần giới thiệu và kết thúc thường tương ứng với những cảnh mở đầu và kết thúc dài hơn.
+- Câu then chốt của lời bài hát phải tương ứng với cảnh quay, nội dung cảnh quay cụ thể. Ví dụ: lời bài hát "Back to the Beach" tương ứng với cảnh nhân vật đang đi bộ đến bãi biển. Nếu lời bài hát không phù hợp với hình ảnh thì phải giải thích trong kế hoạch.
 
-### 8.2 BPM 与节拍点
+### 8.2 BPM và điểm nhịp
 
-- **只有工具实际支持音频分析并成功读取时，才能报告实测 BPM、节拍点和音乐时间节点。** 报告时须写明工具名称、读取时间、实测数值与置信度。
-- **否则明确标注为人工提供或估算信息。** 用户提供的 BPM 标注为“用户提供：120 BPM”；根据音乐风格估算的 BPM 标注为“估算：约 120 BPM，未实测”；不得将估算值表述为实测值，不得编造节拍点与音乐时间节点。
-- 本技能不接受音频输入，见 `references/model-notes.md`。不得声称已通过音频分析读取了用户未提供的音乐文件。
+- **Số đo thực tế BPM, điểm nhịp và nút thời gian âm nhạc chỉ có thể được báo cáo nếu công cụ thực sự hỗ trợ phân tích âm thanh và đọc thành công.** Tên công cụ, thời gian đọc, giá trị đo được và mức độ tin cậy phải được nêu rõ khi báo cáo.
+- **Thông tin được đánh dấu rõ ràng là được cung cấp thủ công hoặc ước tính.** BPM do người dùng cung cấp được đánh dấu là "Người dùng cung cấp: 120 BPM"; BPM ước tính dựa trên phong cách âm nhạc được đánh dấu là "ước tính: khoảng 120 BPM, không đo được"; các giá trị ước tính không được biểu thị dưới dạng giá trị đo được và các điểm nhịp và nút thời gian âm nhạc không được chế tạo.
+- Skill này không chấp nhận input âm thanh, xem `references/model-notes.md`. Không thể khẳng định rằng file nhạc mà người dùng chưa cung cấp đã được đọc qua phân tích âm thanh.
 
-### 8.3 剪辑输出
+### 8.3 Đầu ra clip
 
-- 输出适合剪映等后期工具使用的镜头排序、剪辑时间表、转场建议和音乐同步方案。剪辑时间表须包含每个镜头的起止时间、使用时长、转场方式、音乐段落对应关系。
-- 转场建议须写明转场类型（硬切、淡入淡出、叠化、动作衔接）与转场时间点，不得只写“转场自然”。
-- 音乐同步方案须写明每个镜头的音乐段落、节拍点、歌词关键句与画面内容的对应关系。
-- **不得声称已经自动操作剪映或完成实际剪辑，除非真实执行并验证。** 本技能不操作剪映，不调用剪映 API，不自动剪辑。输出的是剪辑方案与时间表，不是已完成的剪辑成品。用户须在剪映中手动按方案执行，或另行授权真实的剪辑操作。
+- Xuất ra trình tự cảnh quay, lịch trình chỉnh sửa, đề xuất chuyển tiếp và kế hoạch đồng bộ hóa âm nhạc phù hợp để sử dụng với các công cụ hậu kỳ như CapCut. Lịch trình chỉnh sửa phải bao gồm thời gian bắt đầu và kết thúc của mỗi cảnh quay, thời lượng sử dụng, phương pháp chuyển tiếp và mối quan hệ tương ứng giữa các đoạn nhạc.
+- Gợi ý chuyển tiếp phải nêu rõ loại chuyển tiếp (cắt cứng, mờ dần, hòa tan, kết nối hành động) và thời gian chuyển tiếp. Đừng chỉ viết "chuyển tiếp tự nhiên".
+- Phương án đồng bộ âm nhạc phải xác định rõ sự tương ứng giữa các đoạn nhạc, điểm beat, lời chủ đạo của từng cảnh quay và nội dung cảnh quay.
+- **Không tuyên bố đã chỉnh sửa tự động hoặc hoàn thành dựng thật trừ khi nó thực sự được thực hiện và xác minh.** Skill này không thực hiện cắt, không gọi cắt API và không tự động chỉnh sửa. Đầu ra là kế hoạch và tiến độ chỉnh sửa chứ không phải sản phẩm chỉnh sửa hoàn chỉnh. Người dùng phải thực hiện kế hoạch chỉnh sửa theo cách thủ công hoặc ủy quyền cho thao tác chỉnh sửa thực tế.
 
-## 9. 运镜风险与成本控制
+## 9. Kiểm soát rủi ro và chi phí camera movement
 
-### 9.1 风险分级（继承风景大师）
+### 9.1 Phân loại rủi ro (Kế thừa từ Bậc thầy phong cảnh)
 
-继承风景大师的低、中、高风险分级原则，见风景模块第 9 节。分级适用于本模块的全部十三类运镜，不得另立一套互相冲突的分级：
+Kế thừa các nguyên tắc phân loại rủi ro thấp, trung bình và cao của Bậc thầy phong cảnh, xem module phong cảnh Phần 9. Việc phân loại áp dụng cho tất cả 13 loại chuyển động trong module này và không được thiết lập các phân loại xung đột:
 
-- **低风险建议：** 固定机位、自然环境微动。模型最容易执行，稳定性最高。
-- **中风险建议：** 缓慢推进、横向滑行、拉远、升高揭示、摇镜头、俯仰镜头、光学变焦。模型可能执行，但容易出现方向、速度、透视偏差，须在方案中写明风险与备用方案。
-- **高风险建议：** 环绕飞行、复合运镜、焦点转换、第一人称视角、无人机航拍中的大幅复合运动。模型最难执行，容易出现主体漂移、角度跳变、焦点错误、本人入镜，须在方案中明确说明真实性与稳定性风险，不得以“保证”承诺结果。
+- **Cấp rủi ro thấp:** máy quay cố định, môi trường tự nhiên có chuyển động nhẹ. Mô hình này dễ thực hiện nhất và có độ ổn định cao nhất.
+- **Cấp rủi ro trung bình:** Push-in chậm, truck ngang, pull-out, crane lên reveal, pan, tilt, optical zoom. Mô hình có thể được thực hiện nhưng dễ bị sai lệch về phương hướng, tốc độ và phối cảnh. Rủi ro và phương án dự phòng phải được ghi rõ trong kế hoạch.
+- **Cấp rủi ro cao:** Bay vòng tròn, camera movement phức hợp, rack focus, first-person POV và camera movement lớn trong drone aerial shot. Mô hình này là khó thực hiện nhất vì nó dễ bị lệch chủ thể, lệch góc, lỗi lấy nét và người xuất hiện trong khung hình. Rủi ro về tính xác thực và ổn định phải được nêu rõ trong kế hoạch và kết quả không được "đảm bảo". **Mức độ rủi ro là khuyến nghị kỹ thuật sơ bộ và không thể hiện kết quả đo lường thực tế toàn diện.** Việc phân cấp xuất phát từ khả năng quan sát hạn chế của module phong cảnh EXP-001 và EXP-002, cũng như trải nghiệm sáng tạo chưa được xác minh của module này. Việc phân cấp không nên được thể hiện dưới dạng một kết luận về hiệu năng chẳng hạn như "camera movement có rủi ro trung bình chắc chắn sẽ thất bại" hoặc "camera movement có rủi ro thấp chắc chắn sẽ thành công". Việc phân cấp phải được đánh giá trong Decision Engine Bước 8, đồng thời việc chấm điểm và cơ sở lý luận phải được ghi lại trong quy trình.
 
-**风险等级属于初步工程建议，不代表全面实测结果。** 分级来自风景模块 EXP-001 与 EXP-002 的有限观察，以及本模块尚未验证的创作经验，不得把分级表述为“中风险运镜一定失败”或“低风险运镜一定成功”之类的性能结论。分级须在 Decision Engine 第 8 步评估，并在方案中写明分级与理由。
+### 9.2 Kiểm soát chi phí (Kế thừa Bậc thầy phong cảnh và Global Rules)
 
-### 9.2 成本控制（继承风景大师与全局规则）
+- Kế thừa quy tắc kiểm soát chi phí đánh giá lại lộ trình kỹ thuật nếu các vấn đề tương tự không được cải thiện hai lần, xem module phong cảnh Mục 7 và 14, SKILL.md Operating Rules Điều 12. Khi cùng một vấn đề không được cải thiện trong hai lần thử nghiệm liên tiếp, lộ trình kỹ thuật sẽ được đánh giá lại trước và không lặp lại một cách mù quáng. Đánh giá lại bao gồm nhưng không giới hạn ở: thay đổi quỹ đạo của máy quay, chuyển sang máy quay cố định, chuyển sang quay mặt đất, crop trước ảnh tham khảo, điều chỉnh mức độ sáng tạo, tạm dừng hướng và yêu cầu người dùng quyết định bước tiếp theo.
+- Nếu nó vẫn cần được tạo sau khi đánh giá lại, thực tế là nó không được cải thiện trong hai lần trước, lộ trình kỹ thuật của thay đổi này và tiêu chí nghiệm thu phải được nêu trong kế hoạch và phải được người dùng xác nhận rõ ràng trước khi nó được tạo một lần và nó sẽ không được tự động tạo lại.
+- Theo mặc định, kế hoạch storyboard hoàn chỉnh được hoàn thành trước, sau đó được tạo tuần tự sau khi người dùng xác nhận. Hạn mức không được tự động tiêu thụ theo đợt. Xem Phần 6.4. Bản thân kế hoạch storyboard không tiêu tốn hạn mức; việc tạo ra nó phải được người dùng xác nhận rõ ràng từng cái một.
 
-- 继承两次同类问题未改善即重新评估技术路线的成本控制规则，见风景模块第 7 节与第 14 节、SKILL.md Operating Rules 第 12 条。同一问题连续两次实验未改善时，优先重新评估技术路线，不盲目重复生成。重新评估包括但不限于：更换运镜轨迹、改用固定机位、改用地面摄影、预先裁切参考图、调整创作等级、暂停该方向并请用户决定下一步。
-- 重新评估后仍需生成时，须在方案中写明前两次未改善的事实、本次改变的技术路线、以及本次的验收标准，并经用户明确确认后才生成一次，不自动重新生成。
-- 默认先完成完整分镜方案，经用户确认后再逐个生成，不自动批量消耗额度，见第 6.4 节。分镜方案本身不消耗额度；生成须逐个经用户明确确认。
+### 9.3 Kinh nghiệm thất bại từ hai thử nghiệm phong cảnh trước
 
-### 9.3 此前两次风景实验的运镜失败经验
+Ghi lại trải nghiệm thất bại của hai thử nghiệm phong cảnh trước đó mà không sửa đổi các trường hợp ban đầu và khái quát hóa kết quả thất bại thành các quy tắc chung cho tất cả các cảnh:
 
-记录此前两次风景实验的运镜失败经验，不修改原始案例，不将失败结果推广为所有场景的普遍规律：
+- **EXP-001 (2026-12-02):** Yêu cầu push-in chậm. Việc quan sát khung hình cho thấy kết quả là pull-out/crane lên chậm. Con đường phía trước dần dần thu hẹp và di chuyển sang mép trái, tỷ lệ của hồ tiếp tục mở rộng. Đánh giá chủ quan 83/100, camera movement 10/15, ổn định thời gian 8/10. Hồ sơ case: Hồ sơ thử nghiệm, không có trong gói phát hành này
+- **EXP-002 (2026-12-02):** Chỉ các prompt camera movement được tối ưu hóa, thay đổi thành một đoạn hướng dẫn chuyển động vật lý (độ cao/tốc độ không đổi, góc tilt/hướng bay/tiêu cự cố định, tiến tuyến tính dọc theo hướng chung của bờ hồ, không theo khúc cua của bờ hồ để thay đổi hướng, gimbal ổn định, không rung, không nâng/lùi/pull-out), chuyến bay về phía trước chưa được thực hiện và quan sát khung hình vẫn pull-out/crane lên chậm, với tỷ lệ thay đổi từ 0 đến 2 giây EXP-001 rõ ràng hơn. Điểm được xác nhận là 63/75, 15 điểm cho camera movement và 10 điểm cho ổn định thời gian đang chờ nghiệm thu và sẽ không được tính. File trường hợp: Hồ sơ thử nghiệm, không có trong gói phát hành này
+- **Nguyên tắc ghi chép:** Hai nội dung trên là quan sát thực tế đã được lưu trữ, hồ sơ case gốc không được sửa đổi. "Cả hai thử nghiệm đều không thể tiến lên phía trước" không nên khái quát hóa thành một quy tắc chung như "Tất cả các kịch bản không thể tiến lên phía trước" hoặc "push-in phải thất bại trong tất cả các kịch bản". Đối với các hạn chế như mẫu đơn, lần tạo đơn, khung hình tham khảo không nhất quán và seed ngẫu nhiên không thể kiểm soát, hãy xem Phần 12 của module phong cảnh, cũng áp dụng cho các trích dẫn kinh nghiệm của module này.
+- **Cảm hứng cho module này:** push-in, push-in flycam, orbit shot phải được đánh giá là rủi ro cao hoặc rủi ro trung bình và phải ghi các phương án thay thế trong kế hoạch (chẳng hạn như chuyển sang máy quay cố định, chuyển sang pull-out từ từ, chuyển sang quay mặt đất). Đừng viết những lời hứa hẹn như "lần này chúng ta nhất định sẽ có thể tiến về phía trước" trong kế hoạch.
 
-- **EXP-001（2026-12-02）：** 要求缓慢推进，抽帧观察为缓慢拉远/升高，前景公路逐步变窄、移向左边缘，湖面占比持续扩大。主观评价 83 / 100，运镜 10 / 15、时序 8 / 10。案例文件：实验记录，未包含在本发布包中
-- **EXP-002（2026-12-02）：** 仅优化运镜提示词，改为单一段落的物理运动指令（恒定高度/速度、固定俯仰角/航向/焦距、沿湖岸大致方向直线推进、不跟随湖岸弯曲改航向、云台稳定、无抖动、无上升/后退/拉远），仍未执行向前飞行，抽帧观察仍为缓慢拉远/升高，0 至 2 秒的变化比 EXP-001 更明显。已确认得分 63 / 75，运镜 15 分与时序 10 分待验收，不计入。案例文件：实验记录，未包含在本发布包中
-- **记录原则：** 以上两条为已归档的实际观察，不得修改原始案例文件。不得将“两次实验均未实现向前推进”推广为“所有场景都无法实现向前推进”或“推镜头在所有场景都一定失败”之类的普遍规律。单样本、单次生成、参考图画幅不一致、随机种子不可控等限制，见风景模块第 12 节，同样适用于本模块的经验引用。
-- **对本模块的启示：** 推镜头、航拍推进、环绕镜头须按高风险或中风险评估，并在方案中写明备用方案（例如改用固定机位、改用缓慢拉远、改用地面摄影）。不得在方案中写“本次一定能实现向前推进”之类的承诺。
+## 10. Hệ thống nghiệm thu chất lượng
 
-## 10. 质量验收体系
+### 10.1 Hệ thống đánh giá 100 điểm độc lập
 
-### 10.1 独立 100 分评价体系
+Module này thiết lập hệ thống đánh giá 100 điểm độc lập và không thể trộn điểm với module chân dung Phần 10 và module phong cảnh Phần 5. Khi sử dụng nhiều module cùng lúc, chúng phải được nghiệm thu và ghi riêng.
 
-本模块建立独立 100 分评价体系，不得与人像模块第 10 节、风景模块第 5 节混用分数。多模块同时使用时，分别验收，分别记录。
-
-| 分项 | 满分 | 验收要点 |
+| Mục phụ | Điểm đầy đủ | Những điểm chính để nghiệm thu |
 | --- | --- | --- |
-| 叙事与情绪表达 | 20 | 故事是否清晰、情绪是否准确、镜头是否服务于叙事而非炫技 |
-| 景别与构图准确性 | 15 | 实际景别是否与提示词一致、构图是否合理、裁切位置是否正确 |
-| 运镜指令执行准确性 | 20 | 实际运镜是否与提示词一致、方向、速度、幅度、起点、终点是否符合指令 |
-| 镜头运动自然程度 | 15 | 运动是否平滑、速度是否均匀、起止是否自然、有无抖动或跳变 |
-| 主体与场景稳定性 | 15 | 主体是否漂移、变形、换脸，场景是否漂移、变形、拼贴 |
-| 镜头连续性与衔接 | 15 | 跨镜头动作、构图、光线、色彩、轴线、视线、运动方向是否连续 |
-| **合计** | **100** |  |
+| Diễn đạt tường thuật và cảm xúc | 20 | Câu chuyện có rõ ràng hay không, cảm xúc có chính xác hay không, cảnh quay có phục vụ cho câu chuyện hơn là thể hiện skill hay không |
+| Độ chính xác của cỡ cảnh và bố cục | 15 | Loại cỡ cảnh thực tế có phù hợp với prompt hay không, bố cục có hợp lý hay không và vị trí cắt có chính xác hay không |
+| Độ chính xác thực hiện của hướng dẫn camera movement | 20 | Chuyển động thực tế của camera có phù hợp với prompt hay không, hướng, tốc độ, biên độ, điểm bắt đầu và điểm kết thúc có tuân theo hướng dẫn hay không |
+| Tính tự nhiên của camera movement | 15 | Chuyển động có mượt mà hay không, tốc độ có đồng đều hay không, điểm bắt đầu và kết thúc có tự nhiên hay không, có giật/rung không |
+| Sự ổn định của chủ thể và cảnh | 15 | Liệu đối tượng có bị trôi, biến dạng, thay đổi khuôn mặt hay không và cảnh có bị trôi, biến dạng và cắt dán hay không |
+| Tính liên tục và kết nối cảnh quay | 15 | Liệu hành động, bố cục, ánh sáng, màu sắc, trục, đường ngắm và hướng chuyển động có liên tục trong các cảnh quay hay không |
+| **Tổng cộng**| **100** | |
 
-### 10.2 N/A 与已确认得分
+### 10.2 N/A và điểm đã xác nhận
 
-- **单镜头任务不适用的项目标注 N/A，并报告实际适用满分。** 例如单镜头任务的“镜头连续性与衔接”不适用，标注 N/A，实际适用满分为 85 分（100 - 15），已确认得分按 85 分满分报告，不得直接换算为 100 分总分。
-- 多镜头任务中某一分项因素材缺失无法确认时，同样标注 N/A 或待验收，并报告实际适用满分。
-- **未确认的动态项目标注待验收，不计入已确认得分。** 静态抽帧不能确认的动态项目（例如运镜平滑度、云层与水面连续性、动态视差、音频）必须标注为待验收，不得编造评分，不得计入已确认得分。已确认得分只计可从静态抽帧确认的分项，并须写明已确认满分。
-- **视觉美感不能抵消核心指令执行失败。** 画面再美，如果运镜方向错误（例如要求推进却执行拉远）、景别错误（例如要求特写却执行远景）、主体漂移或衔接断裂，运镜指令执行准确性与镜头连续性分项须如实扣分，不得用叙事与情绪表达的高分掩盖核心指令的失败。验收结论须同时记录已确认得分、待验收项和对照基线，不得只报一个总分掩盖偏差。
-- 正式对照实验的验收结论须区分实际观察、主观评价和待验证假设，不编造数据。正式实验必须归档至 `cases/`，见第 14 节。
+- **Các mục không áp dụng cho nhiệm vụ một cảnh quay đơn sẽ được đánh dấu N/A và báo cáo điểm đầy đủ thực tế áp dụng.** Ví dụ: "tính liên tục và kết nối của cảnh quay" của nhiệm vụ một cảnh quay đơn không được áp dụng và được đánh dấu N/A. Điểm tối đa áp dụng thực tế là 85 điểm (100 - 15). Điểm được xác nhận được báo cáo là điểm đầy đủ 85 điểm và không thể chuyển đổi trực tiếp thành thang điểm 100.
+- Khi một mục phụ nhất định trong tác vụ nhiều cảnh quay bị thiếu và không thể xác nhận, mục đó cũng sẽ được đánh dấu N/A hoặc đang chờ nghiệm thu và điểm đầy đủ thực tế áp dụng sẽ được báo cáo.
+- **Các hạng mục động chưa được xác nhận sẽ được đánh dấu để nghiệm thu và sẽ không được tính vào điểm đã xác nhận.** Các mục động không thể xác nhận bằng cách frame tĩnh trích xuất (chẳng hạn như độ mượt của camera movement, tính liên tục của mây và mặt nước, thị sai động, âm thanh) phải được đánh dấu là đang chờ nghiệm thu và điểm không được bịa đặt hoặc đưa vào điểm đã xác nhận. Điểm được xác nhận chỉ tính các mục có thể xác nhận từ khung tĩnh và phải ghi rõ điểm đầy đủ được xác nhận.
+- **Vẻ đẹp hình ảnh không thể bù đắp được lỗi thực thi lệnh cốt lõi.** Ảnh dù đẹp đến đâu nhưng nếu hướng camera movement sai (ví dụ khi yêu cầu đẩy camera về phía trước nhưng vẫn thực hiện zoom), cảnh quay sai (ví dụ yêu cầu cận cảnh nhưng lại thực hiện cảnh quay dài), chủ thể bị lệch hoặc đứt kết nối, phải bị trừ điểm về độ chính xác của hướng dẫn camera movement và tính liên tục của cảnh quay. Điểm cao về diễn đạt tường thuật và cảm xúc không được dùng để che đậy sự thất bại của các hướng dẫn cốt lõi. Kết luận nghiệm thu phải đồng thời ghi lại điểm đã xác nhận, các hạng mục chờ nghiệm thu và baseline đối chứng. Không được chỉ báo một tổng điểm để che đậy sai lệch.
+- Kết luận nghiệm thu của thí nghiệm đối chứng chính thức phải phân biệt giữa quan sát thực tế, đánh giá chủ quan và giả thuyết cần kiểm chứng, không bịa đặt dữ liệu. Các thí nghiệm chính thức phải được nộp trong `cases/`, xem Phần 14.
 
-## 11. 模块协作
+## 11. Hợp tác module
 
-- **人像大师负责人物真实性与表演。** 人物面部特征、皮肤微观纹理、眼部细节、发丝、微表情、表演分级、固定机位与最小动作，以人像模块为准。
-- **风景大师负责环境真实性与空间表现。** 地貌、植被、水文、建筑、光线、色彩、空间层次、时序稳定性，以风景模块为准。
-- **运镜大师负责景别、镜头语言、叙事分镜及镜头衔接。** 景别体系、运镜体系、Decision Engine、叙事与构图、分镜引擎、Continuity Bible、音乐与剪辑协作，以本模块为准。
-- **多模块同时使用时，根据用户主要创作目标确定主模块，并明确镜头运动、人物表演、环境变化之间的优先级。** 例如以人物为主、风景为背景时，主模块为人像，运镜须服从人物表演的固定机位与最小动作，不得用大幅运镜破坏人物稳定性；以风景为主、人物仅为点缀时，主模块为风景，运镜须服从环境真实性与空间表现；以叙事与分镜为主时，主模块为运镜大师，人像与风景为辅助，须在方案中写明主模块与优先级。
-- **不得擅自覆盖已冻结模块的核心规则。** 人像模块 V1.1 与风景模块 V1.1 均为暂时冻结版本，未经用户明确授权，不得修改其核心模块文件，不得以本模块的规则覆盖其 Decision Engine、表演分级、运镜风险分级、参考图画幅一致性、验收体系或成本控制规则。如有冲突，以冻结模块的规则为准，并在方案中说明；确需调整时，须经用户明确授权后才可修改。
-- 三个模块的验收体系不同，不得混用分数：人像按人像模块第 10 节 100 分体系，风景按风景模块第 5 节 100 分体系，运镜按本模块第 10 节 100 分体系；同时出现时分别验收，分别记录。
+- **Người vẽ chân dung chịu trách nhiệm về tính xác thực và diễn xuất của các nhân vật.** Các đặc điểm trên khuôn mặt, kết cấu vi mô của da, chi tiết mắt, tóc, biểu cảm vi mô, phân loại diễn xuất, máy quay cố định và chuyển động tối thiểu đều phải tuân theo module chân dung.
+- **Bậc thầy phong cảnh chịu trách nhiệm về tính chân thực của môi trường và sự thể hiện không gian.** Landforms, vegetation, hydrology, architecture, light, color, spatial hierarchy, and temporal stability are subject to module phong cảnh.
+- **Module camera movement chịu trách nhiệm về hệ thống cỡ cảnh, ngôn ngữ camera, storyboard tường thuật và kết nối cảnh quay.** Hệ thống cỡ cảnh, hệ thống camera movement, Decision Engine, tường thuật và bố cục, công cụ storyboard, Continuity Bible, cộng tác âm nhạc và biên tập đều tuân theo module này.
+- **Khi sử dụng nhiều module cùng lúc, hãy xác định module chính theo mục tiêu sáng tạo chính của người dùng và làm rõ mức độ ưu tiên giữa camera movement, nhân vật diễn xuất và những thay đổi về môi trường.** Ví dụ: khi nhân vật là chủ thể chính và phong cảnh là hậu cảnh, module chính là chân dung và camera movement phải tuân theo diễn xuất máy quay cố định của nhân vật và các chuyển động tối thiểu. camera movement lớn không được phá hủy độ ổn định của nhân vật; khi phong cảnh là chủ thể chính và các nhân vật chỉ là vật trang trí thì module chính là phong cảnh và camera movement phải tuân theo tính xác thực của môi trường và biểu hiện không gian; khi tường thuật và storyboard là trọng tâm, module chính là module camera movement, còn module chân dung và phong cảnh hỗ trợ. Module chính và mức độ ưu tiên phải được nêu trong kế hoạch.
+- **Không ghi đè các quy tắc cốt lõi của module cố định mà không được phép.** Module chân dung V1.1 và module phong cảnh V1.1 đều là các phiên bản tạm thời đóng băng. Nếu không có sự cho phép rõ ràng từ người dùng, các file module cốt lõi của họ có thể không được sửa đổi và phân loại Decision Engine, diễn xuất, phân loại rủi ro vận hành máy quay, tính nhất quán của tỷ lệ khung hình của ảnh tham khảo, hệ thống nghiệm thu hoặc quy tắc kiểm soát chi phí có thể không bị các quy tắc của module này ghi đè. Nếu có xung đột thì nguyên tắc đóng băng module sẽ được áp dụng và ghi rõ trong kế hoạch; khi thực sự cần điều chỉnh, việc sửa đổi phải được thực hiện với sự cho phép rõ ràng của người dùng.
+- Hệ thống nghiệm thu của ba module là khác nhau và không được trộn lẫn điểm số: ảnh chân dung dựa trên hệ thống 100 điểm ở Mục 10 của module chân dung, phong cảnh dựa trên hệ thống 100 điểm ở Mục 5 của module phong cảnh và camera movement dựa trên hệ thống 100 điểm ở Mục 10 của module này; nếu chúng xuất hiện cùng lúc thì sẽ được nghiệm thu riêng và ghi riêng.
 
-## 12. 中文快捷调用
+## 12. Câu lệnh nhanh tiếng Việt
 
-**主口令：启动运镜大师**
+**Câu lệnh chính: khởi động bậc thầy camera movement**
 
-- 用户说“启动运镜大师”时，自动调用 Cinematic Camera & Storyboard Engine V1.0 运镜模块。
-- 触发后先读取 `references/cinematic-camera-storyboard.md`，再按本模块第 4 节 Camera Decision Engine 执行，不得跳过模块文件直接写提示词。
-- 默认使用中文沟通，输出可执行的专业英文提示词。分镜方案用中文写，独立英文视频提示词用英文写。
-- 触发后用简体中文了解用户的创作需求：创作目标与故事主题、单镜头还是多镜头、主要主体及视觉重点、需要表达的情绪、合适的景别与角度、主要镜头运动、运镜风险等级、文生还是图生、参考图与画幅是否一致、镜头时长与可执行性、验收标准及备用路线。用户没给的信息优先根据上下文判断，只有影响创作结果的重要信息才询问用户，不要猜测后直接生成。
-- 未经用户明确确认，不得生成视频，不得消耗视频生成额度。口令本身不是生成授权，只是调用模块、开始了解需求。
+- Khi người dùng nói "khởi động bậc thầy camera movement", module camera movement Cinematic Camera & Storyboard Engine V1.0 sẽ tự động được gọi.
+- Sau khi kích hoạt, đọc `references/cinematic-camera-storyboard.md` trước, sau đó thực thi theo Mục 4 Camera Decision Engine của module này. Đừng bỏ qua file module và viết prompt trực tiếp.
+- giao tiếp bằng tiếng Việt được sử dụng theo mặc định để xuất ra các prompt tiếng Anh chuyên nghiệp có thể thực thi được. Kế hoạch storyboard được viết bằng tiếng Việt và prompt video độc lập bằng tiếng Anh được viết bằng tiếng Anh.
+- Sau khi kích hoạt, hãy sử dụng tiếng Việt để hiểu nhu cầu sáng tạo của người dùng: mục tiêu sáng tạo và chủ đề câu chuyện, một cảnh quay đơn hay nhiều cảnh quay, chủ thể chính và trọng tâm hình ảnh, cảm xúc cần thể hiện, cỡ cảnh và góc quay thích hợp, camera movement chính, mức độ rủi ro của camera, text-to-video hoặc image-to-video, liệu ảnh tham khảo có nhất quán với khung hình hay không, thời lượng quay và khả năng thực thi, tiêu chí nghiệm thu và lộ trình thay thế. Thông tin không do người dùng cung cấp sẽ được đánh giá dựa trên ngữ cảnh trước tiên. Chỉ những thông tin quan trọng ảnh hưởng đến kết quả tạo mới được yêu cầu người dùng. Đừng đoán và tạo ra nó trực tiếp.
+- Video không được tạo và hạn mức tạo video không được sử dụng nếu không có xác nhận rõ ràng từ người dùng. Bản thân câu lệnh không tạo ra ủy quyền, nó chỉ gọi module và bắt đầu hiểu các yêu cầu.
 
-**自然语言触发（与主口令等效）：**
+**Kích hoạt ngôn ngữ tự nhiên (tương đương với câu lệnh chính):**
 
-以下说法同样自动调用运镜模块，不需要用户先说主口令：
+Câu lệnh sau cũng tự động gọi module camera movement mà không cần người dùng phải nói câu lệnh chính trước:
 
-- 帮我设计电影级运镜
-- 帮我制作电影分镜
-- 帮我规划一段30秒电影视频
-- 帮我设计多个镜头的衔接方案
-- 其他意思相同、明确指向电影级运镜、电影分镜或多镜头衔接的自然语言表述
+- Giúp tôi thiết kế camera movement điện ảnh
+- Giúp tôi tạo storyboard phim
+- Giúp mình dàn dựng video phim 30 giây
+- Giúp tôi thiết kế sơ đồ kết nối cho nhiều cảnh quay
+- Các cách diễn đạt ngôn ngữ tự nhiên khác có cùng ý nghĩa chỉ rõ camera movement ở chuẩn điện ảnh, storyboard phim hoặc kết nối nhiều cảnh quay
 
-触发判断以用户意图为准，不以是否逐字说出主口令为准。意图不明确时，先用一句话向用户确认是不是要做电影运镜或分镜，再进入模块流程，不要擅自按运镜模块执行其他任务。
+Phán quyết kích hoạt dựa trên ý định của người dùng chứ không phải câu lệnh chính có được nói nguyên văn hay không. Khi ý định không rõ ràng, trước tiên hãy sử dụng một câu để xác nhận với người dùng xem bạn muốn thực hiện camera movement phim hay storyboard, sau đó tham gia quy trình module. Không tự ý gọi module camera movement để thực hiện các tác vụ khác khi chưa được phép.
 
-## 13. 版本与安全管理
+## 13. Quản lý phiên bản và bảo mật
 
-- 修改前备份相关文件，备份放在技能自动发现范围之外。本次 V1.4-dev 开发的备份见 `(local backup, not included in this release)`，内含 V1.3-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001、EXP-002 与人像 EXP-002 的案例文件原样。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/cinematic-camera-storyboard.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 更新 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md` 及必要的提示词模板。本次更新见 `CHANGELOG.md` V1.4-dev。
-- 主技能版本升级至 V1.4-dev。风景模块保持 V1.1 冻结，人像模块保持 V1.1 冻结，本模块为 V1.0。
-- 保留全部历史实验和原始素材。不得覆盖、删除或替换用户提供的原始参考图、原始视频文件和已交付的成片；需要新版本时另存新文件。预先裁切参考图时同样另存新文件，不得覆盖原始参考图。
-- **本模块尚未经过正式实战验证，不得编造实验结论。** 本模块的全部规则属于创作策略与初步工程建议，不得表述为已验证的模型性能结论。正式实验须归档至 `cases/`，见第 14 节。
-- 安全与成本控制服从 SKILL.md Operating Rules：第 2 条未经用户明确确认不生成、不消耗额度；第 10 条不自动重新生成；第 11 条不覆盖或删除原始素材；第 12 条同一问题连续两次实验未改善时优先重新评估技术路线。
-- 本次开发为纯文本开发，未生成图片或视频，未消耗额度，未安装脚本或依赖，未调用外部服务。遇到安全警告立即停止。
+- Sao lưu các file liên quan trước khi sửa đổi và đặt bản sao lưu ngoài phạm vi skill tự động khám phá. Bản sao lưu của quá trình phát triển V1.4-dev này có thể được tìm thấy tại `(local backup, not included in this release)`, chứa các phiên bản V1.3-dev `SKILL.md`, `CHANGELOG.md`, `INSTALL-NOTES.md`, `references/cinematic-landscape.md`, `references/prompt-template.md`, `references/ultra-realistic-portrait.md`, cũng như các file case gốc của EXP-001, EXP-002 và EXP-002 chân dung. Phương pháp khôi phục: ghi đè file tương ứng bằng file trong thư mục sao lưu và xóa `references/cinematic-camera-storyboard.md` mới được thêm vào; file trường hợp sẽ chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm được lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật `SKILL.md`, `CHANGELOG.md`, `INSTALL-NOTES.md` và các mẫu prompt cần thiết. Bản cập nhật này có sẵn trong `CHANGELOG.md` V1.4-dev.
+- Phiên bản skill chính được nâng cấp lên V1.4-dev. module phong cảnh giữ V1.1 đóng băng, module chân dung giữ V1.1 đóng băng, module này là V1.0.
+- Bảo quản tất cả các thí nghiệm lịch sử và tài liệu gốc. Không ghi đè, xóa hoặc thay thế ảnh tham khảo gốc, file video gốc và file đã bàn giao do người dùng cung cấp; khi cần phiên bản mới phải lưu thành file mới. Khi crop trước ảnh tham khảo, một file mới cũng được lưu và ảnh tham khảo gốc không được ghi đè.
+- **Module này chưa được xác minh chính thức trong thực chiến và không được phép đưa ra kết luận thử nghiệm bịa đặt.** Tất cả các quy tắc trong module này là các chiến lược sáng tạo và đề xuất kỹ thuật sơ bộ và không được thể hiện dưới dạng kết luận về hiệu năng mô hình đã được xác minh. Các thí nghiệm chính thức phải được nộp trong `cases/`, xem Phần 14.
+- Tuân thủ SKILL.md Operating Rules về an toàn và chi phí: Điều 2 không tạo hoặc tiêu tốn hạn mức nếu không có xác nhận rõ ràng của người dùng; Điều 10 không tự động tái tạo; Điều 11 không ghi đè hoặc xóa tài liệu gốc; Điều 12. Ưu tiên đánh giá lại lộ trình kỹ thuật khi cùng một vấn đề chưa được cải thiện trong hai lần thử nghiệm liên tiếp.
+- Sự phát triển này là sự phát triển văn bản thuần túy, không có hình ảnh hoặc video nào được tạo ra, không tiêu tốn hạn mức, không cài đặt tập lệnh hoặc phần phụ thuộc và không có dịch vụ bên ngoài nào được gọi. Dừng ngay khi gặp cảnh báo an toàn.
 
-## 14. 实验经验
+## 14. Trải nghiệm thực nghiệm
 
-- 本模块为 V1.0 新建，截至 2026-12-02 尚未完成正式实验。正式实验必须归档至 `cases/`，区分实际观察、主观评价和待验证假设，不编造数据。
-- 本节的结论只来自已归档的实验记录，不得在实验前写入未经验证的性能结论。本模块第 2、3、9、10 节的分级、风险判断与验收方法，均属于创作策略与初步工程建议，不是已验证的模型性能结论。
-- 未来实验须优先通过不同场景和原生画幅参考图积累经验，经验须归档后才可作为升级依据。精确运镜控制尚未通过实战验收，见风景模块第 12 节与第 8 节，该结论同样适用于本模块，不得在本模块中写“本模块已验证精确运镜”之类的结论。
-- 本模块的首次正式实验，须在案例文件中同时记录已确认得分、待验收项和对照基线，并按第 10 节报告实际适用满分，不得只报一个总分掩盖偏差。
+- Module này mới dành cho V1.0 và chưa hoàn thành thử nghiệm chính thức kể từ ngày 2026-12-02. Các thí nghiệm chính thức phải được nộp vào `cases/`, phân biệt giữa quan sát thực tế, đánh giá chủ quan và giả thuyết cần kiểm tra và không tạo nên dữ liệu.
+- Các kết luận trong phần này chỉ được lấy từ hồ sơ thí nghiệm đã lưu trữ, không được viết kết luận thực nghiệm chưa được kiểm chứng trước khi thí nghiệm. Các phương pháp phân loại, đánh giá và chấp nhận rủi ro trong Phần 2, 3, 9 và 10 của module này đều là các chiến lược sáng tạo và đề xuất kỹ thuật sơ bộ, chưa được xác minh kết luận về hiệu năng mô hình.
+- Trong các thử nghiệm sau này, phải ưu tiên tích lũy kinh nghiệm thông qua các cảnh khác nhau và ảnh tham khảo khung gốc. Trải nghiệm phải được lưu trữ trước khi có thể sử dụng làm cơ sở cho việc nâng cấp. Việc kiểm soát camera movement chính xác vẫn chưa được nghiệm thu trong thực chiến. Xem Phần 12 và 8 của module phong cảnh. Kết luận này cũng áp dụng cho module này. Không nên viết các kết luận như "Module này đã xác minh camera movement chính xác" trong module này.
+- Đối với thí nghiệm chính thức đầu tiên của module này, điểm xác nhận, các hạng mục chờ nghiệm thu và baseline đối chứng phải được ghi đồng thời vào hồ sơ case và phải báo cáo toàn bộ điểm thực tế áp dụng theo quy định tại Mục 10. Không được chỉ báo một tổng điểm để che đậy sai lệch.

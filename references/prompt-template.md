@@ -1,132 +1,132 @@
-# 六段式提示词模板
+# Mẫu prompt sáu phần
 
-> 写完后给用户定稿，定稿原样传入视频生成工具。默认用简体中文与用户交流，视频生成提示词默认用英文。
+> Sau khi viết xong, đưa bản chốt cuối cho người dùng; bản chốt được truyền nguyên văn vào công cụ tạo video. Mặc định giao tiếp với người dùng bằng tiếng Việt, còn prompt tạo video mặc định bằng tiếng Anh.
 
-## 通用模板
+## Mẫu chung
 
 ```
-[时长/画幅] [一句话场景]
+[Thời lượng / tỷ lệ khung hình] [Một câu mô tả bối cảnh]
 
-人物：年龄 / 性别 / 外貌特征 / 服装 / 发型（精确到颜色款式）
-场景：地点 / 时间 / 光线 / 氛围
+Nhân vật: tuổi / giới tính / ngoại hình / trang phục / kiểu tóc (chính xác đến màu sắc và kiểu dáng)
+Bối cảnh: địa điểm / thời gian / ánh sáng / không khí
 
-剧情/节拍（带时间轴）：
-  0-2秒：...
-  2-5秒：...
+Cốt truyện / nhịp (có timeline):
+ 0-2 giây: ...
+ 2-5 giây: ...
 
-镜头语言：机位 / 运镜 / 景别 / 手持或稳定 / 禁止的运镜
+Ngôn ngữ camera: vị trí máy quay / camera movement / cỡ cảnh / handheld hoặc ổn định / camera movement bị cấm
 
-声音：环境音 / 拟音 / 台词（注明）
-对白语言：按具体创作要求决定；无对白则删
+Âm thanh: âm thanh môi trường / Foley / lời thoại (ghi rõ)
+Ngôn ngữ lời thoại: xác định theo yêu cầu sáng tạo cụ thể; nếu không có lời thoại thì xóa mục này
 
-参考图说明：（只参考人物/服装/场景中的哪部分；文件名须为 ASCII）
+Ghi chú ảnh tham khảo: (chỉ tham khảo phần nào của nhân vật / trang phục / bối cảnh; tên file phải là ASCII)
 
-限制：不要……（逐条列出禁止项：穿模、变形、磨皮、特定内容等）
+Giới hạn: không... (liệt kê từng điều cấm: xuyên vật thể, biến dạng, làm mịn da, nội dung cụ thể...)
 ```
 
-## 变体模板
+## Mẫu biến thể
 
-### POV 生活流
+### POV đời thường
 
-- 开头声明：全程严格第一人称，镜头就是（男友/朋友）的眼睛，本人绝不入镜，只允许手或前臂偶尔出现在画面边缘。
-- 如需“本人禁入镜”，写成强约束并单独成段，弱约束会被模型忽略。
+- Mở đầu phải tuyên bố: toàn bộ video là first-person nghiêm ngặt, camera chính là mắt của (bạn trai / bạn bè), người cầm máy tuyệt đối không vào khung hình, chỉ cho phép bàn tay hoặc cẳng tay thỉnh thoảng xuất hiện ở rìa hình.
+- Nếu cần điều kiện “người cầm máy cấm vào khung hình”, hãy viết thành ràng buộc mạnh và tách riêng một đoạn; ràng buộc yếu sẽ bị mô hình bỏ qua.
 
-### 口播 talking-head
+### Talking-head
 
-- 人物正对镜头、视线看镜头；注明“非自拍，画面中不出现相机/手机”。
-- 台词用引号标出，注明语气、尾音、口型同步要求。
+- Nhân vật đối diện camera và nhìn thẳng vào camera; ghi rõ “không phải selfie, trong hình không xuất hiện camera/điện thoại”.
+- Lời thoại đặt trong dấu ngoặc kép, đồng thời nêu yêu cầu về ngữ khí, âm cuối và đồng bộ lip-sync.
 
-### 多段长片（>10 秒）
+### Video dài nhiều đoạn (>10 giây)
 
-- 每段一个独立提示词，段首声明：本段为 30 秒短片的第 N 段（X-Y 秒），延续上一段的同一人物/场景/光线/质感，人物服装发型面容严格保持一致。
-- 每段只写本段的 2-3 个镜头，不写全片。
-- 生成时用上一段的接续标识接续。
+- Mỗi đoạn dùng một prompt độc lập. Đầu đoạn tuyên bố: đây là đoạn thứ N (X-Y giây) của video ngắn 30 giây, tiếp nối cùng nhân vật / bối cảnh / ánh sáng / chất liệu của đoạn trước; trang phục, kiểu tóc và khuôn mặt nhân vật phải giữ nhất quán nghiêm ngặt.
+- Mỗi đoạn chỉ viết 2-3 cảnh quay của đoạn đó, không viết toàn bộ video.
+- Khi tạo, dùng định danh tiếp nối của đoạn trước để nối mạch.
 
-## 写作纪律
+## Kỷ luật viết
 
-- 人物描述在全片各段逐字复用，改写是变脸第一诱因。
-- 时间轴按 10 秒一段写，不要写 15/30 秒的长轴（模型会压缩）。
-- 限制清单宁多勿少；失败过的项（穿模、入镜、磨皮）显式列入。
+- Mô tả nhân vật phải được tái sử dụng nguyên văn trong mọi đoạn của video; viết lại là nguyên nhân lớn nhất gây đổi khuôn mặt.
+- Timeline viết theo từng đoạn 10 giây, không viết trục dài 15/30 giây (mô hình sẽ nén thời gian).
+- Danh sách giới hạn thà nhiều còn hơn thiếu; các lỗi từng xảy ra (xuyên vật thể, vào khung hình, làm mịn da) phải được liệt kê tường minh.
 
-## 风景摄影约束（V1.3-dev，见 `references/cinematic-landscape.md` 第 2、9、10、11 节）
+## Ràng buộc quay phong cảnh (V1.3-dev, xem `references/cinematic-landscape.md` mục 2, 9, 10, 11)
 
-- 拒绝游戏画面感、塑料质感、过度饱和、过度锐化、虚假 HDR 及廉价特效。
-- 默认不添加电影颗粒、人工光晕和过度锐化；需要时须由用户明确要求。
-- 不使用 720p、4K、8K 等分辨率描述作为真实感保证；分辨率描述仅属于视觉引导，不代表实际输出规格。
-- 未经核实的地理细节不得冒充事实；真实地点还原须以可靠信息和参考图为准，虚构风景须明确标注。AI 生成的艺术化地理场景不得作为真实地理还原证据。
-- 单个 10 秒镜头默认采用一种主要运镜轨迹，不得堆叠多种大幅运镜。
-- 风景提示词中“人物”一段改为“主体”一段：主要视觉主体 / 地貌 / 植被 / 水文 / 建筑 / 光线 / 氛围，其余六段式结构不变。
-- 参考图画幅一致性：优先使用与目标视频画幅一致的参考图；9:16 视频优先使用 9:16 参考图，16:9 视频优先使用 16:9 参考图。画幅不一致时，优先建议预先裁切并确认构图，不将裁切过程完全交给视频模型；预先裁切须另存新文件，不得覆盖原始参考图。
-- 运镜风险分级：固定机位与自然环境微动为低风险，缓慢推进、横向滑行、拉远、升高揭示为中风险，环绕飞行和复合运镜为高风险；分级属于初步工程经验，并非经过全面实测的模型性能结论。
-- 运镜提示词优化：优先采用简洁、明确、无冲突的物理运动描述，避免重复堆叠同一动作；时间轴改为 0-10 秒单一段落时，运镜本身只在镜头语言一节出现一次。不得宣称精简提示词一定能够改善运镜。
-- 质量验收：视觉美感与指令执行准确性分别评价；静态抽帧不能确认的动态项目必须标注为待验收，不得编造评分，不得计入已确认得分。
+- Từ chối cảm giác hình game, chất liệu nhựa, bão hòa quá mức, sharpening quá mức, HDR giả và hiệu ứng rẻ tiền.
+- Mặc định không thêm film grain, lens flare nhân tạo và sharpening quá mức; nếu cần phải do người dùng yêu cầu rõ.
+- Không dùng mô tả độ phân giải 720p, 4K, 8K... như bảo chứng cho độ chân thực; mô tả độ phân giải chỉ là định hướng thị giác, không đại diện cho thông số đầu ra thực tế.
+- Chi tiết địa lý chưa xác minh không được mạo nhận là sự thật; việc tái hiện địa điểm thật phải dựa trên thông tin đáng tin và ảnh tham khảo, còn phong cảnh hư cấu phải ghi rõ. Bối cảnh địa lý do AI nghệ thuật hóa không được dùng làm bằng chứng tái hiện địa lý thật.
+- Một cảnh quay 10 giây mặc định chỉ dùng một quỹ đạo camera movement chính, không chồng nhiều camera movement lớn.
+- Trong prompt phong cảnh, mục “nhân vật” đổi thành mục “chủ thể”: chủ thể thị giác chính / địa hình / thực vật / thủy văn / kiến trúc / ánh sáng / không khí; cấu trúc sáu phần còn lại giữ nguyên.
+- Tính nhất quán tỷ lệ khung hình của ảnh tham khảo: ưu tiên ảnh tham khảo cùng tỷ lệ với video mục tiêu; video 9:16 ưu tiên ảnh 9:16, video 16:9 ưu tiên ảnh 16:9. Khi tỷ lệ khác nhau, ưu tiên đề xuất crop trước và xác nhận bố cục, không giao toàn bộ việc crop cho mô hình video; file crop trước phải lưu thành file mới, không ghi đè ảnh tham khảo gốc.
+- Phân loại rủi ro camera movement: máy quay cố định và chuyển động nhỏ tự nhiên của môi trường là rủi ro thấp; push-in chậm, truck ngang, pull-out, crane lên reveal là rủi ro trung bình; bay orbit và camera movement tổng hợp là rủi ro cao. Đây là kinh nghiệm kỹ thuật sơ bộ, không phải kết luận hiệu năng mô hình đã được kiểm chứng toàn diện.
+- Tối ưu prompt camera movement: ưu tiên mô tả chuyển động vật lý ngắn gọn, rõ ràng, không xung đột; tránh lặp chồng cùng một hành động. Khi timeline đổi thành một đoạn 0-10 giây, camera movement chỉ xuất hiện một lần trong mục ngôn ngữ camera. Không được tuyên bố prompt ngắn gọn chắc chắn cải thiện camera movement.
+- Nghiệm thu chất lượng: đánh giá riêng vẻ đẹp thị giác và độ chính xác thực thi prompt; hạng mục động không thể xác nhận bằng frame tĩnh phải đánh dấu chờ nghiệm thu, không bịa điểm và không tính vào điểm đã xác nhận.
 
-## 运镜与分镜摄影约束（V1.4-dev，见 `references/cinematic-camera-storyboard.md` 第 1-3、5-10 节）
+## Ràng buộc camera movement và storyboard (V1.4-dev, xem `references/cinematic-camera-storyboard.md` mục 1-3, 5-10)
 
-- 镜头服务于叙事、情绪和视觉表达，而不是单纯炫技；复杂运镜不代表高级摄影。
-- 景别七种：大远景、远景、全景、中景、中近景、特写、极致特写；单个 10 秒镜头默认只使用一种主要景别。
-- 运镜十三类：固定机位、推镜头、拉镜头、横向移动、跟拍、摇镜头、俯仰镜头、升降镜头、环绕镜头、光学变焦、焦点转换、第一人称视角、无人机航拍；单个 10 秒镜头默认只使用一种主要机位运动，复合运镜属于高风险。
-- 明确区分物理机位运动、光学变焦、焦点变化和拍摄视角，不得混为一谈；推镜头不得写成 `zoom in`，横向移动不得写成摇镜头，俯仰不得写成升降。
-- 运镜风险分级：固定机位与自然环境微动为低风险，缓慢推进、横向滑行、拉远、升高揭示、摇镜头、俯仰镜头、光学变焦为中风险，环绕飞行、复合运镜、焦点转换、第一人称视角、无人机航拍中的大幅复合运动为高风险；分级属于初步工程建议，并非经过全面实测的模型性能结论。
-- 长视频分镜：支持 30、60、90、180 秒及自定义时长规划；当前单次生成按实际工具支持的时长上限执行，单条约 10 秒，不得将长视频规划冒充一次性长视频生成能力；区分生成素材时长与最终剪辑使用时长；默认先完成完整分镜方案，经用户确认后再逐个生成，不自动批量消耗额度。
-- 跨镜头一致性：建立 Continuity Bible，记录人物面部特征、发型、服装、道具、环境、时间、天气、光线方向、色彩基调、空间方向及关键动作；优先复用经过确认的参考素材；不得承诺人物或场景绝对一致。
-- 音乐与剪辑：只有工具实际支持音频分析并成功读取时，才能报告实测 BPM、节拍点和音乐时间节点，否则明确标注为人工提供或估算信息；不得声称已经自动操作剪映或完成实际剪辑，除非真实执行并验证。
-- 质量验收：视觉美感与指令执行准确性分别评价，视觉美感不能抵消核心指令执行失败；单镜头不适用的项目标注 N/A 并报告实际适用满分；静态抽帧不能确认的动态项目必须标注为待验收，不得编造评分，不得计入已确认得分。
-- 不得承诺底层视频模型能够精确执行所有运镜指令，不得宣称本技能能保证精确运镜。
+- Cảnh quay phục vụ tường thuật, cảm xúc và biểu đạt thị giác, không phải để khoe kỹ thuật; camera movement phức tạp không đồng nghĩa với quay phim cao cấp.
+- Bảy loại cỡ cảnh: extreme wide shot, wide shot, full shot, medium shot, medium close-up, close-up, extreme close-up; một cảnh quay 10 giây mặc định chỉ dùng một cỡ cảnh chính.
+- Mười ba loại camera movement: máy quay cố định, push-in, pull-out, lateral camera movement, tracking shot, pan, tilt, crane movement, orbit shot, optical zoom, rack focus, first-person POV, drone aerial shot; một cảnh quay 10 giây mặc định chỉ dùng một chuyển động vật lý chính của máy quay, camera movement tổng hợp thuộc rủi ro cao.
+- Phân biệt rõ chuyển động vật lý của máy quay, optical zoom, thay đổi focus và góc quay; không được trộn lẫn. Push-in không được viết là `zoom in`, lateral camera movement không được viết thành pan, tilt không được viết thành crane movement.
+- Phân loại rủi ro camera movement: máy quay cố định và chuyển động nhỏ tự nhiên của môi trường là rủi ro thấp; push-in chậm, truck ngang, pull-out, crane lên reveal, pan, tilt, optical zoom là rủi ro trung bình; bay orbit, camera movement tổng hợp, rack focus, first-person POV và chuyển động tổng hợp lớn trong drone aerial shot là rủi ro cao. Đây là đề xuất kỹ thuật sơ bộ, không phải kết luận hiệu năng mô hình đã được kiểm chứng toàn diện.
+- Storyboard video dài: hỗ trợ lập kế hoạch 30, 60, 90, 180 giây và thời lượng tùy chỉnh. Mỗi lần tạo hiện tại chạy theo giới hạn thời lượng thực tế của công cụ, một clip khoảng 10 giây; không được mạo nhận kế hoạch video dài là khả năng tạo video dài một lần. Phân biệt thời lượng footage được tạo và thời lượng cuối cùng dùng trong dựng. Mặc định hoàn thành toàn bộ phương án storyboard trước, sau khi người dùng xác nhận mới tạo từng đoạn; không tự động tiêu hao hạn mức hàng loạt.
+- Tính nhất quán xuyên cảnh quay: lập Continuity Bible ghi lại đặc điểm khuôn mặt, kiểu tóc, trang phục, đạo cụ, môi trường, thời gian, thời tiết, hướng sáng, tông màu, phương hướng không gian và hành động then chốt; ưu tiên tái sử dụng tài liệu tham khảo đã xác nhận; không hứa nhân vật hoặc bối cảnh nhất quán tuyệt đối.
+- Âm nhạc và dựng: chỉ khi công cụ thực sự hỗ trợ phân tích âm thanh và đọc thành công mới được báo cáo BPM, điểm nhịp và mốc thời gian âm nhạc đo thực tế; nếu không phải ghi rõ là do người dùng cung cấp hoặc ước lượng. Không được tuyên bố đã tự động thao tác Jianying/CapCut hoặc hoàn thành dựng thật trừ khi đã thực thi và xác minh.
+- Nghiệm thu chất lượng: đánh giá riêng vẻ đẹp thị giác và độ chính xác thực thi prompt; vẻ đẹp thị giác không thể bù cho lỗi thực thi prompt cốt lõi. Hạng mục không áp dụng cho một cảnh quay đơn được đánh dấu N/A và báo cáo tổng điểm áp dụng thực tế. Hạng mục động không thể xác nhận bằng frame tĩnh phải đánh dấu chờ nghiệm thu, không bịa điểm và không tính vào điểm đã xác nhận.
+- Không được hứa mô hình video nền tảng có thể thực thi chính xác mọi camera movement; không được tuyên bố skill này bảo đảm camera movement chính xác.
 
-## 人像摄影约束（V1.3，见 `references/ultra-realistic-portrait.md` 第 6.1、12-14 节）
+## Ràng buộc quay chân dung (V1.3, xem `references/ultra-realistic-portrait.md` mục 6.1, 12-14)
 
-- 不使用 720p、4K、8K 等分辨率描述作为真实感保证；分辨率描述仅属于视觉引导，不代表实际输出规格。
-- 超写实人像默认不添加电影颗粒、人工光晕和过度锐化；需要时须由用户明确要求。
-- 景深按构图选择，优先保证重要五官清晰，不机械地使用 f/1.8。
-- 皮肤真实感优先于滤镜效果。
-- 不可突破的质量底线：禁止塑料皮肤、蜡像感、过度磨皮和人工锐化；不得因 Clean Skin 优先级而失效。
+- Không dùng mô tả độ phân giải 720p, 4K, 8K... như bảo chứng cho độ chân thực; mô tả độ phân giải chỉ là định hướng thị giác, không đại diện cho thông số đầu ra thực tế.
+- Chân dung siêu thực mặc định không thêm film grain, lens flare nhân tạo và sharpening quá mức; nếu cần phải do người dùng yêu cầu rõ.
+- Depth of field chọn theo bố cục, ưu tiên bảo đảm các đặc điểm khuôn mặt quan trọng rõ nét, không cứng nhắc dùng f/1.8.
+- Độ chân thực của da quan trọng hơn hiệu ứng filter.
+- Ranh giới chất lượng không được phá vỡ: cấm da nhựa, hiệu ứng tượng sáp, làm mịn da quá mức và sharpening nhân tạo; không được vô hiệu hóa vì ưu tiên Clean Skin.
 
-## 人像肤质约束（V1.3，见 `references/ultra-realistic-portrait.md` 第 12-13 节）
+## Ràng buộc chất da chân dung (V1.3, xem `references/ultra-realistic-portrait.md` mục 12-13)
 
-- 三种肤质模式：Clean Skin（AI 生成人物默认）、Natural Skin、Luxury Beauty；真实人物参考图默认保留原有身份特征和真实肤质，不按 Clean Skin 标准判定原有特征；同一部片子中途不换模式，模式须写进提示词和案例记录。
-- 参考图生成与视频生成分开写皮肤提示词，不机械堆砌限制词。
-- 参考图生成（Clean Skin）：`Clear, luminous, even-toned complexion, naturally fair skin, refined delicate skin texture, subtle realistic pores, clean and blemish-free skin, fresh natural makeup, soft translucent skin glow, cinematic beauty portrait, realistic human skin without excessive retouching.` 限制词：`No freckles, no dark spots, no acne, no acne scars, no hyperpigmentation, no enlarged pores, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing.`
-- 视频生成（Clean Skin）：`Maintain clear, luminous, even-toned skin throughout the shot, subtle realistic skin texture, natural soft skin glow, fresh natural makeup, cinematic beauty portrait.` 限制词：`No new freckles, no new dark spots, no new blemishes appearing during movement or expression changes, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing, no artificial sharpening.`
-- Natural Skin：保留自然毛孔、肤色变化和轻微不对称，天然小瑕疵不主动去掉；Luxury Beauty：高级时尚大片感，更精致、更透亮、妆感更完整，但仍受质量底线约束。
-- 真实人物参考图的雀斑、痣、疤痕、胎记、肤色等身份特征，未经用户明确授权不得改变或移除。
-- 参考图肤质前置验收不通过的，不得直接进入视频生成，须先向用户申请修正；修正版另存新文件，不覆盖原参考图。真实人物原有特征不符合 Clean Skin 审美不构成不通过，新增异常瑕疵仍按模块第 14 节处理。
+- Ba chế độ chất da: Clean Skin (mặc định cho nhân vật do AI tạo), Natural Skin, Luxury Beauty. Ảnh tham khảo người thật mặc định giữ nguyên đặc điểm nhận dạng và chất da thật, không đánh giá đặc điểm vốn có theo chuẩn Clean Skin. Không đổi chế độ giữa chừng trong cùng một video; chế độ phải ghi vào prompt và hồ sơ ca.
+- Prompt da cho tạo ảnh tham khảo và tạo video phải viết riêng, không chất đống từ hạn chế một cách máy móc.
+- Tạo ảnh tham khảo (Clean Skin): `Clear, luminous, even-toned complexion, naturally fair skin, refined delicate skin texture, subtle realistic pores, clean and blemish-free skin, fresh natural makeup, soft translucent skin glow, cinematic beauty portrait, realistic human skin without excessive retouching.` Từ hạn chế: `No freckles, no dark spots, no acne, no acne scars, no hyperpigmentation, no enlarged pores, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing.`
+- Tạo video (Clean Skin): `Maintain clear, luminous, even-toned skin throughout the shot, subtle realistic skin texture, natural soft skin glow, fresh natural makeup, cinematic beauty portrait.` Từ hạn chế: `No new freckles, no new dark spots, no new blemishes appearing during movement or expression changes, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing, no artificial sharpening.`
+- Natural Skin: giữ lỗ chân lông tự nhiên, thay đổi màu da và độ không đối xứng nhẹ, không chủ động xóa khuyết điểm nhỏ tự nhiên; Luxury Beauty: cảm giác editorial thời trang cao cấp, tinh tế hơn, trong trẻo hơn, makeup hoàn chỉnh hơn nhưng vẫn chịu ranh giới chất lượng.
+- Tàn nhang, nốt ruồi, sẹo, vết bớt, màu da... là đặc điểm nhận dạng trong ảnh tham khảo người thật; chưa được người dùng ủy quyền rõ ràng thì không được thay đổi hoặc xóa.
+- Ảnh tham khảo không vượt qua nghiệm thu trước về chất da thì không được đưa trực tiếp vào tạo video; phải xin người dùng cho phép chỉnh sửa trước. Bản chỉnh sửa lưu thành file mới, không ghi đè ảnh tham khảo gốc. Đặc điểm vốn có của người thật không hợp thẩm mỹ Clean Skin không cấu thành lỗi không đạt; khuyết điểm bất thường mới thêm vẫn xử lý theo mục 14 của module.
 
-## 人像表演提示词（V1.4，见 `references/ultra-realistic-portrait.md` 第 8.1、8.2 节）
+## Prompt diễn xuất chân dung (V1.4, xem `references/ultra-realistic-portrait.md` mục 8.1, 8.2)
 
-- 优先使用正向、整体性的电影导演语言引导表演状态，不逐项控制面部肌肉。
-- 推荐表演语言：`Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, effortless cinematic realism.`
-- 不再将 `No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change` 作为普通人像的默认限制词；仅在用户明确要求或具体镜头确实需要时使用。
-- 表演等级：Level 1 Strict Control（静态感肖像、精准身份控制、低动态场景）、Level 2 Natural Performance（普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式）、Level 3 Cinematic Performance（电影叙事、音乐 MV、情绪变化、复杂人物表演）；三级模式代表表演复杂度与生成风险，不代表画质或真实度等级。
-- 避免重复、矛盾、过度细化的限制词；保留必要的身份一致性、人体结构、肤质和视觉质量约束；不通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
+- Ưu tiên dùng ngôn ngữ đạo diễn điện ảnh tích cực, tổng thể để dẫn trạng thái diễn xuất, không điều khiển từng cơ mặt một cách máy móc.
+- Ngôn ngữ diễn xuất khuyến nghị: `Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, effortless cinematic realism.`
+- Không còn dùng `No teeth showing`, `No mouth opening`, `No smile change`, `No head turn`, `No facial expression change` làm từ hạn chế mặc định cho chân dung thông thường; chỉ dùng khi người dùng yêu cầu rõ hoặc cảnh quay cụ thể thật sự cần.
+- Cấp độ diễn xuất: Level 1 Strict Control (chân dung tĩnh, kiểm soát danh tính chính xác, cảnh ít chuyển động), Level 2 Natural Performance (chế độ ưu tiên cho chân dung thông thường, tình yêu tuổi trẻ, chân dung đời sống, cận cảnh nhân vật đám cưới), Level 3 Cinematic Performance (tường thuật điện ảnh, music video, thay đổi cảm xúc, diễn xuất nhân vật phức tạp). Ba cấp độ thể hiện độ phức tạp diễn xuất và rủi ro tạo hình, không phải cấp độ chất lượng hình ảnh hay độ chân thực.
+- Tránh từ hạn chế lặp lại, mâu thuẫn hoặc quá chi tiết; giữ các ràng buộc cần thiết về nhất quán danh tính, cấu trúc cơ thể, chất da và chất lượng thị giác; không dùng từ cảm xúc mạnh, mơ hồ gây khóc, đau khổ hoặc biểu cảm cường điệu không hợp bối cảnh.
 
-## 人像情绪真实性约束模板与提示词完整性检查（V1.5，见 `references/ultra-realistic-portrait.md` 第 21 节）
+## Mẫu ràng buộc chân thực cảm xúc chân dung và kiểm tra tính đầy đủ của prompt (V1.5, xem `references/ultra-realistic-portrait.md` mục 21)
 
-- 两段约束文本按场景需要选用，不堆叠进每次提示词；不用时不写。
-- 肤质时序一致性（Temporal Skin Consistency）：`Temporal Skin Consistency: Preserve the original clean, clear and even-toned complexion from the reference image consistently throughout the entire video, including during smiling, laughing and head movement. Maintain the original skin details and identity. Natural subtle facial flushing is allowed, but do not introduce new freckles, red spots, acne, pigmentation, blemishes or artificial skin imperfections. Preserve realistic delicate skin texture without excessive smoothing.`
-- 严格第一人称视角（Strict First-Person POV）：`Strict First-Person POV: The camera represents her boyfriend's point of view. Her boyfriend remains completely off-camera throughout the entire video. Only the woman is visible as the foreground subject.`（互动对象不是男友时，替换对应身份；“仅被摄人物为前景主体”不可省略。）
-- 提示词完整性检查（生成前逐项核对，任一项不通过先修正提示词再生成）：
-  1. 用户明确要求是否全部写入提示词（场景、人物、时长、画幅、表演等级、肤质、音频）？
-  2. 表演等级与提示词动作是否一致（Level 1 不混入 Level 3 动作；用户明确要求的动作优先）？
-  3. 参考图一致性：是否以参考图为唯一视觉依据，人物特征是否未被重新设计？
-  4. 视角：严格第一人称场景是否明确写出“镜头即互动对象视点”与“互动对象完全不入镜”？
-  5. 运镜：机位运动是否与方案一致（固定机位/推拉/跟拍），是否只用一种主要机位运动？
-  6. 肤质：Clean Skin 描述与 Temporal Skin Consistency 约束是否写入（人物场景）？
-  7. 情绪：动机是否为内在原因（情境/注意对象/记忆/关系），而非直接命令表情？情绪强度与弧线是否与场景匹配？
-  8. 音频：环境音/无背景音乐是否写明？
-- 检查须简洁高效：只补写当前场景真正需要的约束，不把全部模块规则机械堆入每次生成提示词；不导致提示词无意义膨胀。
+- Hai đoạn ràng buộc dưới đây chỉ chọn theo nhu cầu bối cảnh, không chất đống vào mọi prompt; không dùng thì không viết.
+- Temporal Skin Consistency: `Temporal Skin Consistency: Preserve the original clean, clear and even-toned complexion from the reference image consistently throughout the entire video, including during smiling, laughing and head movement. Maintain the original skin details and identity. Natural subtle facial flushing is allowed, but do not introduce new freckles, red spots, acne, pigmentation, blemishes or artificial skin imperfections. Preserve realistic delicate skin texture without excessive smoothing.`
+- Strict First-Person POV: `Strict First-Person POV: The camera represents her boyfriend's point of view. Her boyfriend remains completely off-camera throughout the entire video. Only the woman is visible as the foreground subject.` (Nếu đối tượng tương tác không phải bạn trai, thay bằng danh tính tương ứng; không được bỏ điều kiện “chỉ người được quay là chủ thể tiền cảnh”.)
+- Kiểm tra tính đầy đủ của prompt (trước khi tạo, kiểm từng mục; nếu một mục không đạt thì sửa prompt trước rồi mới tạo):
+ 1. Mọi yêu cầu rõ ràng của người dùng đã được viết vào prompt chưa (bối cảnh, nhân vật, thời lượng, tỷ lệ khung hình, cấp độ diễn xuất, chất da, âm thanh)?
+ 2. Cấp độ diễn xuất có khớp với hành động trong prompt không (Level 1 không bị trộn hành động Level 3; hành động người dùng yêu cầu rõ được ưu tiên)?
+ 3. Nhất quán ảnh tham khảo: prompt có lấy ảnh tham khảo làm căn cứ thị giác duy nhất và không thiết kế lại đặc điểm nhân vật không?
+ 4. Góc nhìn: cảnh first-person nghiêm ngặt đã viết rõ “camera là góc nhìn của đối tượng tương tác” và “đối tượng tương tác hoàn toàn không vào khung hình” chưa?
+ 5. Camera movement: chuyển động máy quay có khớp phương án không (máy quay cố định / push-pull / tracking), và chỉ dùng một chuyển động vật lý chính?
+ 6. Chất da: mô tả Clean Skin và ràng buộc Temporal Skin Consistency đã được viết chưa (với cảnh có nhân vật)?
+ 7. Cảm xúc: động lực có là nguyên nhân bên trong (tình huống / đối tượng chú ý / ký ức / mối quan hệ) thay vì ra lệnh trực tiếp cho biểu cảm không? Cường độ và cung cảm xúc có khớp bối cảnh không?
+ 8. Âm thanh: âm thanh môi trường / không nhạc nền đã ghi rõ chưa?
+- Việc kiểm tra phải ngắn gọn, hiệu quả: chỉ bổ sung ràng buộc thật sự cần cho bối cảnh hiện tại, không nhét máy móc toàn bộ quy tắc module vào mọi prompt; không làm prompt phình to vô nghĩa.
 
-## 生活纪实提示词（V1.0，见 `references/life-documentary.md` 第 2-10 节）
+## Prompt tài liệu đời sống (V1.0, xem `references/life-documentary.md` mục 2-10)
 
-- 先按模块第 3 节 Life Decision Engine 决策：核心生活事件（一个）、主要人物、环境背景、情感目标、事件因果关系、技术路线、摄影方式与画幅；再写提示词。
-- 模式：恋人视角、人间烟火、家庭温情、时代记忆、日常 Vlog、人物故事六选一；模式须写进方案，不堆叠多模式。
-- 优先使用正向、自然、具体的导演语言。推荐生活纪实导演语言：`Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, authentic everyday smartphone footage.`（手机随拍场景）或 `authentic everyday home video footage.`（家庭录像场景）。
-- 肤质：所有人物统一默认 Clean Skin，皮肤描述使用用户定稿的 Clean Skin 句子；禁止主动推荐或自动切换 Natural Skin，除非用户明确要求。
-- 仅保留与当前场景直接相关的限制词：时代场景加时代一致性限制（智能手机、现代汽车、共享单车、LED 屏、现代服装、现代建筑）；手部特写场景加手部结构限制（多指、穿模、粘连）；其余场景不堆叠全部模块规则。
-- 年代影像：1990 年代家庭录像优先 4:3 及适度模拟录像质感——`subtle analog videotape noise, slightly softened detail and natural camcorder color response`；不是电影胶片效果，不得使用电影颗粒、划痕、暗角等胶片语言；不得默认所有怀旧场景都泛黄、划痕、胶片颗粒或低画质。
-- 环境原声：生活纪实默认不添加背景音乐，用户明确要求除外；音频能力未经验证时必须说明，不得承诺一定生成。
-- 质量验收：区分抽帧验收、连续动态验收和音频验收；动态与音频项目须标注待验收，交用户终验。
+- Trước tiên quyết định theo Life Decision Engine ở mục 3 của module: một sự kiện đời sống cốt lõi, nhân vật chính, bối cảnh môi trường, mục tiêu cảm xúc, quan hệ nhân quả của sự kiện, lộ trình kỹ thuật, phương thức quay và tỷ lệ khung hình; sau đó mới viết prompt.
+- Chọn một trong sáu chế độ: góc nhìn người yêu, hơi thở đời thường, hơi ấm gia đình, ký ức thời đại, Vlog đời thường, câu chuyện nhân vật; chế độ phải ghi trong phương án, không chồng nhiều chế độ.
+- Ưu tiên ngôn ngữ đạo diễn tích cực, tự nhiên và cụ thể. Ngôn ngữ đạo diễn tài liệu đời sống khuyến nghị: `Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, authentic everyday smartphone footage.` (cảnh quay nhanh bằng điện thoại) hoặc `authentic everyday home video footage.` (cảnh home video).
+- Chất da: tất cả nhân vật thống nhất mặc định Clean Skin; mô tả da dùng câu Clean Skin người dùng đã chốt. Cấm chủ động đề xuất hoặc tự động chuyển sang Natural Skin trừ khi người dùng yêu cầu rõ.
+- Chỉ giữ từ hạn chế liên quan trực tiếp đến bối cảnh hiện tại: cảnh thời đại thêm ràng buộc nhất quán thời đại (smartphone, xe hơi hiện đại, xe đạp chia sẻ, màn hình LED, trang phục hiện đại, kiến trúc hiện đại); cảnh cận tay thêm ràng buộc cấu trúc bàn tay (thừa ngón, xuyên vật thể, dính liền); các cảnh khác không chất đống toàn bộ quy tắc module.
+- Hình ảnh thời đại: home video thập niên 1990 ưu tiên 4:3 và chất liệu video analog vừa phải — `subtle analog videotape noise, slightly softened detail and natural camcorder color response`; đây không phải hiệu ứng phim nhựa, không dùng film grain, vết trầy, vignette hay ngôn ngữ phim nhựa; không mặc định mọi cảnh hoài cổ đều vàng ố, trầy xước, film grain hoặc chất lượng thấp.
+- Âm thanh môi trường nguyên bản: tài liệu đời sống mặc định không thêm nhạc nền trừ khi người dùng yêu cầu rõ; nếu khả năng âm thanh chưa xác minh phải nêu rõ, không hứa chắc chắn sẽ tạo được.
+- Nghiệm thu chất lượng: phân biệt nghiệm thu frame trích xuất, nghiệm thu chuyển động liên tục và nghiệm thu âm thanh; hạng mục chuyển động và âm thanh phải đánh dấu chờ nghiệm thu, giao người dùng kiểm tra cuối cùng.
 
-## 多段长片用语（V1.1-dev）
+## Thuật ngữ cho video dài nhiều đoạn (V1.1-dev)
 
-- 多段提示词中用“尽可能保持人物场景连贯”，不用“保证人物场景连贯”。不承诺跨段不换脸、不承诺场景不断裂。
+- Trong prompt nhiều đoạn dùng “giữ nhân vật và bối cảnh liên tục hết mức có thể”, không dùng “bảo đảm nhân vật và bối cảnh liên tục”. Không hứa không đổi mặt xuyên đoạn, không hứa bối cảnh không đứt mạch.

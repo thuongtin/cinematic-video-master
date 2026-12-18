@@ -1,21 +1,21 @@
-# 人物一致性实战策略
+# Chiến lược thực chiến giữ nhất quán nhân vật
 
-> 诚实线：没有任何提示词技巧能强制平台锁脸。一致性是“纪律 + 概率”，不是保证。
+> Nguyên tắc trung thực: không có mẹo prompt nào có thể ép nền tảng khóa mặt nhân vật. Tính nhất quán là “kỷ luật + xác suất”, không phải bảo đảm.
 
-## 有效手段（按实测有效性排序）
+## Biện pháp hiệu quả (xếp theo mức hiệu quả thực tế)
 
-1. **人物描述逐字复用**：同一段人物描述原样粘贴进每个分段提示词，改写是变脸第一诱因。
-2. **参考图（弱）**：内置视频参考图对锁脸帮助有限。可用，但别指望。
-3. **强锁脸指令**（聊胜于无，仅在有参考图时附在提示词开头）：视频中的人物必须是参考图中的同一人，脸型、五官、眉眼间距、鼻唇比例、脸部轮廓与参考图严格一致，全程不得漂移、不得变成另一张脸、不得网红脸化；以参考图的人脸身份为最高优先级。
-4. **参考图范围声明**：只参考声明的部分（例如“只参考面部特征，不参考服装配饰发型背景”），减少模型乱抄。
-5. **接续生成**：多段长片用上一段的接续标识链式生成。
-6. **否定式锚定**：把“不要面部漂移、不要身体比例变化、不要衣服变形、不要手指畸形”列入限制清单。
+1. **Tái sử dụng nguyên văn mô tả nhân vật**: dán nguyên văn cùng một đoạn mô tả nhân vật vào prompt của mọi phân đoạn. Viết lại mô tả là nguyên nhân hàng đầu gây đổi mặt.
+2. **Ảnh tham khảo (hiệu quả yếu)**: ảnh tham khảo của video tích hợp chỉ hỗ trợ khóa mặt ở mức hạn chế. Có thể dùng, nhưng không nên kỳ vọng quá cao.
+3. **Chỉ dẫn khóa mặt mạnh** (tốt hơn là không có; chỉ thêm vào đầu prompt khi có ảnh tham khảo): người trong video phải là cùng một người trong ảnh tham khảo; hình dạng khuôn mặt, ngũ quan, khoảng cách mắt/lông mày, tỷ lệ mũi/môi và đường viền gương mặt phải khớp chặt với ảnh tham khảo; xuyên suốt video không được drift, không biến thành gương mặt khác và không bị biến thành gương mặt influencer khuôn mẫu; danh tính khuôn mặt trong ảnh tham khảo là ưu tiên cao nhất.
+4. **Khai báo phạm vi ảnh tham khảo**: chỉ tham chiếu phần đã nêu rõ (ví dụ “chỉ tham chiếu đặc điểm khuôn mặt, không tham chiếu trang phục, phụ kiện, kiểu tóc, bối cảnh”) để tránh mô hình sao chép lung tung.
+5. **Tạo nối tiếp**: với video dài nhiều đoạn, dùng continuation token của đoạn trước để tạo chuỗi liên tiếp.
+6. **Neo bằng ràng buộc phủ định**: thêm vào danh sách hạn chế các yêu cầu như “không drift khuôn mặt, không thay đổi tỷ lệ cơ thể, không biến dạng trang phục, không dị dạng ngón tay”.
 
-## 升级路径（本技能不做，告知用户）
+## Lộ trình nâng cấp (skill này không thực hiện, chỉ thông báo cho người dùng)
 
-- 严肃锁脸需求 → 第三方视频模型，用户另行确认。
-- 长期角色 → LoRA / FaceID（重型方案，另行评估）。
+- Nhu cầu khóa mặt nghiêm túc → dùng mô hình video bên thứ ba, cần người dùng xác nhận riêng.
+- Nhân vật dùng lâu dài → LoRA/FaceID (phương án nặng, cần đánh giá riêng).
 
-## 话术模板（动手前说）
+## Mẫu thoại trước khi thực hiện
 
-> 内置视频的人物一致性是弱项：跨段可能换脸，参考图可能不像。我会用逐字复用 + 接续生成 + 强锁脸指令尽量稳，但不承诺 100%。要锁脸的话走第三方。
+> Tính nhất quán nhân vật của video tích hợp là điểm yếu: nhân vật có thể đổi mặt giữa các đoạn và ảnh tham khảo có thể không giống. Tôi sẽ cố gắng ổn định bằng tái sử dụng nguyên văn mô tả, tạo nối tiếp và chỉ dẫn khóa mặt mạnh, nhưng không cam kết 100%. Nếu cần khóa mặt chặt, nên dùng giải pháp bên thứ ba.

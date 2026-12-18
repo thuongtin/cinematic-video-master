@@ -1,407 +1,407 @@
-# Ultra-Realistic Portrait Engine — 极致超写实人像创作引擎
+# Ultra-Realistic Portrait Engine — Engine chân dung siêu thực tối ưu
 
-> 模块名称：Ultra-Realistic Portrait Engine
-> 中文名称：极致超写实人像创作引擎
-> 模块版本：V1.5 Emotional Realism Edition
-> 所属技能：cinematic-video-master V2.4
-> 创建日期：2026-12-02
-> 升级日期：2026-12-02（V1.1-dev；V1.2，见第 12-16 节）；2026-12-03（V1.3 Efficiency Edition，见第 18 节；V1.4 Natural Performance Edition，见第 20 节；V1.5 Emotional Realism Edition，见第 21-22 节）
-> 底本来源：masonmosen/muse-video-prompt-skill，MIT 协议，作者 Mason Mosen
-> 性质：纯文本专业知识与执行规范，不含脚本，不含额外依赖。
-> V1.1 改动：新增第 7 节 Decision Engine（创作决策引擎）、第 8 节表演控制分级 Level 1–3，升级第 6 节人像摄影规范。详见技能根目录 `CHANGELOG.md` V1.1-dev。
-> V1.2 改动：新增第 12 节 Cinematic Clean Skin（三肤质模式与不可突破的质量底线）、第 13 节参考图肤质前置验收、第 14 节质量验收补充（评分拆分、扣分规则、审美否决）、第 15 节 Clean Skin EXP-001 对照实验（A/B 两阶段）、第 16 节版本与安全管理。第 1-11 节原文保留，V1.1 历史评分不追溯修改。详见技能根目录 `CHANGELOG.md` V1.5-dev。
-> V1.3 改动（Efficiency Edition，2026-12-03，用户授权解除 V1.2 阶段性冻结后实施）：简化需求确认（第 7.1 节新增第 8 步，日常默认参数自动补充）；分离视觉真实度与表演复杂度（第 8.1 节）；按所选肤质模式评价肤色均匀度等项目（第 10.2、14.1、14.2 节）；真实人物参考图验收修正（第 13 节）；区分日常创作与专业实验流程（第 18 节）；自适应抽帧替代固定节点（第 14.1 节）。第 1-6、9、11、12、15 节原文保留，第 15 节原始方案保留并在节首标注当前验证状态。详见技能根目录 `CHANGELOG.md` V2.1。本次为纯文本优化，不得宣称已经提升实际视频生成质量。
-> V1.4 改动（Natural Performance Edition，2026-12-03，用户授权解除 V1.3 阶段性冻结后实施）：重构第 8 节表演机制（Level 1 Strict Control、Level 2 Natural Performance、Level 3 Cinematic Performance；Level 2 为普通人像优先模式；表演与摄影机运动独立决策）；新增第 8.2 节表演提示词设计（正向导演语言，移除五项默认限制词）；第 1-7、9-19 节核心规则保留，Clean Skin 肤质体系、真实人物身份特征保护、极致超写实摄影标准、人物一致性管理、技术路线决策、用户生成授权、原始素材保护、禁止自动重试、成本控制均未修改。详见技能根目录 `CHANGELOG.md` V2.2 与本模块第 20 节。本次为纯文本升级，不得宣称已经提升实际视频生成质量。
-> V1.5 改动（Emotional Realism Edition，2026-12-03，用户授权开发 V2.4）：增量升级，整合六项情绪真实性能力，见第 21 节（情绪动机、情绪强度、注意力变化、情绪生命周期、肤质时序一致性、提示词完整性检查）；新增第 22 节升级记录；第 1-20 节核心规则保留，Level 1/2/3 表演分级、Clean Skin 肤质体系、真实人物身份特征保护、极致超写实摄影标准、人物一致性管理、技术路线决策、用户生成授权、原始素材保护、禁止自动重试、成本控制均未修改；不增加第五大引擎，不进行无关功能扩张。详见技能根目录 `CHANGELOG.md` V2.4 与本模块第 22 节。本次为纯文本升级，不得宣称已经提升实际视频生成质量。
-> 冻结状态：V1.3 已于 2026-12-03 标记为阶段性冻结、可投入日常创作，见第 19 节；V1.3 冻结已于同日由用户明确授权解除，升级为 V1.4 Natural Performance Edition，见第 20 节。V1.4 暂不冻结，等待实战验证；V1.5 亦暂不冻结，等待实战验证。V1.5 的六项能力基于情绪真实性专项预研四项实验（EXP-EMOTION-001/002/003/003B/004），为初步正向案例，非严格对照验证，不得描述为已经验证的通用能力。
+> Tên module: Ultra-Realistic Portrait Engine
+> Tên tiếng Việt: Engine chân dung siêu thực tối ưu
+> Phiên bản module: V1.5 Emotional Realism Edition
+> Skill liên kết: cinematic-video-master V2.4
+> Ngày tạo: 2026-12-02
+> Ngày nâng cấp: 2026-12-02 (V1.1-dev; V1.2, xem Phần 12-16); 2026-12-03 (V1.3 Efficiency Edition, xem Phần 18; V1.4 Natural Performance Edition, xem Phần 20; V1.5 Emotional Realism Edition, xem Phần 21-22)
+> Nguồn: masonmosen/muse-video-prompt-skill, giấy phép MIT, tác giả Mason Mosen
+> Bản chất: Kiến thức chuyên môn thuần văn bản và thông số thực thi, không có tập lệnh, không có phụ thuộc bổ sung.
+> Thay đổi ở phiên bản 1.1: Đã thêm Phần 7 Decision Engine (Công cụ quyết định sáng tạo), Phần 8 phân cấp kiểm soát diễn xuất Level 1–3, Thông số kỹ thuật quay chân dung Phần 6 được nâng cấp. Để biết chi tiết, hãy xem thư mục gốc skill `CHANGELOG.md` V1.1-dev.
+> Thay đổi ở phiên bản V1.2: Đã thêm Phần 12 Điện ảnh Clean Skin (Ba chế độ chất da và giới hạn chất lượng không được phá vỡ), Phần 13 Ảnh tham khảo chất da Nghiệm thu trước, Phần 14 Bổ sung nghiệm thu chất lượng (phân chia điểm, quy tắc khấu trừ, từ chối thẩm mỹ), Phần 15 Clean Skin Thử nghiệm có kiểm soát EXP-001 (A/B hai giai đoạn), Phần 16 Phiên bản và Quản lý an toàn. Văn bản gốc của Phần 1-11 được giữ lại và điểm lịch sử V1.1 sẽ không được sửa đổi hồi tố. Để biết chi tiết, hãy xem thư mục gốc skill `CHANGELOG.md` V1.5-dev.
+> Các thay đổi của V1.3 (Efficiency Edition, 2026-12-03, được triển khai sau khi dỡ bỏ ủy quyền người dùng khỏi giai đoạn đóng băng theo giai đoạn V1.2): Đơn giản hóa việc xác nhận yêu cầu (bước 8 mới trong Mục 7.1, các tham số mặc định hàng ngày được tự động bổ sung); chủ nghĩa hiện thực trực quan riêng biệt và độ phức tạp diễn xuất (Phần 8.1); đánh giá độ đồng đều màu da và các mục khác theo chế độ chất da đã chọn (Mục 10.2, 14.1, 14.2); nghiệm thu và chỉnh sửa ảnh tham khảo nhân vật thật (Mục 13); phân biệt sáng sáng tạo hằng ngày với quy trình thử nghiệm chuyên nghiệp (Phần 18); trích xuất frame thích ứng để thay thế các nút cố định (Phần 14.1). Văn bản gốc của Phần 1-6, 9, 11, 12 và 15 được giữ lại và kế hoạch ban đầu của Phần 15 được giữ lại với trạng thái xác minh hiện tại được đánh dấu ở đầu phần. Để biết chi tiết, xem Thư mục gốc skill `CHANGELOG.md` V2.1. Đây là một sự tối ưu hóa văn bản thuần túy và không được phép khẳng định rằng nó đã cải thiện chất lượng tạo video thực tế.
+> Các thay đổi của V1.4 (Natural Performance Edition, 2026-12-03, được triển khai sau khi dỡ bỏ ủy quyền người dùng khỏi giai đoạn đóng băng theo giai đoạn V1.3): Xây dựng lại cơ chế diễn xuất trong Phần 8 (Level 1 Strict Control, Level 2 Natural Performance, Level 3 Cinematic Performance; Level 2 là chế độ ưu tiên cho chân dung thông thường; diễn xuất và camera movement được quyết định độc lập); thêm Mục 8.2 Mục thiết kế prompt diễn xuất (ngôn ngữ đạo diễn chuyển tiếp, loại bỏ năm từ hạn chế mặc định); Các quy tắc cốt lõi từ phần 1-7, 9-19 được giữ lại, hệ thống Clean Skin chất da, bảo vệ danh tính nhân vật thực, tiêu chuẩn quay siêu thực, quản lý tính nhất quán nhân vật, ra quyết định lộ trình kỹ thuật, ủy quyền do người dùng tạo, bảo vệ tài liệu gốc, cấm thử lại tự động và kiểm soát chi phí chưa được sửa đổi. Để biết chi tiết, hãy xem Thư mục gốc skill `CHANGELOG.md` V2.2 và Phần 20 của module này. Đây là bản nâng cấp chỉ có văn bản và không được phép khẳng định rằng nó đã cải thiện chất lượng tạo video thực tế.
+> Thay đổi ở phiên bản V1.5 (Emotional Realism Edition, 2026-12-03, phiên bản phát triển được người dùng ủy quyền V2.4): nâng cấp dần dần, tích hợp sáu khả năng tính chân thực cảm xúc, xem Phần 21 (động lực cảm xúc, cường độ cảm xúc, thay đổi sự chú ý, vòng đời cảm xúc, tính nhất quán chất da theo thời gian, kiểm tra tính đầy đủ của prompt); Đã thêm bản ghi nâng cấp Phần 22; Quy tắc cốt lõi từ phần 1-20 được giữ lại, phân loại Level 1/2/3 diễn xuất, hệ thống Clean Skin chất da, bảo vệ danh tính nhân vật thực, tiêu chuẩn quay siêu thực tối ưu, quản lý tính nhất quán nhân vật, ra quyết định lộ trình kỹ thuật, ủy quyền do người dùng tạo, bảo vệ tài liệu gốc, cấm thử lại tự động và kiểm soát chi phí chưa được sửa đổi; sẽ không có động cơ chính thứ năm nào được thêm vào và sẽ không có việc mở rộng chức năng không liên quan nào được thực hiện. Để biết chi tiết, hãy xem Thư mục gốc skill `CHANGELOG.md` V2.4 và Phần 22 của module này. Đây là bản nâng cấp chỉ có văn bản và không được phép khẳng định rằng nó đã cải thiện chất lượng tạo video thực tế.
+> Trạng thái đóng băng: V1.3 đã được đánh dấu là đóng băng theo giai đoạn vào ngày 03/12/2026 và có thể được đưa vào sản xuất hằng ngày, xem Phần 19; Việc đóng băng V1.3 đã được dỡ bỏ theo ủy quyền rõ ràng của người dùng trong cùng ngày và được nâng cấp lên V1.4 Natural Performance Edition, xem Phần 20. V1.4 hiện tại không bị đóng băng, đang chờ xác minh thực chiến; V1.5 tạm thời cũng không bị đóng băng, chờ xác minh thực chiến. Sáu khả năng của V1.5 dựa trên bốn thử nghiệm trước khi nghiên cứu về tính xác thực của cảm xúc (EXP-EMOTION-001/002/003/003B/004). Đây là những ca dương tính sơ bộ và chưa được kiểm soát, xác minh chặt chẽ. Chúng không nên được mô tả như những khả năng phổ quát đã được xác minh.
 
-## 1. 核心创作理念
+## 1. Ý tưởng sáng tạo cốt lõi
 
-追求接近真实摄影的电影级人像，而不是传统AI网红脸。真实感、人物一致性和微观纹理优先于复杂动作、夸张表情和视觉特效。
+Theo đuổi chân dung chuẩn điện ảnh gần với nhiếp ảnh thật, không phải gương mặt AI khuôn mẫu kiểu mạng. Chủ nghĩa hiện thực, tính nhất quán của nhân vật và kết cấu vi mô được ưu tiên hơn các chuyển động phức tạp, biểu cảm phóng đại và hiệu ứng hình ảnh đặc biệt.
 
-## 2. 人物美学
+## 2. Thẩm mỹ nhân vật
 
-- 根据用户要求确定成年人物的年龄、气质和审美风格。
-- 保留自然面部比例及轻微的不对称性。
-- 避免模板化网红脸、过度放大的眼睛和不自然的五官比例。
-- 有参考图时，以参考图为主要人物视觉依据，不擅自重新设计五官。
+- Xác định độ tuổi, khí chất, phong cách thẩm mỹ của nhân vật người lớn dựa trên yêu cầu của người dùng.
+- Giữ được tỷ lệ khuôn mặt tự nhiên và độ bất đối xứng nhẹ.
+- Tránh gương mặt khuôn mẫu kiểu mạng, đôi mắt bị phóng đại quá mức và tỷ lệ khuôn mặt không tự nhiên.
+- Nếu có ảnh tham khảo thì lấy ảnh tham khảo làm cơ sở trực quan cho nhân vật chính và không được thiết kế lại nét mặt khi chưa được phép.
 
-## 3. 皮肤微观纹理
+## 3. Cấu trúc vi mô của da
 
-- 保留自然毛孔、细微绒毛、唇纹和肤色变化。
-- 表现合理的皮肤透光感、自然红晕及高光。
-- 禁止过度磨皮、塑料皮肤、蜡像感和人工光泽。
-- 避免夸张毛孔、虚假纹理和过度锐化。
-- V1.2 补充：本节为三肤质模式的共用底线，见第 12 节。Clean Skin 的“干净、均匀”以本节和第 12.1 节底线为界，不得以去斑、均匀为由磨平毛孔、绒毛与唇纹。
+- Bảo tồn lỗ chân lông tự nhiên, lông nhung mịn, đường viền môi và thay đổi tông màu da.
+- Thể hiện độ xuyên sáng hợp lý của da, sắc hồng tự nhiên và highlight tự nhiên.
+- Nghiêm cấm làm mịn da quá mức, tạo bề mặt da bằng nhựa, dạng sáp và độ bóng nhân tạo.
+- Tránh lỗ chân lông bị phóng đại, texture giả và sharpening quá mức.
+- Bổ sung V1.2: Phần này là điểm mấu chốt chung của ba phần chế độ chất da, xem Phần 12. Phần "sạch và đều" của Clean Skin được giới hạn bởi điểm mấu chốt của phần này và Phần 12.1. Không được phép làm phẳng lỗ chân lông, lông tơ và đường viền môi với lý do loại bỏ vết đốm và độ đều màu.
 
-## 4. 眼部细节
+## 4. Chi tiết mắt
 
-- 保持自然虹膜纹理、瞳孔形态和角膜反光。
-- 眼部反光必须与场景光源方向一致。
-- 保留自然睫毛和适度的眼部湿润感。
-- 禁止玻璃眼、夸张反光、眼球漂移和虹膜变形。
+- Duy trì kết cấu mống mắt tự nhiên, hình dạng đồng tử và độ phản chiếu giác mạc.
+- Phản xạ của mắt phải phù hợp với hướng của nguồn sáng cảnh.
+- Giữ lông mi tự nhiên và độ ẩm hợp lý của mắt.
+- Nghiêm cấm mắt thủy tinh, phản xạ phóng đại, trôi nhãn cầu và biến dạng mống mắt.
 
-## 5. 发丝与物理真实性
+## 5. Tóc và thực tế cơ thể
 
-- 保留自然发际线、独立发丝和细微碎发。
-- 发丝运动应符合风向、重力及惯性。
-- 避免发丝粘连、穿模、异常闪烁和无缘由的大幅运动。
+- Bảo tồn đường chân tóc tự nhiên, từng sợi riêng lẻ và các sợi tóc con rải rác.
+- Chuyển động của tóc phải tuân theo hướng gió, trọng lực và quán tính.
+- Tránh tình trạng dính tóc, xuyên vật thể, nhấp nháy bất thường và chuyển động lớn không rõ nguyên nhân.
 
-## 6. 光影与摄影
+## 6. Ánh sáng, bóng tối và nhiếp ảnh
 
-- 优先使用柔和自然窗光、漫射光和合理侧逆光。
-- 保持真实的面部明暗过渡和立体结构。
-- 人像特写可采用85mm或100mm镜头的视觉语言，根据构图选择适当景深。
-- 摄影机型号和分辨率描述仅属于视觉引导，不代表实际输出规格；实际输出以生成工具返回文件的实测分辨率为准。
+- Ưu tiên sử dụng ánh sáng cửa sổ dịu nhẹ tự nhiên, ánh sáng khuếch tán và đèn nền hai bên hợp lý.
+- Duy trì các chuyển tiếp sáng và tối thực tế trên khuôn mặt cũng như cấu trúc ba chiều.
+- Để quay chân dung cận cảnh, bạn có thể sử dụng ngôn ngữ hình ảnh của ống kính 85mm hoặc 100mm và chọn độ sâu trường ảnh phù hợp tùy theo bố cục.
+- Model camera và mô tả độ phân giải chỉ mang tính hướng dẫn trực quan và không thể hiện thông số kỹ thuật đầu ra thực tế; đầu ra thực tế tùy thuộc vào độ phân giải đo được của file được công cụ tạo trả về.
 
-### 6.1 人像摄影规范升级（V1.1-dev）
+### 6.1 Nâng cấp thông số quay chân dung (V1.1-dev)
 
-- **不使用分辨率作为真实感保证：** 不使用 720p、4K、8K 等分辨率描述作为真实感保证。分辨率描述不等于皮肤真实感、眼部细节或人物一致性，提示词中不得以“4K / 8K 所以更真实”的逻辑写真实感。
-- **默认不加滤镜化处理：** 超写实人像默认不添加电影颗粒、人工光晕和过度锐化。需要时须由用户明确要求，并在提示词中单独说明，不得作为默认项写入。
-- **景深按构图选择：** 根据构图选择合理景深，优先保证重要五官清晰，不机械地使用 f/1.8。脸部特写以双眼、鼻、唇同时清晰为优先；需要背景虚化时再收小景深，不得为追求虚化而牺牲五官清晰度。
-- **皮肤真实感优先于滤镜效果：** 任何光影、色调、颗粒、锐化选择，都以保留皮肤微观纹理为先；与皮肤真实感冲突时，滤镜效果让步。
+- **Không sử dụng độ phân giải để đảm bảo độ chân thực:** Không sử dụng các mô tả độ phân giải như 720p, 4K, 8K, v.v. để đảm bảo độ chân thực. Mô tả độ phân giải không đồng nghĩa với độ chân thực của da, chi tiết mắt hoặc tính nhất quán của nhân vật và các prompt không được sử dụng logic "4K / 8K để nó chân thực hơn" để mô tả độ chân thực.
+- **Không xử lý bộ lọc theo mặc định:** Theo mặc định, ảnh chân dung siêu thực không thêm film grain, lens flare nhân tạo và sharpening quá mức. Khi cần thiết, nó phải được người dùng yêu cầu rõ ràng và được nêu riêng trong prompt và không được viết dưới dạng mục mặc định.
+- **Độ sâu trường ảnh được chọn theo bố cục:** Chọn độ sâu trường ảnh hợp lý theo bố cục, ưu tiên đảm bảo các đặc điểm quan trọng trên khuôn mặt được rõ ràng và không sử dụng f/1.8 một cách máy móc. Đối với cận cảnh khuôn mặt, ưu tiên giữ nét cùng lúc cho mắt, mũi và môi; khi cần làm mờ hậu cảnh, nên thu nhỏ depth of field và không nên hy sinh độ rõ nét của các đặc điểm khuôn mặt để theo đuổi hiện tượng mờ.
+- **Tính chân thực của làn da được ưu tiên hơn các hiệu ứng bộ lọc:** Mọi lựa chọn về ánh sáng, bóng, tông màu, hạt và độ nét đều được ưu tiên để giữ lại kết cấu vi mô của da; khi chúng xung đột với chủ nghĩa hiện thực của làn da, các hiệu ứng bộ lọc sẽ nhường chỗ.
 
-## 7. Decision Engine（创作决策引擎）与图生视频优先策略
+## 7. Decision Engine và chiến lược ưu tiên image-to-video
 
-### 7.1 Decision Engine — 创作决策引擎（V1.1-dev 新增）
+### 7.1 Decision Engine — Công cụ quyết định sáng tạo (mới trong V1.1-dev)
 
-当用户追求极致超写实人像时，**先做技术路线决策，再写视频提示词**。决策顺序如下，不得跳过决策直接写提示词：
+Khi người dùng theo đuổi chân dung siêu thực, trước tiên, hãy quyết định kỹ thuật trước rồi mới viết prompt video. Trình tự ra quyết định như sau. Đừng bỏ qua việc ra quyết định và viết prompt trực tiếp:
 
-1. **判断技术路线：** 首先判断文生视频与图生视频哪种技术路线更适合本次任务，判断依据是人物审美、一致性和微观纹理的要求强度，而不是先写哪个提示词更顺手。
-2. **默认优先建议图生视频：** 对人物审美、一致性和微观纹理要求较高的任务，默认优先建议图生视频，并向用户说明理由：有参考图时，人物视觉依据更明确；无参考图时，纯文生的人物细节完全依赖模型发挥，一致性风险更高。
-3. **有参考图时，先检查并分析参考图：** 确认文件存在、文件名为 ASCII、不在临时目录；分析参考图的人物五官、肤色、发型、服装、光线、构图和背景氛围，再设计视频动作。动作设计不得改变参考图已确立的人物特征。
-4. **没有参考图时，先建议设计高质量参考图：** 在写视频提示词之前，先建议用户设计一张高质量参考图（可先做图片方案或由用户提供照片），并说明参考图对一致性和微观纹理的帮助。用户接受后再推进；用户不接受，仍按文生路线执行，并在方案中注明该选择的风险。
-5. **技术路线确认后，再编写对应的视频提示词：** 图生路线用精简的人物描述 + 参考图为唯一视觉依据；文生路线用逐字复用的人物描述。两种路线不得混用同一套描述方式。
-6. **尊重用户明确选择：** 用户明确要求文生视频时，尊重用户选择，不再反复劝说改用图生视频；但须在方案中如实说明文生路线的一致性风险。
-7. **肤质模式与身份特征检查（V1.2 新增）：** 技术路线确认后、写提示词之前，先按第 12 节确定肤质模式（默认 Clean Skin），再按第 13 节检查参考图肤质与身份特征。真实人物参考图本身的雀斑、痣、疤痕、胎记、肤色等身份特征，未经用户明确授权不得改变或移除；参考图肤质前置验收不通过的，不得直接进入视频生成，须先按第 13 节申请修正。
-8. **日常创作默认参数自动补充（V1.3 新增）：** 优先根据用户自然语言、上下文及已有审美偏好自动补充合理参数，不重复询问用户已提供的信息。日常人像创作暂定默认：时长 10 秒（用户可指定其他受支持时长）；画幅 9:16；肤质为 AI 生成人物默认 Clean Skin，真实人物参考图默认保留原有身份特征和真实肤质；光影根据具体场景选择自然、真实的摄影光线；运镜和动作根据用户明确表达的创作目标自动选择。只询问会实质影响创作结果且无法合理推断的重要信息。用户明确要求的内容优先于普通默认值。
+1. **Đánh giá lộ trình kỹ thuật:** Trước tiên, hãy xác định lộ trình kỹ thuật nào text-to-video hoặc image-to-video phù hợp hơn cho nhiệm vụ này. Việc đánh giá dựa trên yêu cầu về tính thẩm mỹ của nhân vật, tính nhất quán và kết cấu vi mô, hơn là viết prompt nào thuận tiện hơn trước.
+2. **Khuyến nghị ưu tiên mặc định image-to-video:** Đối với các tác vụ yêu cầu cao về tính thẩm mỹ, tính nhất quán và họa tiết vi mô của nhân vật, image-to-video được ưu tiên theo mặc định và giải thích lý do cho người dùng: khi có ảnh tham khảo, cơ sở hình ảnh nhân vật rõ ràng hơn; khi không có ảnh tham khảo, các chi tiết nhân vật text-to-video thuần túy hoàn toàn dựa vào mô hình và rủi ro về tính nhất quán sẽ cao hơn.
+3. **Nếu có ảnh tham khảo, trước tiên hãy kiểm tra và phân tích ảnh tham khảo:** Xác nhận rằng file tồn tại, tên file là ASCII và nó không có trong thư mục tạm thời, phân tích các đặc điểm khuôn mặt, màu da, kiểu tóc, quần áo, ánh sáng, bố cục và bầu không khí nền của ảnh tham khảo, sau đó thiết kế hành động video. Thiết kế hành động không được thay đổi đặc điểm nhân vật được thiết lập trong ảnh tham khảo.
+4. **Khi không có ảnh tham khảo, trước tiên nên thiết kế ảnh tham khảo chất lượng cao:** Trước khi viết prompt video, người dùng nên thiết kế ảnh tham khảo chất lượng cao (trước tiên bạn có thể lập sơ đồ hình ảnh hoặc do người dùng cung cấp ảnh) và giải thích cách ảnh tham khảo giúp đạt được tính nhất quán và kết cấu vi mô. Người dùng sẽ chấp nhận nó trước khi tiếp tục; nếu người dùng không chấp nhận thì quy trình vẫn sẽ được thực hiện theo lộ trình text-to-video và các rủi ro của lựa chọn này sẽ được ghi chú trong kế hoạch.
+5. **Sau khi xác nhận lộ trình kỹ thuật, hãy viết các prompt trong video tương ứng:** Lộ trình image-to-video sử dụng mô tả nhân vật đơn giản + ảnh tham khảo làm cơ sở trực quan duy nhất; tuyến đường text-to-video sử dụng mô tả nhân vật được sử dụng lại nguyên văn. Không sử dụng cùng một mô tả cho cả hai tuyến đường.
+6. **Tôn trọng lựa chọn rõ ràng của người dùng:** Khi người dùng yêu cầu rõ ràng text-to-video, hãy tôn trọng lựa chọn của người dùng và không còn thuyết phục người dùng chuyển sang image-to-video nhiều lần; tuy nhiên, rủi ro về tính nhất quán của tuyến đường text-to-video phải được nêu trung thực trong kế hoạch.
+7. **chế độ chất da và kiểm tra tính năng nhận dạng (mới trong V1.2):** Sau khi xác nhận lộ trình kỹ thuật và trước khi viết prompt, trước tiên hãy xác nhận chế độ chất da theo Mục 12 (mặc định Clean Skin), sau đó kiểm tra ảnh tham khảo chất da và tính năng nhận dạng theo Mục 13. Các vết tàn nhang, nốt ruồi, vết sẹo, vết bớt, màu da và các đặc điểm nhận dạng khác của ảnh tham khảo của người thật không thể thay đổi hoặc xóa nếu không có sự cho phép rõ ràng của người dùng; nếu ảnh tham khảo chất da không được nghiệm thu trước thì không được đưa trực tiếp vào quá trình tạo video mà trước tiên phải xin chỉnh sửa theo Mục 13.
+8. **Tự động bổ sung các thông số mặc định để sáng tạo hằng ngày (mới trong V1.3):** Ưu tiên tự động bổ sung các thông số hợp lý dựa trên ngôn ngữ tự nhiên, ngữ cảnh và sở thích thẩm mỹ hiện có của người dùng mà không yêu cầu người dùng nhiều lần về thông tin đã cung cấp. Mặc định dự kiến cho việc tạo ảnh chân dung hàng ngày là: thời lượng 10 giây (người dùng có thể chỉ định các khoảng thời gian được hỗ trợ khác); kích thước khung 9:16; chất da mặc định là các nhân vật do AI tạo ra Clean Skin và ảnh tham khảo của các nhân vật thật vẫn giữ nguyên các đặc điểm nhận dạng ban đầu và chất da thật theo mặc định; ánh sáng và bóng tối chọn ánh sáng quay tự nhiên, chân thực theo cảnh quay cụ thể; chuyển động và camera movement được tự động lựa chọn theo mục tiêu sáng tạo được người dùng thể hiện rõ ràng. Chỉ yêu cầu những thông tin quan trọng sẽ ảnh hưởng đáng kể đến kết quả sáng tạo và không thể suy luận một cách hợp lý. Nội dung được người dùng yêu cầu rõ ràng sẽ được ưu tiên hơn các giá trị mặc định thông thường.
 
-### 7.2 图生视频优先策略（V1.0 保留，V1.1 纳入 Decision Engine）
+### 7.2 Chiến lược ưu tiên image-to-video (giữ lại trong V1.0, có trong V1.1 Decision Engine)
 
-- 对人物审美和一致性要求较高的任务，优先建议使用高质量参考图。
-- 用户确认参考图后再设计视频动作。
-- 使用参考图时减少重复的外貌描述，避免诱导模型重新设计人物。
-- 不承诺完全锁脸，不保证参考图细节全部保留。
+- Đối với những công việc đòi hỏi tính thẩm mỹ và tính nhất quán cao về nhân vật thì nên sử dụng ảnh tham khảo chất lượng cao trước tiên.
+- Người dùng có thể thiết kế các hành động video sau khi xác nhận ảnh tham khảo.
+- Giảm các mô tả ngoại hình lặp đi lặp lại khi sử dụng ảnh tham khảo để tránh khiến mô hình phải thiết kế lại nhân vật.
+- Chúng tôi không hứa sẽ khóa khuôn mặt hoàn toàn và không đảm bảo rằng mọi chi tiết của ảnh tham khảo sẽ được giữ nguyên.
 
-## 8. 表演机制与表演控制分级（V1.4 重构）
+## 8. Cơ chế diễn xuất và phân cấp kiểm soát diễn xuất (tái tạo V1.4)
 
-核心理念：Identity Stability + Performance Freedom + Cinematic Realism（容貌稳定，表演自由，极致真实）。
+Khái niệm cốt lõi: Ổn định bản sắc + Tự do biểu diễn + Chủ nghĩa hiện thực điện ảnh (ngoại hình ổn định, tự do diễn xuất, hiện thực tối thượng).
 
-- 人物表演与摄影机运动独立决策：摄影机运动根据创作需求独立决定，不与人物表演等级强制绑定；固定机位不再是所有人像任务的默认要求。
-- 默认保持参考图已确立的人物特征；表演设计不得改变参考图的人物身份。
-- 更复杂的表演和运镜需要根据创作目的单独设计。
+- Ra quyết định độc lập giữa nhân vật diễn xuất và camera movement: camera movement được xác định độc lập dựa trên nhu cầu sáng tạo và không bị ràng buộc chặt chẽ với nhân vật cấp độ diễn xuất; máy quay cố định không còn là yêu cầu mặc định cho tất cả tác vụ chân dung.
+- Theo mặc định, các đặc điểm nhân vật đã thiết lập của ảnh tham khảo sẽ được giữ nguyên; thiết kế diễn xuất nhận dạng nhân vật của ảnh tham khảo sẽ không bị thay đổi.
+- Phức tạp hơn diễn xuất và camera movement cần được thiết kế riêng biệt theo mục đích sáng tạo.
 
-### 8.1 表演控制分级（V1.1-dev 新增，V1.3 修正，V1.4 重构）
+### 8.1 Phân cấp kiểm soát diễn xuất (mới trong V1.1-dev, sửa trong V1.3, tái cấu trúc trong V1.4)
 
-**三级模式代表表演复杂度与生成风险，不代表画质或真实度等级。** 三个等级均追求极致真实摄影质感，不得把分级表述为“Level 1 一定比 Level 2 更像”或“Level 1 更真实”之类的性能结论。各等级对一致性的影响尚未完成对照验证。用户明确要求的动作优先，不得以降低风险为由擅自取消。
+**Cơ chế ba cấp thể hiện độ phức tạp diễn xuất và rủi ro tạo hình, không phải chất lượng hình ảnh hay mức độ chân thực.** Cả ba cấp đều hướng đến hiện thực nhiếp ảnh tối đa. Không được diễn giải việc phân cấp thành kết luận hiệu năng kiểu “Level 1 chắc chắn giống hơn Level 2” hoặc “Level 1 chân thực hơn”; tác động của từng cấp đến tính nhất quán vẫn chưa được xác minh. Hành động người dùng yêu cầu rõ ràng được ưu tiên và không bị hủy chỉ vì muốn giảm rủi ro.
 
-**Level 1 — Strict Control（严格控制）**
-- 适用于静态感肖像、精准身份控制及明确要求低动态的场景。
-- 固定机位，保持原始表情和姿态。
-- 允许自然眨眼、呼吸及必要的生理性微动作。
-- 不做笑容变化、不转头、不张嘴、不露齿。
+**Level 1 — Strict Control (kiểm soát chặt chẽ)**
+- Phù hợp với ảnh chân dung tĩnh, kiểm soát nhận dạng chính xác và những cảnh rõ ràng yêu cầu ít chuyển động.
+- máy quay cố định, giữ nguyên biểu cảm và tư thế ban đầu.
+- Cho phép chớp mắt, thở tự nhiên và các chuyển động vi mô sinh lý cần thiết.
+- Không thay đổi nụ cười, không quay đầu, không há miệng, không lộ răng.
 
-**Level 2 — Natural Performance（自然表演）**
-- 普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式。
-- 允许自然微笑、适度露齿、灵动眼神、自然眨眼、连贯微表情、轻微头部姿态变化、自然嘴部运动及身体律动。
-- 不强制人物执行所有动作，应根据具体场景自主选择合理表演。
-- 须在方案中说明：表演幅度增加后，一致性风险可能上升，需抽帧验收。
+**Level 2 — Natural Performance (diễn xuất tự nhiên)**
+- Chế độ ưu tiên cho ảnh chân dung thông thường, ảnh tình yêu tuổi trẻ, chân dung phong cách sống và chân dung đám cưới.
+- Cho phép mỉm cười tự nhiên, lộ răng vừa phải, ánh mắt sinh động, chớp mắt tự nhiên, vi biểu cảm liền mạch, thay đổi nhẹ tư thế đầu, chuyển động miệng tự nhiên và nhịp cơ thể.
+- Không bắt nhân vật thực hiện mọi hành động; phải chọn diễn xuất hợp lý theo bối cảnh quay cụ thể.
+- Trong kế hoạch phải nêu rõ: Khi biên độ diễn xuất tăng, rủi ro mất nhất quán có thể tăng và cần trích xuất frame để nghiệm thu.
 
-**Level 3 — Cinematic Performance（电影表演）**
-- 适用于电影叙事、音乐 MV、情绪变化及复杂人物表演。
-- 根据故事和用户需求设计自然连贯的动作与情绪，例如转头、视线转移、场景内走动、多镜头切换。
-- 须在方案中明确说明人物一致性风险：跨动作、跨镜头时人物、服装、场景可能出现漂移或跳变。
-- 长片任务默认按 Level 3 评估风险，不得以“保证连贯”承诺结果；技能全局规则为“尽可能保持人物场景连贯”。
+**Level 3 — Cinematic Performance (diễn xuất điện ảnh)**
+- Phù hợp với cốt truyện phim, MV ca nhạc, diễn biến cảm xúc và nhân vật có diễn xuất phức tạp.
+- Thiết kế các hành động và cảm xúc tự nhiên, mạch lạc dựa trên câu chuyện và nhu cầu của người dùng, chẳng hạn như quay đầu, chuyển ánh nhìn, đi quanh khung cảnh và chuyển đổi giữa nhiều cảnh quay.
+- Rủi ro về tính nhất quán của nhân vật phải được nêu rõ trong kế hoạch: nhân vật, trang phục và bối cảnh có thể drift hoặc nhảy biến giữa các hành động và cảnh quay.
+- Đánh giá rủi ro mặc định cho các tác vụ video dài là Level 3 và kết quả không thể được hứa hẹn bằng việc "đảm bảo tính liên tục"; quy tắc skill chung là "giữ cho các nhân vật và cảnh quay mạch lạc nhất có thể".
 
-**分级选择规则：**
-- 用户未指定等级时，按创作意图选择：明确要求静态感、低动态或精准身份控制 → Level 1；普通人像、青春爱情、生活化人像、婚礼人物特写 → 优先 Level 2；明确要讲故事、要剧情、要情绪变化 → Level 3。
-- 选定等级后，提示词的时间轴、动作清单和限制清单都须与该等级一致，不得在 Level 1 的提示词里混入 Level 3 的动作。
+**Quy tắc chọn cấp:**
+- Khi người dùng không chỉ định cấp độ, hãy chọn theo ý định sáng tạo: yêu cầu rõ ràng cảm giác tĩnh, ít chuyển động hoặc kiểm soát nhận dạng chính xác → Level 1; chân dung đời thường, tình yêu tuổi trẻ, chân dung sống động như thật, cận cảnh nhân vật trong đám cưới → ưu tiên Level 2; yêu cầu rõ ràng về cách kể chuyện, cốt truyện, diễn biến cảm xúc → Level 3.
+- Sau khi chọn cấp độ, dòng thời gian, danh sách hành động, danh sách hạn chế của prompt phải phù hợp với cấp độ đó và không được trộn lẫn hành động Level 3 vào prompt Level 1.
 
-### 8.2 表演提示词设计（V1.4 新增）
+### 8.2 Thiết kế prompt diễn xuất (mới trong V1.4)
 
-- 优先使用正向、整体性的电影导演语言，引导人物的表演状态，而不是逐项控制面部肌肉。
-- 推荐表演语言：`Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, effortless cinematic realism.`
-- 不再将以下限制作为普通人像的默认要求：`No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change`。仅在用户明确要求或具体镜头确实需要时使用。
-- 避免重复、矛盾、过度细化的限制词。保留必要的身份一致性、人体结构、肤质和视觉质量约束。
-- 不要通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
+- Ưu tiên sử dụng ngôn ngữ đạo diễn tích cực, tổng thể để dẫn dắt trạng thái diễn xuất của nhân vật, thay vì điều khiển từng cơ mặt một.
+- Đề xuất ngôn ngữ diễn xuất: `Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, effortless cinematic realism.`
+- Các hạn chế sau không còn là yêu cầu mặc định đối với ảnh chân dung thông thường: `No teeth showing`, `No mouth opening`, `No smile change`, `No head turn`, `No facial expression change`. Chỉ được sử dụng khi người dùng yêu cầu rõ ràng hoặc thực sự cần cho một cảnh quay cụ thể.
+- Tránh những từ hạn chế lặp lại, mâu thuẫn và quá chi tiết. Duy trì tính nhất quán cần thiết về nhận dạng, giải phẫu, chất da và các ràng buộc về chất lượng hình ảnh.
+- Không dùng ngôn từ quá cảm xúc hoặc mơ hồ để ép nhân vật khóc, đau đớn hay biểu cảm cường điệu không phù hợp bối cảnh.
 
-## 9. 实验经验
+## 9. Trải nghiệm thực nghiệm
 
-记录2026-12-02的人像实验经验：
+Ghi lại trải nghiệm thử nghiệm chân dung ngày 2026-12-02:
 
-- 本次高质量参考图驱动的视频，在人物审美和五官精细程度方面优于此前文生视频样本。
-- 图生视频前段人物一致性和细节保留较好，后段随着笑容和头部动作增加，出现细节下降及非预期露齿。
-- 进一步降低动作幅度可能改善一致性，但尚未完成对照验证。
-- 上述结论来自有限样本，不应视为普遍规律。
+- Video này được điều khiển bởi ảnh tham khảo chất lượng cao vượt trội so với các video text-to-video trước đó về mặt thẩm mỹ nhân vật và đặc điểm khuôn mặt.
+- image-to-video Tính nhất quán và chi tiết của nhân vật được giữ nguyên tốt ở phần đầu. Tuy nhiên, khi nụ cười và chuyển động đầu tăng lên ở phần sau, các chi tiết sẽ giảm đi và răng bất thường xuất hiện.
+- Việc giảm thêm phạm vi chuyển động có thể cải thiện tính nhất quán, nhưng việc xác nhận kiểm soát vẫn chưa được hoàn thành.
+- Kết luận trên xuất phát từ một mẫu đơn lẻ và không nên coi đó là một quy luật chung.
 
-本节结论的证据来源见 `cases/`，其中明确区分实际观察、主观评价和待验证的假设。
+Nguồn bằng chứng cho các kết luận trong phần này được tìm thấy trong `cases/`, trong đó có sự phân biệt rõ ràng giữa quan sát thực tế, đánh giá chủ quan và giả thuyết cần kiểm tra.
 
-## 10. 质量验收
+## 10. Nghiệm thu chất lượng
 
-采用100分主观评价体系，完整体系适用于专业实验（见第 18 节）；日常创作使用必要的抽帧检查、关键质量验收及动态待验收说明，不强制提交完整 100 分评分报告，不强制归档实验案例。两种流程均不得降低第 12.1 节核心质量底线。
+Áp dụng hệ thống đánh giá chủ quan 100 điểm và hệ thống hoàn chỉnh phù hợp cho các thí nghiệm chuyên nghiệp (xem Phần 18); sáng sáng tạo hằng ngày sử dụng kiểm tra khung cần thiết, hướng dẫn nghiệm thu chất lượng quan trọng và nghiệm thu chuyển động. Không bắt buộc phải nộp báo cáo chấm điểm 100 điểm đầy đủ và lưu trữ các trường hợp thực nghiệm. Cả hai quy trình đều không làm suy giảm điểm mấu chốt của chất lượng cốt lõi trong Mục 12.1.
 
-- 人物一致性：30分
-- 皮肤真实感：25分
-- 眼部细节：15分
-- 微表情自然程度：15分
-- 发丝细节：10分
-- 光影稳定性：5分
+- Tính nhất quán của nhân vật: 30 điểm
+- Độ chân thực của da: 25 điểm
+- Chi tiết mắt: 15 điểm
+- Tính tự nhiên của biểu cảm vi mô: 15 điểm
+- Chi tiết tóc: 10 điểm
+- Độ ổn định ánh sáng và bóng tối: 5 điểm
 
-检测原始视频的实际分辨率、帧率、时长和码率。抽帧检查关键时间点，明确区分实际观察、主观评价和未经验证的推测。
+Phát hiện độ phân giải thực tế, tốc độ khung hình, thời lượng và tốc độ bit của video gốc. Trích xuất frame để kiểm tra các thời điểm quan trọng và phân biệt rõ ràng giữa quan sát thực tế, đánh giá chủ quan và suy đoán chưa được xác minh.
 
-验收时不得编造检测结果或视频细节；未验证的项必须标注为未验证，交用户终验。音频、口型、动态连贯性等抽帧无法完全确认的项，同样列入待用户终验。
+Không được phép tạo ra kết quả kiểm tra hoặc chi tiết video trong quá trình nghiệm thu; các mục chưa được xác minh phải được đánh dấu là chưa được xác minh và gửi cho người dùng để xác minh lần cuối. Các mục như âm thanh, lip-sync, tính mạch lạc của chuyển động, v.v. không thể được xác nhận hoàn toàn bằng cách trích xuất frame cũng được đưa vào để người dùng xác minh lần cuối.
 
-### 10.1 皮肤分项拆分（V1.2 新增，见第 14 节）
+### 10.1 Chia nhỏ điểm chất da (mới trong V1.2, xem mục 14)
 
-皮肤真实感 25 分拆为：肤色均匀度 8 分、纹理真实感 7 分、动态稳定性 6 分、光泽与妆感自然度 4 分。各评分子项最低为 0 分，不得出现负分。
+Độ chân thực của da 25 được chia thành: độ đồng đều của tông màu da 8 điểm, độ chân thực của kết cấu 7 điểm, độ ổn định động 6 điểm, độ bóng và độ tự nhiên của lớp trang điểm 4 điểm. Điểm tối thiểu cho mỗi mục phụ tính điểm là 0 và không được phép có điểm âm.
 
-### 10.2 评分与通过线（V1.2 新增，见第 14 节）
+### 10.2 Thang điểm và ngưỡng đạt (mới trong V1.2, xem mục 14)
 
-- 90-100 分：通过；80 至不足 90 分：带备注通过；低于 80 分：不通过。
-- 肤色均匀度等评分项目按所选模式的目标合理评价（V1.3 新增）：不得将 Natural Skin 本身合理存在的自然纹理、雀斑和肤色变化作为异常瑕疵扣分；Clean Skin 按干净、均匀目标评价，Luxury Beauty 按高级精致目标评价；同一事实的评价标准以当次所选模式为准，不得混用其他模式的标准扣分。
-- 同一问题不得无依据重复扣分：同一处斑点、同一处肤色漂移、同一处纹理丢失，只按一次问题扣分，不得在多个分项里重复扣同一事实，除非该事实确实同时影响了两个独立可观察项并在记录中写明依据。
-- 动态指标未完成验收时，只报告已确认分数、适用分母及待验收项，不提前给出完整总分。
-- 历史 V1.1 评分保持原样，不追溯修改。
+- 90-100 điểm: đậu; 80 đến dưới 90 điểm: đạt và nhận xét; dưới 80 điểm: trượt.
+- Các mục chấm điểm như độ đồng đều tông màu da được đánh giá hợp lý theo mục tiêu của chế độ đã chọn (mới ở V1.3): kết cấu tự nhiên, tàn nhang và sự thay đổi màu da của Natural Skin vốn tồn tại một cách hợp lý trong bản thân nó không được phép coi là khuyết điểm bất thường; Clean Skin được đánh giá theo mục tiêu rõ ràng và đồng đều, còn Luxury Beauty được đánh giá theo mục tiêu nâng cao và tinh tế; các tiêu chuẩn đánh giá cho cùng một hiện tượng thị giác được dựa trên chế độ đã chọn tại thời điểm đó và không được phép khấu trừ tiêu chuẩn từ các chế độ khác.
+- Cùng một vấn đề không được trừ điểm nhiều lần nếu không có cơ sở: cùng một vết, cùng màu da bị trôi, cùng mất họa tiết, điểm sẽ chỉ bị trừ một lần. Cùng một dữ kiện sẽ không được khấu trừ nhiều lần trong nhiều tiểu mục, trừ khi dữ kiện đó ảnh hưởng đến hai mục có thể quan sát độc lập cùng một lúc và cơ sở được ghi vào hồ sơ.
+- Khi chưa hoàn thành việc nghiệm thu các chỉ tiêu động, chỉ báo điểm đã xác nhận, mẫu số áp dụng và các hạng mục được chấp nhận, không cho trước tổng điểm đầy đủ.
+- Xếp hạng lịch sử V1.1 vẫn được giữ nguyên và sẽ không được sửa đổi trở về trước.
 
-## 11. 安全与成本控制
+## 11. Kiểm soát an toàn và chi phí
 
-- 未经用户确认，不生成视频。
-- 不自动重新生成。
-- 不覆盖或删除原始素材。
-- 不安装第三方脚本或额外依赖。
-- 不未经授权调用第三方服务。
-- 不编造检测结果或视频细节。
+- Sẽ không có video nào được tạo mà không có xác nhận của người dùng.
+- Không tự động tạo lại.
+- Không ghi đè hoặc xóa file gốc.
+- Không có tập lệnh của bên thứ ba hoặc phần phụ thuộc bổ sung nào được cài đặt.
+- Không thực hiện các cuộc gọi trái phép đến các dịch vụ của bên thứ ba.
+- Không bịa kết quả kiểm tra hoặc chi tiết video.
 
-> 本节第 2、3 条（不自动重新生成、不覆盖或删除原始素材）在 V1.1-dev 已提升至技能全局 Operating Rules，见技能根目录 `SKILL.md`；本节保留作为模块内重申，全局规则为准。
+> Điều 2 và 3 của phần này (không tự động tái tạo, không ghi đè hoặc xóa tài liệu gốc) đã được nâng cấp lên Skill Global Operating Rules trong V1.1-dev, xem thư mục gốc skill `SKILL.md`; phần này được dành riêng dưới dạng trình bày lại trong module và các quy tắc chung sẽ được áp dụng.
 
-## 12. Cinematic Clean Skin — 用户专属审美偏好模块（V1.2 新增）
+## 12. Cinematic Clean Skin — Module sở thích thẩm mỹ dành riêng cho người dùng (mới trong V1.2)
 
-用户明确不喜欢人物面部出现大量雀斑、色斑、痘印、粗大毛孔及不均匀肤色。今后默认人像生成标准为：干净、白皙、细腻、通透、均匀的肤色；无明显雀斑、色斑、痘印及面部瑕疵；保留细微真实皮肤纹理，不刻意强化毛孔；自然水润的皮肤光泽；清透裸妆与高级电影级面部质感。
+Người dùng rõ ràng không thích số lượng lớn tàn nhang, vết nám, thâm mụn, lỗ chân lông to và tông màu da không đồng đều trên khuôn mặt của nhân vật. Từ giờ trở đi, tiêu chuẩn tạo chân dung mặc định là: sạch sẽ, trắng trẻo, tinh tế, trong veo và đều màu màu da; không có tàn nhang, vết nám, thâm mụn và khuyết điểm trên khuôn mặt rõ ràng; giữ lại chất da thật tinh tế mà không cố tình nhấn mạnh lỗ chân lông; độ bóng da tự nhiên và ẩm; trang điểm nude trong trẻo và chất lượng gương mặt chuẩn điện ảnh cao cấp.
 
-### 12.1 不可突破的质量底线
+### 12.1 Điểm mấu chốt của chất lượng
 
-禁止塑料皮肤、蜡像感、过度磨皮和人工锐化，设为不可突破的质量底线，不得因 Clean Skin 优先级而失效。优先级为：全局安全与成本规则 > 质量底线 > 用户当次明确要求 > 真实参考图的身份特征 > Clean Skin 默认标准 > V1.1 通用真实感规则。
+Da nhựa, hiệu ứng tượng sáp, làm mịn da quá mức và sharpening nhân tạo đều bị cấm, được đặt làm điểm mấu chốt về chất lượng không thể phá vỡ và sẽ không bị vô hiệu do mức độ ưu tiên Clean Skin. Ưu tiên là: các quy tắc về chi phí và an toàn toàn cầu > điểm mấu chốt về chất lượng > yêu cầu rõ ràng của người dùng vào thời điểm đó > đặc điểm nhận dạng của ảnh tham khảo thực > tiêu chuẩn mặc định Clean Skin > các quy tắc về ảnh thực tế chung V1.1.
 
-底线判定：毛孔、细微绒毛、唇纹全部消失，或皮肤出现均匀蜡质反光，即触线。触线时改提示词、改模式或停下来请用户决定，不得把触线结果写成通过。
+Nhận định điểm mấu chốt: lỗ chân lông, lông nhung mịn và đường viền môi đều đã biến mất hoặc da có phản xạ đồng nhất như sáp, đó là ngưỡng kích hoạt. Khi chạm ngưỡng, thay đổi prompt, thay đổi chế độ hoặc dừng lại và yêu cầu người dùng quyết định. Kết quả của việc chạm ngưỡng không được ghi là đã thông qua.
 
-“水润光泽”只写成光线带来的自然皮肤光泽，不加滤镜式高光，不加人工锐化。“白皙”只适用于 AI 生成人物，不适用于擅自改变真实人物参考图的肤色（见第 12.3 节）。
+"Thủy lực sáng" chỉ được viết là làn da sáng tự nhiên do ánh sáng mang lại, không có điểm nhấn kiểu bộ lọc hay sự sharpening nhân tạo. "Công bằng" chỉ áp dụng cho các nhân vật do AI tạo ra và không áp dụng cho những thay đổi trái phép đối với màu da của ảnh tham khảo của nhân vật thật (xem Phần 12.3).
 
-### 12.2 三种肤质模式
+### 12.2 Ba chế độ chất da
 
-- **Clean Skin（默认）：** 干净、白皙、细腻、通透、均匀；无明显雀斑、色斑、痘印及面部瑕疵；保留细微真实皮肤纹理，不刻意强化毛孔；自然水润光泽；清透裸妆与高级电影级面部质感。
-- **Natural Skin：** 回到 V1.1 原始真实感，保留自然毛孔、肤色变化和轻微不对称，天然小瑕疵不主动去掉；适合纪实、真实人物、年长或男性人像。
-- **Luxury Beauty：** 高级时尚大片感，更精致、更透亮、妆感更完整，但仍受第 12.1 节底线约束，不塑料、不磨平、不人工锐化。
+- **Clean Skin (Mặc định):** Sạch, trắng, tinh tế, trong veo và đều màu; không có tàn nhang, vết nám, thâm mụn và khuyết điểm trên khuôn mặt rõ ràng; giữ lại chất da thật tinh tế mà không cố tình nhấn mạnh lỗ chân lông; dưỡng ẩm tự nhiên và bóng; trang điểm nude trong trẻo và chất lượng gương mặt chuẩn điện ảnh cao cấp.
+- **Natural Skin:** Quay trở lại hiện thực ban đầu của V1.1, giữ lại lỗ chân lông tự nhiên, màu da thay đổi và không đối xứng nhẹ, đồng thời không chủ động loại bỏ các khuyết điểm nhỏ tự nhiên; phù hợp với phim tài liệu, người thật, chân dung người già hoặc nam giới.
+- **Luxury Beauty:** Chất fashion editorial cao cấp, tinh tế hơn, trong trẻo hơn, trang điểm hoàn thiện hơn nhưng vẫn tuân theo điểm mấu chốt của Mục 12.1, không nhựa, không làm mịn, không sharpening nhân tạo.
 
-模式按任务调用，默认 Clean Skin；同一部片子中途不换模式，换模式须经用户明确确认；模式须写进提示词和案例记录。多段长片各段逐字复用同一模式的皮肤描述。
+Chế độ được gọi theo tác vụ và mặc định là Clean Skin; chế độ không thay đổi ở giữa cùng một video và việc thay đổi chế độ phải được người dùng xác nhận rõ ràng; chế độ phải được ghi trong prompt và bản ghi trường hợp. Video dài nhiều đoạn sử dụng lại nguyên văn cùng một mẫu mô tả da trong mỗi phân đoạn.
 
-### 12.3 真实人物参考图
+### 12.3 Ảnh tham khảo người thật
 
-真实人物参考图本身的雀斑、痣、疤痕、胎记、肤色等身份特征，未经用户明确授权不得改变或移除。Clean Skin 完整标准只适用于 AI 生成的人物和参考图；真实照片只做视频连续性依据，不做美化。如用户想给真实人物做干净版，须明确授权，另存修正版，原图保留，修正后重新走第 13 节前置验收。
+Không thể thay đổi hoặc xóa các vết tàn nhang, nốt ruồi, vết bớt, màu da và các đặc điểm nhận dạng khác trong ảnh tham khảo của người thật nếu không có sự cho phép rõ ràng của người dùng. Tiêu chuẩn Clean Skin đầy đủ chỉ áp dụng cho các nhân vật và ảnh tham khảo do AI tạo ra; ảnh thật chỉ dùng làm tham chiếu nhất quán cho video và không được làm đẹp. Nếu người dùng muốn tạo một phiên bản sạch của người thật, người dùng phải ủy quyền rõ ràng, lưu phiên bản đã sửa đổi, giữ nguyên hình ảnh gốc và thực hiện lại Phần 13 Nghiệm thu trước sau khi chỉnh sửa.
 
-### 12.4 提示词（按阶段分别设计，不机械堆砌限制词）
+### 12.4 Prompt (được thiết kế riêng theo từng giai đoạn, không xếp chồng giới hạn một cách máy móc)
 
-**参考图生成阶段（静态皮肤描述）：**
+**Tham khảo giai đoạn image-to-video (mô tả da tĩnh):**
 
 ```
 Clear, luminous, even-toned complexion, naturally fair skin, refined delicate skin texture, subtle realistic pores, clean and blemish-free skin, fresh natural makeup, soft translucent skin glow, cinematic beauty portrait, realistic human skin without excessive retouching.
 ```
 
-限制词：`No freckles, no dark spots, no acne, no acne scars, no hyperpigmentation, no enlarged pores, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing.`
+Từ hạn chế: `No freckles, no dark spots, no acne, no acne scars, no hyperpigmentation, no enlarged pores, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing.`
 
-**视频生成阶段（动态稳定性描述）：**
+**Giai đoạn tạo video (mô tả độ ổn định động):**
 
 ```
 Maintain clear, luminous, even-toned skin throughout the shot, subtle realistic skin texture, natural soft skin glow, fresh natural makeup, cinematic beauty portrait.
 ```
 
-限制词：`No new freckles, no new dark spots, no new blemishes appearing during movement or expression changes, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing, no artificial sharpening.`
+Từ hạn chế: `No new freckles, no new dark spots, no new blemishes appearing during movement or expression changes, no uneven skin tone, no plastic skin, no waxy skin, no excessive smoothing, no artificial sharpening.`
 
-Natural Skin 与 Luxury Beauty 各用自己的提示词，不共用 Clean Skin 那套；提示词模板见 `references/prompt-template.md` 人像肤质约束（V1.2）。
+Natural Skin và Luxury Beauty đều sử dụng các prompt riêng và không dùng chung bộ Clean Skin; để biết mẫu prompt, hãy xem Ràng buộc `references/prompt-template.md` Chân dung chất da (V1.2).
 
-## 13. 参考图肤质前置验收（V1.2 新增）
+## 13. Nghiệm thu trước chất da của ảnh tham khảo (mới trong V1.2)
 
-视频生成之前，先单独验收参考图肤质，不合格不得直接进入视频生成。
+Trước khi tạo video, các ảnh tham khảo phải được kiểm tra riêng lẻ chất da. Nếu không đủ tiêu chuẩn sẽ không được trực tiếp tham gia sản xuất video.
 
-- 检查项：肤色均匀度、有无明显雀斑 / 色斑 / 痘印、毛孔是否自然、肤色与本人是否一致、光泽是否自然、有无身份性特征。
-- 真实人物参考图验收（V1.3 修正）：真实人物的肤色、痣、雀斑、胎记、疤痕及其他身份特征默认完整保留，不得因真实人物的原有特征不符合 Clean Skin 审美而直接判定参考图不合格；原有特征与生成过程中新增的异常瑕疵须区分判断，新增异常仍按第 14 节处理。真实人物美化须经用户明确授权，修正版另存新文件，原图保留，修正后重新验收。
-- 结果分三档：通过、带备注通过、不通过。
-- 不通过时不直接生成，须先向用户申请修正，修正方式由用户选：重新生成参考图、经用户授权另存一份修正版、换肤质模式、或原样接受并记为例外。
-- 修正版另存新文件，绝不覆盖原参考图；修正后重新验收。
+- Kiểm tra các mục: độ đồng đều của màu da, có vết tàn nhang/ vết thâm/ thâm mụn rõ ràng hay không, lỗ chân lông có tự nhiên hay không, màu da có khớp với chính người đó hay không, độ bóng có tự nhiên hay không và có đặc điểm nhận dạng nào không.
+- Nghiệm thu ảnh tham khảo của người thật (bản sửa đổi V1.3): Màu da, nốt ruồi, tàn nhang, vết bớt, vết sẹo và các đặc điểm nhận dạng khác của người thật theo mặc định được giữ nguyên. Ảnh tham khảo không được trực tiếp đánh giá là không đạt chất lượng vì đặc điểm nguyên bản của người thật không đáp ứng được tính thẩm mỹ Clean Skin; các đặc điểm nguyên bản và các sai sót bất thường mới được thêm vào trong quá trình tạo phải được đánh giá riêng và các bất thường mới vẫn được xử lý theo Mục 14. Việc làm đẹp các nhân vật thật phải được người dùng ủy quyền rõ ràng. Phiên bản sửa đổi sẽ được lưu dưới dạng file mới và hình ảnh gốc sẽ được giữ lại. Sau khi chỉnh sửa phải nghiệm thu lại.
+- Kết quả được chia làm 3 cấp độ: đạt, đạt có nhận xét và không đạt.
+- Nếu không vượt qua thì sẽ không được tạo trực tiếp. Trước tiên, bạn phải xin phép chỉnh sửa từ người dùng. Phương pháp chỉnh sửa do người dùng chọn: tạo lại ảnh tham khảo, lưu phiên bản sửa đổi với sự cho phép của người dùng, thay đổi chế độ chất da hoặc chấp nhận nguyên bản và ghi lại dưới dạng ngoại lệ.
+- Lưu bản đã sửa thành file mới và không bao giờ ghi đè lên ảnh tham khảo gốc; chấp nhận lại sau khi sửa.
 
-## 14. 质量验收补充：扣分规则与审美否决（V1.2 新增）
+## 14. Bổ sung nghiệm thu chất lượng: quy tắc trừ điểm và phủ quyết thẩm mỹ (mới ở V1.2)
 
-### 14.1 扣分规则（示例，须写明依据）
+### 14.1 Quy tắc trừ điểm (ví dụ phải nêu cơ sở)
 
-- 轻微肤色不均：扣 1-3 分。
-- 单帧出现小斑点：扣 3-5 分；多帧持续出现非预期斑点：扣 5-8 分。
-- 毛孔被磨平或出现塑料感：扣 5-10 分。
-- 肤色漂移：扣 5-8 分。
-- 同一问题不得无依据重复扣分（见第 10.2 节）；各评分子项最低为 0 分。
+- Da hơi không đều màu: bị trừ 1-3 điểm.
+- Nếu xuất hiện các đốm nhỏ trong một khung hình: bị trừ 3-5 điểm; nếu điểm không mong muốn xuất hiện liên tục trong nhiều khung hình: sẽ bị trừ 5-8 điểm.
+- Lỗ chân lông bị nhẵn hoặc có vẻ dẻo: trừ 5-10 điểm.
+- Chuyển tone da: trừ 5-8 điểm.
+- Không được trừ điểm nhiều lần cho cùng một vấn đề nếu không có căn cứ (xem Mục 10.2); điểm tối thiểu cho mỗi tiểu mục tính điểm là 0 điểm.
 
-抽帧节点（V1.3 自适应抽帧，替代固定 0、2、4、6、8、9.5 秒节点）：根据视频实测时长，默认在 0%、20%、40%、60%、80%、95% 附近选择有效帧，并对表情变化、异常瑕疵或动作变化处补充抽帧。不得访问超出视频实际时长的节点，不得将静态抽帧冒充完整动态验收。抽帧时重点看斑点是不是凭空出现、纹理是不是越动越假。
+Nút trích xuất frame (trích xuất frame thích ứng V1.3, thay thế các nút 0, 2, 4, 6, 8, 9,5 giây cố định): Dựa trên thời lượng đo thực tế của video, các khung hình hợp lệ được chọn gần 0%, 20%, 40%, 60%, 80% và 95% theo mặc định và các khung được trích xuất tại các vị trí có thay đổi biểu thức, sai sót bất thường hoặc thay đổi chuyển động. Không truy cập các nút vượt quá thời lượng thực tế của video và không dùng frame tĩnh trích xuất để mạo nhận nghiệm thu chuyển động hoàn chỉnh. Khi trích xuất frame, hãy tập trung vào việc liệu các điểm có xuất hiện xuất hiện từ hư không hay không và liệu texture có càng chuyển động càng giả hay không.
 
-### 14.2 独立的用户审美否决机制
+### 14.2 Cơ chế phủ quyết thẩm mỹ người dùng độc lập
 
-否决与分数分开算。触发审美否决或质量硬底线时，无论综合评分多少，均不得自动通过。
+Từ chối được tính điểm riêng biệt. Khi bị từ chối về mặt thẩm mỹ hoặc điểm mấu chốt cứng rắn về chất lượng được kích hoạt, cho dù điểm tổng thể có cao đến đâu, nó cũng sẽ không tự động được thông qua.
 
-否决条件：运动或表情变化中凭空出现明显雀斑、色斑、痘印；出现成片色块或肤色不均；皮肤变塑料或蜡像；肤色明显漂移；为去斑而把本人特征磨掉了。审美否决依据所选模式与参考图判断（V1.3 新增）：区分参考图原有特征与生成过程中新增的异常瑕疵，原有特征不构成否决理由，新增异常按本节处理。
+Tình trạng đào thải: Tàn nhang, đốm và thâm mụn rõ ràng xuất hiện bất ngờ trong chuyển động hoặc khi biểu cảm thay đổi; xuất hiện các mảng màu hoặc màu da không đồng đều; da trở nên dẻo hoặc như sáp; màu da drift đáng kể; đặc điểm vốn có của chính người đó bị làm mịn mất để xóa đốm. Loại bỏ thẩm mỹ dựa trên chế độ đã chọn và ảnh tham khảo (mới trong V1.3): Phân biệt giữa các đặc điểm ban đầu của ảnh tham khảo và các sai sót bất thường mới được thêm vào trong quá trình tạo. Các đặc điểm ban đầu không phải là lý do để từ chối và các điểm bất thường mới sẽ được xử lý theo phần này.
 
-触发后记为“审美否决，不通过”，下一步由用户定：重新生成、修正参考图、还是换模式；不自动重试。
+Sau khi kích hoạt sẽ ghi là "từ chối thẩm mỹ, không thành công" và bước tiếp theo do người dùng quyết định: tạo lại, sửa ảnh tham khảo hoặc thay đổi chế độ; sẽ không có thử lại tự động.
 
-## 15. Clean Skin EXP-001 对照实验（V1.2 新增，待实验）
+## 15. Clean Skin Thí nghiệm kiểm soát EXP-001 (mới ở V1.2, đang được thử nghiệm)
 
-> 状态更新（2026-12-03，V1.3）：本节为原始方案记录，原文保留。A 阶段与 B 阶段已于 2026-12-02 实际执行（Clean Skin EXP-001-A 参考图、EXP-001-B 视频），见 `cases/clean-skin-exp001-a/` 与 `cases/clean-skin-exp001-b/`；三模式对照（Natural Skin、Luxury Beauty）尚未执行，见第 17、18 节。
+> Cập nhật trạng thái (2026-12-03, V1.3): Phần này là bản ghi kế hoạch ban đầu và văn bản gốc được giữ lại. Giai đoạn A và Giai đoạn B thực tế đã được triển khai vào ngày 02-12-2026 (Clean Skin ảnh tham khảo EXP-001-A, video EXP-001-B), xem `cases/clean-skin-exp001-a/` và `cases/clean-skin-exp001-b/`; việc so sánh ba chế độ (Natural Skin, Luxury Beauty) vẫn chưa được triển khai, xem Phần 17 và 18.
 
-本实验尚未执行，以下为方案，不作性能结论。不得将单样本结果推广为普遍规律。
+Thí nghiệm này vẫn chưa được thực hiện. Sau đây là một kế hoạch và không thể rút ra kết luận về hiệu năng. Kết quả của một mẫu không nên khái quát hóa thành các quy tắc chung.
 
-### 15.1 A 阶段：参考图肤质模式对照实验
+### 15.1 Giai đoạn A: thử nghiệm đối chứng chế độ chất da của ảnh tham khảo
 
-同一人物、同一构图、同一光线，只换肤质模式，Clean Skin / Natural Skin / Luxury Beauty 各生成一张参考图；比较肤色均匀度、非预期斑点、纹理真实感、塑料感风险；每张参考图走第 13 节前置验收。
+Cùng một nhân vật, cùng bố cục, cùng ánh sáng, chỉ thay đổi chế độ chất da, Clean Skin / Natural Skin / Luxury Beauty, mỗi thứ tạo ra một ảnh tham khảo; so sánh độ đồng đều của màu da, các đốm bất ngờ, độ chân thực của kết cấu và rủi ro về độ dẻo; mỗi ảnh tham khảo đều đi qua Phần 13 để được nghiệm thu trước.
 
-### 15.2 B 阶段：视频肤质动态稳定性对照实验
+### 15.2 Giai đoạn B: thử nghiệm đối chứng độ ổn định chất da động trong video
 
-使用同一张已验收参考图，控制其他变量（景别、运镜、表演等级、光线、时长）不变，仅调整视频肤质提示词，比较三模式的动态稳定性：运动与表情变化中是否凭空增加雀斑、色斑或皮肤瑕疵，纹理是否稳定，肤色是否漂移。
+Sử dụng cùng một ảnh tham khảo được chấp nhận, kiểm soát các biến khác (cảnh, camera movement, cấp độ diễn xuất, ánh sáng, thời lượng) không thay đổi, chỉ điều chỉnh các prompt video chất da và so sánh độ ổn định động của ba chế độ: liệu tàn nhang, vết nám hoặc khuyết điểm trên da có được thêm vào trong quá trình thay đổi chuyển động và biểu cảm hay không, liệu kết cấu có ổn định hay không và màu da có bị trôi hay không.
 
-### 15.3 记录要求
+### 15.3 Yêu cầu ghi lại
 
-记录随机种子、模型版本及生成参数；无法获取的参数明确标记为未知。每次生成须经用户单独授权，不自动重试，不自动批量生成。实验结果归档到 `cases/`，区分实际观察、主观评价和待验证假设。
+Ghi lại các thông số seed, phiên bản mô hình và lần tạo ngẫu nhiên; các tham số không thể lấy được sẽ được đánh dấu rõ ràng là không xác định. Mỗi lần tạo phải được người dùng ủy quyền riêng. Sẽ không có lần thử lại tự động và không có việc tạo hàng loạt tự động. Kết quả thí nghiệm được lưu trữ trong `cases/`, phân biệt giữa quan sát thực tế, đánh giá chủ quan và giả thuyết cần xác minh.
 
-## 16. 版本与安全管理（V1.2 新增）
+## 16. Quản lý phiên bản và bảo mật (mới ở V1.2)
 
-- V1.2 为纯文本升级，未生成图片或视频，未消耗额度，未安装脚本或依赖，未调用外部服务。
-- 升级前已完整备份 V1.4-dev，备份路径见技能根目录 `CHANGELOG.md` V1.5-dev。
-- 历史 V1.1 评分保持原样，不追溯修改；全部历史版本及实验案例保留。
-- V1.2 已于 2026-12-02 标记为阶段性冻结、可投入实际创作，见第 17 节。冻结前已完成跨会话调用测试及实际生成实验（Clean Skin EXP-001-A、EXP-001-B、EXP-002）。
+- V1.2 là bản nâng cấp chỉ có văn bản. Không có hình ảnh hoặc video nào được tạo ra, không tiêu tốn hạn mức, không cài đặt tập lệnh hoặc phần phụ thuộc nào và không có dịch vụ bên ngoài nào được gọi.
+- V1.4-dev đã được sao lưu đầy đủ trước khi nâng cấp. Để biết đường dẫn sao lưu, hãy xem thư mục gốc skill `CHANGELOG.md` V1.5-dev.
+- Xếp hạng lịch sử V1.1 vẫn giữ nguyên và không bị sửa đổi về trước; tất cả các phiên bản lịch sử và trường hợp thử nghiệm đều được giữ lại.
+- V1.2 đã được đánh dấu là đóng băng giai đoạn vào ngày 2026-12-02 và có thể được đưa vào quá trình tạo thực tế, xem Phần 17. Thử nghiệm cuộc gọi giữa các phiên và thử nghiệm tạo thực tế (Clean Skin EXP-001-A, EXP-001-B, EXP-002) đã được hoàn thành trước khi đóng băng.
 
-## 17. 阶段性冻结记录（2026-12-02，V1.2）
+## 17. Hồ sơ đóng băng theo giai đoạn (2026-12-02, V1.2)
 
-- 状态：Ultra-Realistic Portrait Engine V1.2 标记为**阶段性冻结、可投入实际创作**。
-- 冻结范围：不修改现有核心生成规则；后续仅按用户明确授权使用现有 V1.2 规则进行创作，不擅自升级或改动模块。解冻须由用户明确授权。
-- 验收依据：
-  - Clean Skin EXP-001-A：参考图生成，带备注通过，静态皮肤 Muse 原始 17/19，正式确认为 EXP-001 人物母版。
-  - Clean Skin EXP-001-B：10 秒视频，皮肤动态稳定性通过（23/25），Level 1 表演控制未通过，抽帧初步 Muse 原始 80/100。
-  - Clean Skin EXP-002：原生 5 秒视频，皮肤动态稳定性通过（23/25），Level 1 抽帧初步通过，抽帧初步 Muse 原始 90/100。
-- 明确记录：
-  - Clean Skin 已完成初步实战验证。
-  - Natural Skin 及 Luxury Beauty 尚未实测。
-  - 5 秒视频生成单次成功，但时长仍不可保证。
-  - 5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定。
-  - 保留全部历史实验及勘误记录。
-  - 不修改现有核心生成规则。
-- 本次操作性质：仅更新验收状态及相关文档，未修改本模块第 1-15 节核心创作规则，未修改 `cases/` 中的实验记录，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Trạng thái: Ultra-Realistic Portrait Engine V1.2 được đánh dấu là **đóng băng theo giai đoạn, sẵn sàng để tạo thực tế**.
+- Phạm vi đóng băng: Không sửa đổi các quy tắc tạo cốt lõi hiện có; những sáng tạo tiếp theo sẽ chỉ sử dụng các quy tắc V1.2 hiện có khi được người dùng ủy quyền rõ ràng và không được phép nâng cấp hoặc thay đổi trái phép đối với các module. Việc giải phóng phải được người dùng ủy quyền rõ ràng.
+- Căn cứ chấp nhận:
+ - Clean Skin EXP-001-A: Đã hoàn thành với tham chiếu đến image-to-video, được phê duyệt có nhận xét, điểm chất da tĩnh gốc của Muse 17/19, chính thức được xác nhận là nhân vật chính EXP-001.
+ - Clean Skin EXP-001-B: Video 10 giây, độ ổn định động của da đã đạt (23/25), điều khiển Level 1 diễn xuất không thành công, điểm trích xuất frame sơ bộ của Muse 80/100.
+ - Clean Skin EXP-002: Video gốc 5 giây, độ ổn định động của da đạt (23/25), vượt qua trích xuất frame sơ bộ Level 1, điểm trích xuất frame sơ bộ của Muse 90/100.
+- Ghi rõ:
+ - Clean Skin đã hoàn tất xác minh thực chiến sơ bộ.
+ - Natural Skin và Luxury Beauty chưa được thử nghiệm.
+ - Việc tạo video 5 giây thành công một lần nhưng thời lượng vẫn không được đảm bảo.
+ - Các cảnh quay ngắn 5 giây có thể được sử dụng làm chiến lược sản xuất ưu tiên và không được khẳng định là ổn định hơn 10 giây.
+ - Lưu giữ tất cả các thí nghiệm lịch sử và hồ sơ lỗi.
+ - Không sửa đổi các quy tắc sáng tạo cốt lõi hiện có.
+- Bản chất của thao tác này: Chỉ trạng thái chấp nhận và các tài liệu liên quan mới được cập nhật, các quy tắc tạo cốt lõi trong Phần 1-15 của module này không được sửa đổi, các bản ghi thử nghiệm trong `cases/` không được sửa đổi, không có hình ảnh hoặc video nào được tạo, không tiêu tốn hạn mức và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.
 
-## 18. 效率优化记录（V1.3 Efficiency Edition，2026-12-03）
+## 18. Bản ghi tối ưu hóa hiệu quả (V1.3 Efficiency Edition, 2026-12-03)
 
-- 授权：用户明确授权解除 V1.2 阶段性冻结，仅允许修改本次七项优化指定的内容；V1.2 阶段性冻结自本次升级起解除。V1.3 已于 2026-12-03 经用户确认标记为阶段性冻结、可投入日常创作，见第 19 节；解冻须由用户明确授权，且仅在出现明确且具有改进价值的问题时考虑针对性升级。
-- 本次七项优化（纯文本优化，不得宣称已经提升实际视频生成质量）：
-  1. 简化需求确认：第 7.1 节新增第 8 步，日常默认参数（10 秒、9:16、AI 人物 Clean Skin、真实人物保留身份特征与真实肤质、按场景选择自然真实光线、按用户创作目标自动选择运镜与动作）自动补充；只问实质影响结果且无法合理推断的重要信息；不重复询问已提供信息；用户明确要求优先于默认值。
-  2. 分离视觉真实度与表演复杂度：第 8.1 节明确 Level 1–3 属于表演复杂度及风险分级，不是视觉真实度等级；三个等级均追求极致真实摄影质感；不得因追求极致真实感擅自取消用户明确要求的奔跑、微笑、转头等动作；固定机位、最小动作属于低复杂度策略，不代表已证实在所有场景中效果更好。
-  3. 三肤质模式验收逻辑修正：第 10.2、14.1、14.2 节按所选模式目标评价，Natural Skin 的自然纹理、雀斑、肤色变化不作为异常瑕疵扣分；审美否决区分原有特征与新增异常。
-  4. 真实人物参考图验收修正：第 13 节真实人物身份特征默认完整保留，不得因原有特征不符合 Clean Skin 审美直接判定不合格；美化须经用户明确授权，修正版另存。
-  5. 日常创作与专业实验流程区分：见下文。
-  6. 自适应抽帧：第 14.1 节按实测时长 0%、20%、40%、60%、80%、95% 附近抽帧，变化处补充抽帧；不得访问超出实际时长的节点，不得将静态抽帧冒充完整动态验收。
-  7. 主 Skill 精简：删除 SKILL.md“未来新增专业模块的口令规则”一节；主 Skill 仅保留必要的技能说明、三个模块的调用入口、调度规则、公共工作流、交付标准、全局安全和成本控制规则；减少主 Skill 与人像模块的重复约束；历史记录统一由 CHANGELOG.md 保存。
-- 日常创作（默认流程）：内部自动完成专业决策，向用户提供简明创作方案及可执行提示词，经确认后生成；生成后完成必要的抽帧检查、关键质量验收及动态待验收说明。不强制提交完整 100 分评分报告，不强制归档实验案例。日常创作不得降低第 12.1 节核心质量底线；用户确认后生成、不自动重试、不覆盖原始素材及成本控制规则保留。
-- 专业实验（用户明确提出时执行）：保留完整 100 分体系、变量控制、抽帧分析、实验记录及归档规则，见第 10、14、15 节及技能根目录 `SKILL.md` Workflow 第 6 条。
-- 当前验证状态：Clean Skin 已完成初步实战验证（EXP-001-A、EXP-001-B、EXP-002）；Natural Skin 及 Luxury Beauty 尚未实测；5 秒视频生成单次成功，但时长仍不可保证；5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定；第 15 节三模式对照实验尚未执行。2026-12-03 教室窗边人像（18 岁女生，Clean Skin，Level 1）抽帧发现 2–6 秒持续闭眼及缓慢推近，Level 1 未通过，该结果为日常创作记录，未归档为正式实验案例。
-- 本次操作性质：仅更新本模块第 7.1、8.1、10、10.2、13、14.1、14.2 节、新增第 18 节及文件头版本信息，并同步更新主 SKILL.md、CHANGELOG.md、INSTALL-NOTES.md；未修改风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Ủy quyền: Người dùng ủy quyền rõ ràng việc dỡ bỏ tình trạng đóng băng theo giai đoạn V1.2 và chỉ được phép sửa đổi nội dung được chỉ định trong bảy tối ưu hóa này; tình trạng đóng băng theo giai đoạn V1.2 sẽ được dỡ bỏ sau bản nâng cấp này. V1.3 đã được người dùng xác nhận là đóng băng theo giai đoạn vào ngày 2026-12-03 và có thể được đưa vào workflow sáng tạo hằng ngày, xem Phần 19; việc giải phóng phải được người dùng cho phép rõ ràng và các nâng cấp có mục tiêu sẽ chỉ được xem xét khi phát sinh các vấn đề rõ ràng và đáng cải thiện.
+- Bảy cách tối ưu hóa này (tối ưu hóa văn bản thuần túy, không khẳng định là đã cải thiện chất lượng tạo video thực tế):
+ 1. Xác nhận yêu cầu đơn giản hóa: Bước 8 được thêm vào Mục 7.1 và các thông số mặc định hàng ngày (10 giây, 9:16, nhân vật AI Clean Skin, người thật giữ nguyên đặc điểm nhận dạng và chất da thật, chọn ánh sáng tự nhiên và thực tế theo cảnh, tự động chọn chuyển động và hành động của camera theo mục tiêu sáng tạo của người dùng) được tự động bổ sung; chỉ những thông tin quan trọng ảnh hưởng đáng kể đến kết quả và không thể suy luận một cách hợp lý mới được hỏi; thông tin đã được cung cấp không được hỏi nhiều lần; yêu cầu rõ ràng của người dùng được ưu tiên hơn các giá trị mặc định.
+2. Tách biệt hiện thực trực quan và độ phức tạp diễn xuất: Phần 8.1 làm rõ rằng Level 1–3 thuộc về độ phức tạp diễn xuất và phân loại rủi ro, không phải cấp độ hiện thực trực quan; cả ba cấp độ đều theo đuổi kết cấu nhiếp ảnh chân thực tối ưu; các hành động như chạy, mỉm cười, quay đầu, v.v. được người dùng yêu cầu rõ ràng không được hủy bỏ khi chưa được phép do theo đuổi chủ nghĩa hiện thực tối thượng; máy quay cố định, chuyển động tối thiểu là một chiến lược có độ phức tạp thấp, điều đó không có nghĩa là nó đã được chứng minh là tốt hơn trong mọi tình huống.
+ 3. Ba điều chỉnh logic chấp nhận chế độ chất da: Các phần 10.2, 14.1 và 14.2 được đánh giá theo mục tiêu chế độ đã chọn. Kết cấu tự nhiên, tàn nhang và sự thay đổi màu da của Natural Skin không bị coi là khuyết điểm bất thường; sự bác bỏ về mặt thẩm mỹ giúp phân biệt những đặc điểm ban đầu và những bất thường mới.
+ 4. Tiếp nhận và chỉnh sửa ảnh tham khảo của người thật: Mục 13 Đặc điểm nhận dạng của người thật theo mặc định được giữ nguyên và không bị đánh giá trực tiếp là không đủ tiêu chuẩn vì đặc điểm ban đầu không đáp ứng được tính thẩm mỹ Clean Skin; việc làm đẹp phải được người dùng ủy quyền rõ ràng và phiên bản sửa đổi sẽ được lưu riêng.
+ 5. Phân biệt giữa quá trình sáng sáng tạo hằng ngày và quá trình thử nghiệm chuyên nghiệp: xem bên dưới.
+ 6. Trích xuất frame thích ứng: Mục 14.1 trích xuất các khung khoảng 0%, 20%, 40%, 60%, 80% và 95% thời lượng đo thực tế và bổ sung các khung khi có thay đổi; các nút vượt quá thời lượng thực tế sẽ không được phép truy cập và các khung tĩnh không được phép chuyển thành nghiệm thu chuyển động hoàn toàn.
+ 7. Đơn giản hóa skill chính: Xóa phần "Quy tắc câu lệnh cho các module chuyên môn mới trong tương lai" trong SKILL.md; Skill chính chỉ giữ lại các mô tả skill cần thiết, lối vào cuộc gọi cho ba module, quy tắc lập lịch, workflow công cộng, chuẩn bàn giao, quy tắc kiểm soát chi phí và bảo mật toàn cầu; hạn chế trùng lặp giữa Skill chính và module chân dung được giảm bớt; hồ sơ lịch sử được lưu thống nhất bởi CHANGELOG.md.
+- Sáng tạo hằng ngày (quy trình mặc định): Việc ra quyết định chuyên nghiệp được tự động hoàn thành trong nội bộ và các kế hoạch tạo ngắn gọn cũng như prompt thực thi được cung cấp cho người dùng, được tạo sau khi xác nhận; sau khi tạo, việc kiểm tra khung cần thiết, nghiệm thu chất lượng khóa và hướng dẫn nghiệm thu chuyển động được hoàn thành. Không bắt buộc phải nộp báo cáo điểm 100 đầy đủ và không bắt buộc phải lưu trữ các trường hợp thực nghiệm. Việc sáng tạo hằng ngày không được làm giảm điểm mấu chốt của chất lượng cốt lõi trong Phần 12.1; nó được tạo sau khi người dùng xác nhận, không tự động thử lại, không ghi đè lên tài liệu gốc và các quy tắc kiểm soát chi phí được giữ lại.
+- Thí nghiệm chuyên nghiệp (được thực hiện khi người dùng yêu cầu rõ ràng): Lưu giữ toàn bộ hệ thống 100 điểm, kiểm soát biến số, phân tích khung, hồ sơ thí nghiệm và quy tắc lưu trữ, xem Phần 10, 14, 15 và Thư mục gốc skill `SKILL.md` Workflow Điều 6.
+- Trạng thái xác minh hiện tại: Clean Skin đã hoàn thành xác minh thực chiến sơ bộ (EXP-001-A, EXP-001-B, EXP-002); Natural Skin và Luxury Beauty chưa được thử nghiệm; tạo video 5 giây thành công một lần nhưng thời lượng vẫn không được đảm bảo; Các cảnh quay ngắn 5 giây có thể được sử dụng làm chiến lược sản xuất ưu tiên và không được khẳng định là ổn định hơn 10 giây; Phần 15 của thí nghiệm điều khiển ba chế độ vẫn chưa được thực hiện. 2026-12-03 Chân dung bên cửa sổ lớp học (cô gái 18 tuổi, Clean Skin, Level 1) được trích xuất và phát hiện mắt tiếp tục nhắm trong 2-6 giây và đối tượng từ từ tiến lại gần. Level 1 không thành công. Kết quả này là bản ghi sáng tạo hằng ngày và chưa được lưu trữ dưới dạng trường hợp thử nghiệm chính thức.
+- Bản chất của thao tác này: Chỉ các phần 7.1, 8.1, 10, 10.2, 13, 14.1, 14.2 của module này, phần 18 mới và thông tin phiên bản tiêu đề file được cập nhật đồng thời các phần chính SKILL.md, CHANGELOG.md, INSTALL-NOTES.md; các file lõi của module phong cảnh và module camera movement không được sửa đổi và phiên bản gốc không được sửa đổi. `muse-video-prompt-skill`, kết quả thử nghiệm được lưu trữ chưa được sửa đổi, không có hình ảnh hoặc video nào được tạo, không có khoản hạn mức nào được sử dụng và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.
 
-## 19. 阶段性冻结记录（2026-12-03，V1.3）
+## 19. Hồ sơ đóng băng theo giai đoạn (2026-12-03, V1.3)
 
-- 状态：Ultra-Realistic Portrait Engine V1.3 Efficiency Edition 标记为**阶段性冻结、可投入日常创作**。
-- 冻结范围：不修改现有核心创作规则；后续仅按用户明确授权使用现有 V1.3 规则进行日常创作，不擅自升级或改动模块。解冻须由用户明确授权，且仅在出现明确且具有改进价值的问题时考虑针对性升级；今后以实际创作为主。
-- 验收依据：2026-12-03 首次 V1.3 日常创作（青春甜美中国成年女性脸部特写，9:16，Clean Skin，Level 1），参考图与成片（media files, not included in this release）。用户验收结论：画面质量与人物审美验收通过，Level 1 表演控制未通过，接受当前结果，不重新生成。
-- 实际创作经验（日常创作记录，非正式实验案例）：
-  - 人物一致性、皮肤质感、自然光影及固定机位表现良好。
-  - 自然眨眼仍可能出现持续闭眼现象：本次成片两次持续闭眼约 1–1.5 秒（约 1.5–2.5 秒、8.0–9.0 秒），超出自然眨眼；此前 Level 1 尝试（教室窗边人像、Clean Skin EXP-001-B）亦出现同类持续闭眼。
-  - 该现象列为**当前模型待解决的控制局限**，不得宣称已经解决；后续日常创作须在方案中如实说明该风险，验收时按自适应抽帧如实检查。
-- 明确记录：
-  - Clean Skin 已完成初步实战验证；Natural Skin 及 Luxury Beauty 尚未实测。
-  - 5 秒视频生成单次成功，但时长仍不可保证；5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定。
-  - 保留全部历史实验及勘误记录；保留本次参考图、成片与验收记录。
-  - 不修改现有核心创作规则。
-- 本次操作性质：仅更新版本状态（本节、文件头说明、主 SKILL.md、CHANGELOG.md、INSTALL-NOTES.md 相关记录），未修改本模块第 1-18 节核心创作规则，未新增功能，未修改 `cases/` 中的实验记录，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Trạng thái: Ultra-Realistic Portrait Engine V1.3 Efficiency Edition được đánh dấu là **đóng băng theo giai đoạn, sẵn sàng sáng tạo hằng ngày**.
+- Phạm vi cố định: Không sửa đổi các quy tắc tạo cốt lõi hiện có; trong tương lai, bạn sẽ chỉ sử dụng các quy tắc V1.3 hiện có để sáng tạo hằng ngày theo sự cho phép rõ ràng của người dùng và không nâng cấp hoặc sửa đổi các module mà không được phép. Việc giải phóng phải được người dùng cho phép rõ ràng và các nâng cấp có mục tiêu sẽ chỉ được xem xét khi phát sinh các vấn đề rõ ràng và đáng cải thiện; trong tương lai, việc sáng tạo thực tế sẽ là trọng tâm chính.
+- Cơ sở chấp nhận: 2026-12-03 tác phẩm hàng ngày V1.3 đầu tiên (cận cảnh khuôn mặt phụ nữ trưởng thành trẻ trung và ngọt ngào của Trung Quốc, 9:16, Clean Skin, Level 1), ảnh tham khảo và phim thành phẩm (file media, không có trong bản phát hành này). Kết luận nghiệm thu của người dùng: Nghiệm thu chất lượng hình ảnh và thẩm mỹ nhân vật đã đạt, điều khiển Level 1 diễn xuất không thành công, chấp nhận kết quả hiện tại và không tạo lại.
+- Trải nghiệm sáng tạo thực tế (hồ sơ sáng sáng tạo hằng ngày, trường hợp thử nghiệm không chính thức):
+ - Tính nhất quán của nhân vật, chất da, ánh sáng và bóng tối tự nhiên và độ ổn định của máy quay cố định đều tốt.
+ - Chớp mắt tự nhiên vẫn có thể gây nhắm mắt liên tục: hai lần nhắm mắt liên tục trong video này khoảng 1–1,5 giây (khoảng 1,5–2,5 giây, 8,0–9,0 giây), vượt quá chớp mắt tự nhiên; kiểu nhắm mắt liên tục tương tự cũng xảy ra trong lần thử Level 1 trước đó (chân dung bên cửa sổ lớp học, Clean Skin EXP-001-B).
+ - Hiện tượng này được liệt kê là **hạn chế kiểm soát của mô hình hiện tại cần được giải quyết** và không thể khẳng định là đã được giải quyết; Việc sáng tạo hằng ngày tiếp theo phải giải thích trung thực rủi ro trong kế hoạch và kiểm tra nó một cách trung thực theo trích xuất frame thích ứng trong quá trình nghiệm thu.
+- Ghi rõ:
+ - Clean Skin đã hoàn thành việc xác minh thực chiến sơ bộ; Natural Skin và Luxury Beauty chưa được thử nghiệm.
+ - Việc tạo video 5 giây thành công một lần nhưng thời lượng vẫn không được đảm bảo; Các cảnh quay ngắn 5 giây có thể được sử dụng làm chiến lược sản xuất ưu tiên và không thể khẳng định là ổn định hơn 10 giây.
+ - Lưu giữ tất cả các thí nghiệm lịch sử và hồ sơ chỉnh sửa; giữ ảnh tham khảo này, hồ sơ sản xuất và nghiệm thu.
+ - Không sửa đổi các quy tắc sáng tạo cốt lõi hiện có.
+- Bản chất của thao tác này: chỉ cập nhật trạng thái phiên bản (phần này, mô tả tiêu đề file, các bản ghi liên quan đến SKILL.md, CHANGELOG.md, INSTALL-NOTES.md chính), không sửa đổi các quy tắc tạo cốt lõi của Phần 1-18 của module này, không thêm chức năng mới, không sửa đổi các bản ghi thử nghiệm trong `cases/`, không tạo hình ảnh hoặc video, không tiêu tốn hạn mức và không cài đặt tập lệnh hoặc phần phụ thuộc.
 
-## 20. V1.4 Natural Performance Edition 升级记录（2026-12-03）
+## 20. Bản ghi nâng cấp V1.4 Natural Performance Edition (2026-12-03)
 
-- 授权：用户明确授权解除 V1.3 阶段性冻结，升级为 V1.4 Natural Performance Edition；仅修改本次升级涉及的内容，不重构其他模块，不修改原版 `muse-video-prompt-skill`。
-- 核心理念：Identity Stability + Performance Freedom + Cinematic Realism（容貌稳定，表演自由，极致真实）。
-- 本次改动：
-  1. 重构第 8 节表演机制：Level 1 — Strict Control（静态感肖像、精准身份控制、低动态场景）、Level 2 — Natural Performance（普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式）、Level 3 — Cinematic Performance（电影叙事、音乐 MV、情绪变化、复杂人物表演）；三级模式代表表演复杂度与生成风险，不代表画质或真实度等级；用户明确要求的动作优先，不得以降低风险为由擅自取消；人物表演与摄影机运动独立决策，固定机位不再是所有人像任务的默认要求。
-  2. 新增第 8.2 节表演提示词设计：优先使用正向、整体性的电影导演语言引导表演状态；推荐表演语言见第 8.2 节；不再将 `No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change` 作为普通人像的默认要求，仅在用户明确要求或具体镜头确实需要时使用；避免重复、矛盾、过度细化的限制词；不通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
-  3. 保留原有核心优势：Clean Skin 肤质体系、真实人物身份特征保护、极致超写实摄影标准、电影级光影与构图、人物一致性管理、文生与图生技术路线决策、用户生成授权、原始素材保护、禁止自动重试、成本控制与效率优先原则；不得为自然表演牺牲人物身份一致性、真实肤质或人体结构。
-  4. 日常工作流程：用户提出创意后自主补充专业细节；只问实质影响结果且无法合理推断的信息；日常创作优先输出简洁方案和可执行提示词，不默认输出冗长实验报告；生成后以实际视觉效果为核心简洁评价；同一问题连续两次优化仍未解决时，停止重复生成，重新评估创作策略（见技能根目录 `SKILL.md` Operating Rules 第 12 条）。
-  5. 同步更新：主 SKILL.md（版本 V2.2、人像快捷口令默认等级、执行要点第 5 条、模块协作、Operating Rules 第 12 条、版本记录）、`references/prompt-template.md`（新增人像表演提示词 V1.4 一节）、CHANGELOG.md、INSTALL-NOTES.md。
-- 旧规则冲突检查：原第 8 节“最小动作原则”（极致超写实特写优先固定机位、默认闭唇微笑、禁止露齿/张嘴/转头作为默认要求）已按本次升级重构，不再作为普通人像的默认规则；仅 Level 1 保留严格控制。`references/prompt-template.md` 经检查无与新版表演机制冲突的限制词条目，仅新增 V1.4 表演提示词一节。风景模块 V1.1、运镜模块 V1.0 未修改；婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
-- 验证状态：V1.4 暂不冻结，等待实战验证。本次升级为纯文本升级，未生成图片或视频，未消耗额度；三项纯文本测试（安静凝视特写、海边自然微笑青春女生、婚礼幸福微笑新郎）仅验证模式选择逻辑，不得描述为实际视频质量已经得到验证。
-- 本次操作性质：仅更新本模块第 8 节、新增第 8.2 节与第 20 节、文件头版本信息，并同步更新主 SKILL.md、prompt-template.md、CHANGELOG.md、INSTALL-NOTES.md；未修改风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Ủy quyền: Người dùng ủy quyền rõ ràng dỡ bỏ tình trạng đóng băng theo giai đoạn của V1.3 và nâng cấp lên V1.4 Natural Performance Edition; chỉ nội dung liên quan đến bản nâng cấp này sẽ được sửa đổi, các module khác sẽ không được xây dựng lại và phiên bản gốc `muse-video-prompt-skill` sẽ không được sửa đổi.
+- Khái niệm cốt lõi: Ổn định bản sắc + Tự do biểu diễn + Chủ nghĩa hiện thực điện ảnh (ngoại hình ổn định, tự do diễn xuất, hiện thực tối thượng).
+- Sự thay đổi này:
+1. Xây dựng lại cơ chế diễn xuất tại Mục 8: Level 1 — Strict Control (chân dung tĩnh, kiểm soát nhận dạng chính xác, cảnh động ít), Level 2 — Natural Performance (các chế độ ưu tiên chụp chân dung đời thường, tình yêu tuổi trẻ, chân dung đời thường, cận cảnh nhân vật đám cưới), Level 3 — Cinematic Performance (kể chuyện phim, MV ca nhạc, chuyển biến cảm xúc, nhân vật có diễn xuất phức tạp); ba cấp độ đại diện cho độ phức tạp diễn xuất và tạo ra rủi ro, nhưng không đại diện cho chất lượng hình ảnh hoặc mức độ chân thực; các hành động do người dùng yêu cầu rõ ràng sẽ được ưu tiên và không được hủy nếu không được phép với lý do giảm thiểu rủi ro; diễn xuất nhân vật và camera movement được quyết định độc lập, máy quay cố định không còn là yêu cầu mặc định cho tất cả các tác vụ chân dung.
+ 2. Đã thêm thiết kế prompt phần 8.2 diễn xuất: ưu tiên sử dụng ngôn ngữ đạo diễn tích cực và toàn diện để hướng dẫn trạng thái diễn xuất; khuyến nghị ngôn ngữ diễn xuất xem phần 8.2; không còn sử dụng `No teeth showing`, `No mouth opening`, `No smile change`, `No head turn`, `No facial expression change` Là yêu cầu mặc định cho ảnh chân dung thông thường, nó chỉ được sử dụng khi người dùng yêu cầu rõ ràng hoặc khi cảnh quay cụ thể thực sự yêu cầu; tránh những từ ngữ hạn chế lặp đi lặp lại, mâu thuẫn và quá chi tiết; không dùng từ ngữ mạnh mẽ, mơ hồ để gợi cảm xúc khóc, đau đớn hoặc biểu cảm cường điệu không phù hợp với bối cảnh.
+3. Giữ lại các ưu điểm cốt lõi ban đầu: Clean Skin hệ thống chất da, bảo vệ các đặc điểm nhận dạng nhân vật thực, tiêu chuẩn quay siêu thực tối ưu, ánh sáng và bóng tối ở chuẩn điện ảnh và bố cục, quản lý tính nhất quán của nhân vật, ra quyết định theo lộ trình kỹ thuật của text-to-video và image-to-video, ủy quyền do người dùng tạo, bảo vệ tài liệu gốc, cấm tự động thử lại, kiểm soát chi phí và các nguyên tắc ưu tiên hiệu quả; Không được đánh đổi tính nhất quán về nhận dạng nhân vật, chất da thật hoặc cấu trúc cơ thể con người để có được những màn trình diễn tự nhiên.
+4. Workflow hàng ngày: Người dùng có thể độc lập thêm các chi tiết chuyên môn sau khi đề xuất ý tưởng; chỉ yêu cầu những thông tin có ảnh hưởng đáng kể đến kết quả và không thể suy luận một cách hợp lý; ưu tiên xuất các giải pháp ngắn gọn và prompt có thể thực hiện được trong quá trình sáng sáng tạo hằng ngày và không xuất các báo cáo thử nghiệm dài dòng theo mặc định; đánh giá ngắn gọn dựa trên hiệu ứng hình ảnh thực tế sau khi tạo; khi cùng một vấn đề vẫn chưa được giải quyết thông qua hai lần tối ưu hóa liên tiếp, hãy ngừng tạo lặp lại và đánh giá lại chiến lược sáng tạo (xem Danh mục gốc skill `SKILL.md` Operating Rules Điều 12).
+ 5. Cập nhật đồng bộ: Chính SKILL.md (phiên bản V2.2, cấp độ mặc định của câu lệnh nhanh chân dung, điểm thực hiện mục 5, cộng tác module, Operating Rules mục 12, bản ghi phiên bản), `references/prompt-template.md` (phần mới của prompt diễn xuất chân dung prompt V1.4), CHANGELOG.md, INSTALL-NOTES.md.
+- Kiểm tra xung đột quy tắc cũ: Phần 8 "Nguyên tắc chuyển động tối thiểu" ban đầu (Ưu tiên cận cảnh siêu thực cuối cùng máy quay cố định, nụ cười mím môi mặc định, cấm lộ răng/há miệng/quay đầu làm yêu cầu mặc định) đã được cơ cấu lại theo bản nâng cấp này và không còn là quy tắc mặc định cho ảnh chân dung thông thường; chỉ có Level 1 giữ được sự kiểm soát chặt chẽ. `references/prompt-template.md` Sau khi kiểm tra không có mục từ hạn chế nào xung đột với phiên bản mới của cơ chế diễn xuất. Chỉ một phần mới của prompt V1.4 diễn xuất được thêm vào. module phong cảnh V1.1, module camera movement V1.0 chưa được sửa đổi; Module giám đốc đám cưới đã bị xóa trong phiên bản V2.0, phiên bản này không tồn tại và không có nội dung để thay đổi.
+- Trạng thái xác minh: V1.4 chưa bị đóng băng, đang chờ xác minh thực chiến. Bản nâng cấp này là bản nâng cấp chỉ có văn bản. Không có hình ảnh hoặc video nào được tạo ra và không có khoản hạn mức nào được sử dụng. Ba bài kiểm tra chỉ có văn bản (cận cảnh ánh mắt trầm lặng, cô gái trẻ mỉm cười tự nhiên trên bãi biển và chú rể mỉm cười hạnh phúc trong đám cưới) chỉ xác minh logic lựa chọn chế độ và không được mô tả là chất lượng video thực tế đã được xác minh.
+- Bản chất của thao tác này: chỉ cập nhật Mục 8 của module này, thêm Mục 8.2 và Mục 20, thông tin phiên bản tiêu đề file và đồng thời cập nhật chính SKILL.md, prompt-template.md, CHANGELOG.md, INSTALL-NOTES.md; các file lõi module phong cảnh, module camera movement không được sửa đổi, phiên bản gốc `muse-video-prompt-skill` không được sửa đổi, kết quả thử nghiệm được lưu trữ không được sửa đổi, không có hình ảnh hoặc video nào được tạo, không tiêu tốn hạn mức và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.
 
-## 21. Emotional Realism — 情绪真实性（V1.5 新增）
+## 21. Chủ nghĩa hiện thực cảm xúc — Tính xác thực về cảm xúc (mới ở V1.5)
 
-本节将情绪真实性专项预研（2026-12-03，四项实验：EXP-EMOTION-001 安静窗边、EXP-EMOTION-002 克制浅笑、EXP-EMOTION-003/003B 咖啡馆大笑、EXP-EMOTION-004 未说出口的告别）的经验整合为人像引擎的六项能力。六项能力属于人像模块 V1.5 的组成部分，**不增加第五大引擎**；生活纪实模块通过通用执行机制继承其中适用部分，见 `references/life-documentary.md` 第 16 节。
+Phần này tích hợp kinh nghiệm của nghiên cứu sơ bộ đặc biệt về tính xác thực của cảm xúc (2026-12-03, bốn thử nghiệm: EXP-EMOTION-001 Cửa sổ yên tĩnh, nụ cười kiềm chế EXP-EMOTION-002, tiếng cười quán cà phê EXP-EMOTION-003/003B, lời chia tay không lời EXP-EMOTION-004) vào sáu khả năng của công cụ chụp chân dung. Sáu khả năng này là một phần của module chân dung V1.5, **không thêm công cụ thứ năm**; module tài liệu đời sống kế thừa các phần áp dụng thông qua cơ chế thực thi chung, xem `references/life-documentary.md` Mục 16.
 
-证据状态如实说明：四项实验均为初步正向案例，非严格对照验证；003B 的肤质与视角修复、004 的视觉初步验收通过均为单次生成结果，不得推广为每次生成都能成功。本节只改变情绪的设计方式与提示词写法，不改变底层视频模型能力，不得宣称已经提升实际视频生成质量。
+Tình trạng bằng chứng được nêu trung thực: 4 thí nghiệm đều là những ca dương tính sơ bộ, chưa được kiểm chứng chặt chẽ; Việc sửa chữa phối cảnh và chất da của 003B cũng như sự chấp nhận trực quan sơ bộ của 004 đều là kết quả của một lần tạo duy nhất và không nên khái quát hóa để có nghĩa là mọi lần tạo đều có thể thành công. Phần này chỉ thay đổi cách thiết kế cảm xúc và cách viết prompt. Nó không thay đổi khả năng của mô hình video nền tảng và không được phép khẳng định rằng nó đã cải thiện chất lượng tạo video thực tế.
 
-### 21.1 Emotional Motivation — 情绪动机
+### 21.1 Emotional Motivation — động lực cảm xúc
 
-- 优先通过人物所处情境、注意对象、记忆及人物关系建立自然的情绪动机，而非直接命令人物表演某种表情。
-- 动机写进提示词时用内在原因表述，例如“想起一个曾经深爱、如今已经离开的人”“看到窗外撑伞的行人，想起一段温暖的回忆”，不新增回忆画面、不改变当前场景，除非用户明确要求。
-- 动机须能被观众通过眼神与行为感知，而不是靠旁白或说明解释；动机不可感知时，视为方案未完成，不得用更强的表情词掩盖。
-- 动机与 Level 选择一致：安静、克制的动机优先 Level 1；自然快乐、生活化互动优先 Level 2；复杂叙事情绪变化用 Level 3。
+- Ưu tiên hình thành động cơ cảm xúc tự nhiên thông qua hoàn cảnh, đối tượng chú ý, ký ức và các mối quan hệ của nhân vật, thay vì trực tiếp ra lệnh cho nhân vật diễn xuất thể hiện một biểu cảm nào đó.
+- Khi viết động lực bằng prompt, hãy dùng những lý do bên trong để diễn đạt, chẳng hạn như "nghĩ đến một người từng yêu sâu đậm nhưng giờ đã rời xa" "thấy người đi đường cầm ô ngoài cửa sổ khiến mình nhớ về một kỷ niệm ấm áp". Sẽ không có cảnh hồi ức mới nào được thêm vào và cảnh hiện tại sẽ không bị thay đổi trừ khi người dùng yêu cầu rõ ràng.
+- Động cơ phải được khán giả cảm nhận qua ánh mắt và hành động chứ không dựa vào lời kể hay giải thích. Khi không thể cảm nhận được động lực, kế hoạch được coi là chưa hoàn thành và không thể che đậy bằng các biểu tượng cảm xúc mạnh hơn.
+- Động lực phù hợp với lựa chọn Cấp độ: ưu tiên động lực yên tĩnh, kiềm chế Level 1; niềm vui tự nhiên và tương tác đời thường nên dùng Level 2; biến chuyển cảm xúc trong tường thuật phức tạp thì dùng Level 3.
 
-### 21.2 Emotional Intensity — 情绪强度
+### 21.2 Emotional Intensity — cường độ cảm xúc
 
-- 根据用户需求和场景自适应选择情绪强度：平静、浅笑、自然大笑、伤感等；强度在方案中明确，不在提示词里临时发挥。
-- **克制不等于面无表情，真实不等于必须克制。**克制场景下，恢复平静后眼神仍应保留淡淡的情绪余韵（EXP-EMOTION-004：9.5 秒恢复平静后仍带惆怅余韵，验收通过）；真实场景下，允许自然大笑、露齿、眯眼（EXP-EMOTION-003B：大笑峰值 4~7 秒，验收通过）。
-- 不重新引入露齿、闭眼、转头、皱眉、表情变化的通用机械限制；Level 1 自身的严格控制定义（第 8.1 节）是用户选定的等级要求，不是默认限制，不得把它推广为所有人像的默认规则。
-- 强度与风险同步说明：强度越高，身份漂移、肤质失控、视线失控的风险越高，须在方案中写明并按第 10、14 节验收。
+- Lựa chọn thích ứng cường độ cảm xúc theo nhu cầu và kịch bản của người dùng: bình tĩnh, mỉm cười, cười tự nhiên, buồn bã, v.v.; cường độ phải được ghi rõ trong kế hoạch và đưa đúng vào prompt, không để prompt tự ứng biến ngoài cường độ đã chọn.
+- **Kiềm chế không có nghĩa là vô cảm, và tính chân thực không có nghĩa là phải kiềm chế.** Trong những cảnh bị kiềm chế, sau khi bình tĩnh lại, mắt vẫn phải giữ lại dư vị cảm xúc mờ nhạt (EXP-EMOTION-004: 9,5 giây để lấy lại bình tĩnh nhưng vẫn còn dư vị u sầu, chấp nhận đã qua); trong các cảnh thực, được phép cười tự nhiên, lộ răng và nheo mắt (EXP-EMOTION-003B: tiếng cười tối đa là 4~7 giây, chấp nhận đã qua).
+- Không áp dụng lại các hạn chế cơ học chung về lộ răng, nhắm mắt, quay đầu, cau mày, thay đổi biểu cảm; Định nghĩa kiểm soát chặt chẽ của riêng Level 1 (phần 8.1) là yêu cầu cấp độ do người dùng chọn, không phải là hạn chế mặc định và không được khái quát hóa thành quy tắc mặc định cho tất cả các chân dung.
+- Mô tả đồng bộ về cường độ và rủi ro: cường độ càng cao thì nguy cơ lệch danh tính, chất da mất kiểm soát, mất kiểm soát ánh nhìn càng cao. Điều này phải được ghi vào kế hoạch và được nghiệm thu theo Mục 10 và 14.
 
-### 21.3 Attention Dynamics — 注意力变化
+### 21.3 Attention Dynamics — thay đổi sự chú ý
 
-- 方案中明确人物眼神与注意对象之间的合理关系：看向谁、看向什么、何时转移注意力、注意力是否始终落在同一对象上；注意力变化须有动机（被笑话逗笑、想起某人、听到某句话），不得无故漂移。
-- **严格第一人称视角场景，必须在提示词中同时写明两点，缺一不可：**（1）镜头即互动对象的视点；（2）互动对象全程完全不入镜，仅被摄人物为前景主体。可用约束文本（见 `references/prompt-template.md` 人像情绪真实性约束模板）：
-  - `Strict First-Person POV: The camera represents her boyfriend's point of view. Her boyfriend remains completely off-camera throughout the entire video. Only the woman is visible as the foreground subject.`
-- 弱表述无效：仅写“听男朋友讲话”“看向男朋友”而不写不入镜约束，模型会把互动对象画进画面。EXP-EMOTION-003 的教训：方案要求男朋友不入镜，但执行提示词未写明，2 秒起男朋友的脸进入画面右缘；003B 补写强约束后修复。
-- 验收时检查：互动对象是否入镜（任一抽帧出现即不通过）；人物视线是否落在既定注意对象上，还是无故偏离（003B 待验收问题：2~3 秒及 9.5 秒视线略偏离镜头方向）。
+- Kế hoạch làm rõ mối quan hệ hợp lý giữa ánh mắt nhân vật và đối tượng chú ý: ai đang nhìn, đang nhìn gì, khi nào cần chuyển sự chú ý, sự chú ý có luôn đổ dồn vào cùng một đối tượng hay không; việc thay đổi sự chú ý phải có động cơ (cười đùa, nghĩ đến ai đó, nghe một câu nào đó), không được trôi dạt vô cớ.
+- **Cảnh first-person POV nghiêm ngặt, prompt phải nêu cùng lúc hai điểm, một điểm không thể thiếu:** (1) Máy quay là góc nhìn của đối tượng tương tác; (2) Đối tượng tương tác hoàn toàn không có trong khung hình và chỉ người được quay mới là chủ thể tiền cảnh. Văn bản ràng buộc có sẵn (xem `references/prompt-template.md` Mẫu ràng buộc tính chân thực cảm xúc chân dung):
+ - `Strict First-Person POV: The camera represents her boyfriend's point of view. Her boyfriend remains completely off-camera throughout the entire video. Only the woman is visible as the foreground subject.`
+- Biểu thức yếu không hợp lệ: nếu chỉ viết "nghe bạn trai" và "nhìn bạn trai" mà không viết ràng buộc ngoài khung hình, mô hình sẽ vẽ đối tượng tương tác vào màn hình. Bài học từ EXP-EMOTION-003: Kế hoạch yêu cầu bạn trai không xuất hiện trong khung hình, nhưng prompt thực hiện không được chỉ định và khuôn mặt của bạn trai sẽ lọt vào mép phải màn hình sau 2 giây; 003B được sửa sau khi thêm các ràng buộc mạnh.
+- Kiểm tra trong quá trình nghiệm thu: đối tượng tương tác có nằm trong khung không (nếu có khung nào xuất hiện sẽ không vượt qua); liệu đường ngắm của nhân vật có rơi vào đối tượng chú ý đã thiết lập hay bị lệch mà không có lý do hay không (vấn đề 003B được chấp nhận: 2 ~ 3 giây và 9,5 giây, đường ngắm hơi lệch so với hướng của ống kính).
 
-### 21.4 Emotional Arc — 情绪生命周期
+### 21.4 Emotional Arc — vòng đời cảm xúc
 
-- 按场景需要设计情绪的产生、发展、峰值、消退与余韵；弧线写进方案，不写逐秒机械动作清单。
-- **不强制每个镜头都具有完整情绪弧线**：静态肖像、身份特写、短暂反应镜头可以只有情绪状态而无完整弧线；不得为了展示微表情而制造表演。
-- 峰值须有动机与消退过程：大笑须有笑意渐起与自然平复（003B：轻微笑意 → 扩大 → 峰值 4~7 秒 → 渐消 → 温柔余韵）；伤感须有温度渐消与恢复平静（004：平静带温度 → 温度消退、短暂落寞 → 轻轻呼吸 → 恢复平静并保留余韵）。
-- 余韵是弧线的一部分：情绪消退后，眼神须保留与动机一致的淡淡余韵，不得瞬间归零、不得变为空洞呆滞。
+- Thiết kế sự hình thành, phát triển, đỉnh cao, nhạt phai, dư vị của cảm xúc theo nhu cầu của cảnh quay; viết vòng cung vào kế hoạch chứ không phải danh sách các hành động cơ học từng giây.
+- **Không bắt buộc mọi cảnh quay đều phải có cung bậc cảm xúc hoàn chỉnh**: ảnh chân dung tĩnh, cận cảnh danh tính và ảnh phản ứng ngắn chỉ có thể có các trạng thái cảm xúc mà không có cung bậc cảm xúc hoàn chỉnh; chúng không được tạo ra để hiển thị các biểu thức vi mô diễn xuất.
+- Đỉnh phải có động lực và quá trình lắng xuống: tiếng cười phải lên dần và dịu xuống tự nhiên (003B: nụ cười nhẹ → nở rộng → đỉnh điểm 4~7 giây → nhạt dần → dư vị nhẹ nhàng); nỗi buồn phải có cảm xúc ấm dần phai nhạt và trở lại bình tĩnh (004: bình tĩnh có chút ấm áp → cảm xúc ấm dần lắng xuống, thoáng cô đơn → hơi thở nhẹ nhàng → khôi phục lại sự bình tĩnh và giữ lại dư vị).
+- Dư vị là một phần của cung cảm xúc: sau khi cảm xúc lắng xuống, đôi mắt phải giữ lại dư vị nhẹ phù hợp với động cơ, không được trở về 0 trong chốc lát hoặc trở nên trống rỗng, buồn tẻ.
 
-### 21.5 Temporal Skin Consistency — 肤质时序一致性
+### 21.5 Temporal Skin Consistency — tính nhất quán chất da theo thời gian
 
-- 强化第 12.4 节视频阶段规则：**保持参考图原始肤质及人物身份在整个视频中完整继承**，包括微笑、大笑、头部运动与细微情绪变化全程；肤质验收按第 14.1 节自适应抽帧，并在表情变化处补充抽帧。
-- 不凭空增加雀斑、红点、痘痘、色素沉着或人工皮肤瑕疵：任一抽帧出现新增离散斑点，即触发第 14.2 节审美否决。EXP-EMOTION-003 的教训：2 秒起双颊出现新增红点并持续至结束，Clean Skin 时序一致性未通过；003B 补写显式约束后，11 个抽帧点均未见新增瑕疵。
-- 允许自然潮红、真实皮肤纹理及合理的表情变化；不使用过度磨皮或塑料感肤质；第 12.1 节质量底线优先于一切肤质描述。
-- 可用约束文本（见 `references/prompt-template.md` 人像情绪真实性约束模板）：
-  - `Temporal Skin Consistency: Preserve the original clean, clear and even-toned complexion from the reference image consistently throughout the entire video, including during smiling, laughing and head movement. Maintain the original skin details and identity. Natural subtle facial flushing is allowed, but do not introduce new freckles, red spots, acne, pigmentation, blemishes or artificial skin imperfections. Preserve realistic delicate skin texture without excessive smoothing.`
-- 本约束不保证每次生成成功：已有初步修复案例（003B），不保证每次生成成功；失败时按第 14.2 节处理，由用户决定是否重新生成。
+- Tăng cường các quy định về giai đoạn video ở Mục 12.4: **Giữ chất da của ảnh tham khảo gốc và danh tính nhân vật được kế thừa hoàn toàn xuyên suốt video**, bao gồm toàn bộ quá trình mỉm cười, cười lớn, cử động đầu và những thay đổi cảm xúc tinh tế; chất da; việc nghiệm thu dựa trên việc trích xuất frame thích ứng theo Mục 14.1 và các khung được thêm vào khi biểu thức thay đổi.
+- Không tự ý thêm tàn nhang, đốm đỏ, mụn trứng cá, nám hoặc khuyết điểm da nhân tạo: sự xuất hiện của các đốm mới rời rạc trong bất kỳ khung hình nào sẽ gây ra sự từ chối thẩm mỹ ở Mục 14.2. Bài học từ EXP-EMOTION-003: Những đốm đỏ mới xuất hiện trên cả hai má bắt đầu từ 2 giây và kéo dài cho đến hết. Tính nhất quán về thời gian Clean Skin không thành công; sau khi 003B thêm các ràng buộc rõ ràng, không thấy lỗi mới nào trong 11 điểm khung.
+- Cho phép đỏ ửng tự nhiên trên da, chất da thật và thay đổi biểu cảm hợp lý; không sử dụng phương pháp làm mịn da quá mức hoặc chất da bằng nhựa quá mức; Phần 12.1 Điểm mấu chốt của chất lượng được ưu tiên hơn tất cả các mô tả về chất da.
+- Văn bản ràng buộc có sẵn (xem `references/prompt-template.md` Mẫu ràng buộc tính chân thực cảm xúc chân dung):
+ - `Temporal Skin Consistency: Preserve the original clean, clear and even-toned complexion from the reference image consistently throughout the entire video, including during smiling, laughing and head movement. Maintain the original skin details and identity. Natural subtle facial flushing is allowed, but do not introduce new freckles, red spots, acne, pigmentation, blemishes or artificial skin imperfections. Preserve realistic delicate skin texture without excessive smoothing.`
+- Ràng buộc này không đảm bảo lần tạo nào cũng thành công: có trường hợp sửa chữa sơ bộ (003B) và cũng không đảm bảo lần tạo nào cũng thành công; trong trường hợp không thành công, nó sẽ được xử lý theo Mục 14.2 và người dùng sẽ quyết định có tạo lại hay không.
 
-### 21.6 Prompt Integrity Check — 提示词完整性检查
+### 21.6 Prompt Integrity Check — kiểm tra tính đầy đủ của prompt
 
-- **生成前核实最终执行提示词是否真正继承用户明确要求、模块关键约束、参考图一致性、视角、运镜、肤质及音频要求。**技能规则存在，不等于提示词已继承——EXP-EMOTION-003 的提示词遗漏（方案要求男朋友不入镜，提示词未写）是本检查存在的直接原因。
-- 检查在写完提示词、生成之前执行，用 `references/prompt-template.md` 人像情绪真实性约束模板与提示词完整性检查一节的清单逐项核对；任一项不通过，先修正提示词再生成，不得生成后指望模型自行补足。
-- 检查机制须简洁高效：只补写当前场景真正需要的约束，不把全部模块规则机械堆入每次生成提示词；不导致提示词无意义膨胀。
+- **Trước khi tạo, hãy xác minh xem prompt thực hiện cuối cùng có thực sự kế thừa các yêu cầu rõ ràng của người dùng, các ràng buộc module chính, tính nhất quán của ảnh tham khảo, phối cảnh, camera movement, chất da và các yêu cầu về âm thanh hay không.** Sự tồn tại của quy tắc skill không có nghĩa là prompt đã được kế thừa - việc bỏ sót prompt của EXP-EMOTION-003 (kế hoạch yêu cầu bạn trai không có trong khung hình, prompt không được viết) là lý do trực tiếp cho sự tồn tại của kiểm tra này.
+- Việc kiểm tra được thực hiện sau khi viết prompt và trước khi tạo ra nó. Sử dụng Mẫu ràng buộc tính chân thực cảm xúc chân dung `references/prompt-template.md` và danh sách trong phần Kiểm tra tính đầy đủ của prompt để kiểm tra từng mục. Nếu bất kỳ mục nào bị lỗi, hãy sửa prompt trước rồi tạo nó. Đừng mong đợi mô hình sẽ tự bù đắp sau lần tạo này.
+- Cơ chế kiểm tra phải đơn giản, hiệu quả: chỉ ghi những ràng buộc thực sự cần thiết cho kịch bản hiện tại, không máy móc dồn tất cả các quy tắc module vào việc tạo ra các prompt mỗi lần; không gây ra sự mở rộng vô nghĩa của các prompt.
 
-## 22. V1.5 Emotional Realism Edition 升级记录（2026-12-03）
+## 22. Bản ghi nâng cấp V1.5 Emotional Realism Edition (2026-12-03)
 
-- 授权：用户明确授权开发 V2.4（人像 V1.5 情绪真实性版），并正式结束情绪真实性专项预研（EXP-EMOTION-004 视觉初步验收通过，接受合理的轻微眉部变化及窗外自然街景流动，不再重新生成）。增量升级，不重写现有 Skill，不增加第五大引擎，不进行无关功能扩张；升级前已完整备份 V2.3，备份路径 （local backup, not included in this release）（146 个文件，文件清单与关键文件哈希均已核实一致）。
-- 本次改动：
-  1. 新增本模块第 21 节情绪真实性（六项能力：情绪动机、情绪强度、注意力变化、情绪生命周期、肤质时序一致性、提示词完整性检查）与第 22 节升级记录；文件头版本信息更新为 V1.5 Emotional Realism Edition、所属技能 V2.4。
-  2. 生活纪实模块新增第 16 节（情绪真实性与提示词完整性检查的继承），核心逻辑不变，仅通过通用执行机制继承适用能力；文件头继承关系与第 13 节的人像版本引用同步为 V1.5。
-  3. `references/prompt-template.md` 新增人像情绪真实性约束模板与提示词完整性检查一节（肤质时序一致性、严格第一人称视角两段约束文本及生成前核对清单）。
-  4. 主 SKILL.md 版本 V2.4、前言、人像快捷口令、人像模块执行要点、生活纪实模块执行要点、模块协作状态、Workflow 人像提示词流程、版本记录同步更新。
-  5. CHANGELOG.md、INSTALL-NOTES.md 同步更新；发布包 README.md（发布包 README.md）版本与人像模块版本同步为 V2.4/V1.5，仅作文档更新，未刷新发布包其他文件，未发布、未同步 GitHub。
-- 保留的自然表演机制：Level 1/2/3 表演分级不变；不重新引入露齿、闭眼、转头、皱眉、表情变化的通用机械限制；正常生理动作（自然眨眼、呼吸、轻微头部姿态变化）与异常表演按场景判断；固定机位不等于背景冻结，允许合理的环境自然运动（004：窗外行人、车辆流动属自然）。
-- 已知局限（如实记录）：
-  - 自然眨眼与持续闭眼控制仍存在不确定性：001 两次约 0.5~1 秒慢眨眼；003B 大笑峰值 4~6 秒双眼完全闭合（与笑声绑定）；004 约 3 秒单帧闭眼（无法区分自然眨眼与较长闭合）。
-  - 人体跑步及复杂运动真实性尚未突破（新娘奔跑 EXP-MOTION-001/002：裙长不一致、步态不均、机位漂移）。
-  - 情绪动机策略已有初步正向案例（002 眼神先于笑容、003B 大笑弧线、004 克制遗憾），但尚未经过严格对照验证。
-  - 肤质时序一致性与严格第一人称视角已有初步修复案例（003B），不保证每次生成成功。
-  - 抽帧验收不能代替连续动态及音频验收；004 的动态、呼吸、环境音尚未完成独立验收，003B 的音画同步尚未完成独立验收。
-  - 不宣称已经解决底层视频模型能力限制。
-- 验证状态：V1.5 暂不冻结，等待实战验证。本次升级为纯文本升级，未生成图片或视频，未消耗额度；纯文本回归测试见 `CHANGELOG.md` V2.4，不得描述为实际视频质量已经得到验证。
-- 本次操作性质：仅更新本模块文件头版本信息、新增第 21、22 节，并同步更新生活纪实模块（新增第 16 节、文件头与第 13 节版本引用）、`references/prompt-template.md`（新增一节）、主 SKILL.md、CHANGELOG.md、INSTALL-NOTES.md、发布包 README.md；未修改风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Ủy quyền: Người dùng ủy quyền rõ ràng cho việc phát triển V2.4 (Phiên bản chân dung tính chân thực cảm xúc V1.5) và chính thức kết thúc nghiên cứu trước đặc biệt về tính tính chân thực cảm xúc (đã chấp nhận sơ bộ hình ảnh EXP-EMOTION-004, thay đổi lông mày nhẹ hợp lý và dòng cảnh đường phố tự nhiên ngoài cửa sổ được chấp nhận và sẽ không được tái tạo). Nâng cấp gia tăng, không viết lại các Skill hiện có, không bổ sung công cụ chính thứ năm và không mở rộng các chức năng không liên quan; V2.3 đã được sao lưu đầy đủ trước khi nâng cấp và đường dẫn sao lưu (sao lưu cục bộ, không có trong bản phát hành này) (146 file, danh sách file và băm file chính đã được xác minh là nhất quán).
+- Sự thay đổi này:
+ 1. Đã thêm phần 21 tính xác thực về cảm xúc (sáu khả năng: động lực cảm xúc, cường độ cảm xúc, thay đổi sự chú ý, vòng đời cảm xúc, tính nhất quán chất da theo thời gian, kiểm tra tính đầy đủ của prompt) và bản ghi nâng cấp phần 22 của module này; thông tin phiên bản tiêu đề file được cập nhật lên V1.5 Emotional Realism Edition và các skill liên quan V2.4.
+ 2. module tài liệu đời sống Đã thêm Mục 16 (Kế thừa tính xác thực của cảm xúc và Kiểm tra tính đầy đủ của prompt), logic cốt lõi vẫn không thay đổi và chỉ các khả năng áp dụng mới được kế thừa thông qua cơ chế thực thi chung; mối quan hệ kế thừa tiêu đề file và tham chiếu phiên bản chân dung trong Phần 13 được đồng bộ hóa với V1.5.
+ 3. `references/prompt-template.md` Đã thêm phần mới về mẫu ràng buộc tính chân thực cảm xúc chân dung và kiểm tra tính đầy đủ của prompt (tính nhất quán về thời gian của chất da, hai đoạn văn bản ràng buộc nghiêm ngặt first-person POV và danh sách kiểm tra trước khi tạo).
+ 4. Phiên bản chính SKILL.md V2.4, lời nói đầu, câu lệnh nhanh chân dung, điểm thực thi module chân dung, điểm thực thi module tài liệu đời sống, trạng thái cộng tác module, quy trình văn bản nhắc nhở chân dung workflow, cập nhật đồng bộ hóa bản ghi phiên bản.
+ 5. CHANGELOG.md, INSTALL-NOTES.md được cập nhật đồng bộ; phiên bản của gói phát hành README.md (gói phát hành README.md) và phiên bản module chân dung được đồng bộ hóa với V2.4/V1.5. Chỉ các tài liệu được cập nhật và các file khác của gói phát hành không được làm mới. GitHub chưa được xuất bản hoặc đồng bộ hóa.
+- Cơ chế diễn xuất tự nhiên được giữ lại: Level 1/2/3 diễn xuất Việc phân loại không thay đổi; các hạn chế cơ học chung về lộ răng, nhắm mắt, quay đầu, cau mày và thay đổi biểu cảm không được áp dụng lại; các hành động sinh lý bình thường (chớp mắt tự nhiên, thở, thay đổi tư thế đầu nhẹ) và diễn xuất bất thường được đánh giá tùy theo bối cảnh cụ thể; máy quay cố định không đồng nghĩa với đóng băng hậu cảnh và cho phép chuyển động tự nhiên hợp lý của môi trường (004: người đi bộ và luồng phương tiện bên ngoài cửa sổ là tự nhiên).
+- Những hạn chế đã biết (ghi trung thực):
+ - Còn chưa chắc chắn trong việc kiểm soát chớp mắt tự nhiên và nhắm mắt liên tục: 001 chớp 2 lần chậm khoảng 0,5~1 giây; 003B tiếng cười đỉnh điểm từ 4~6 giây với đôi mắt nhắm hoàn toàn (dễ cười); 004 nhắm mắt một khung trong khoảng 3 giây (không thể phân biệt chớp mắt tự nhiên với chớp mắt lâu hơn).
+ - Tính xác thực của bước chạy và các chuyển động phức tạp của con người vẫn chưa được khám phá (Chạy cô dâu EXP-MOTION-001/002: chiều dài váy không nhất quán, dáng đi không đều và lệch vị trí camera).
+ - Chiến lược tạo động lực cảm xúc có những trường hợp tích cực sơ bộ (002 mắt trước nụ cười, 003B vòng cung cười, 004 kiềm chế hối tiếc), nhưng chưa được kiểm chứng chặt chẽ.
+ - Tính nhất quán chất da theo thời gian và strict first-person POV có trường hợp sửa chữa sơ bộ (003B) và không có gì đảm bảo rằng mọi lần tạo sẽ thành công.
+ - Việc nghiệm thu trích xuất frame không thể thay thế Việc nghiệm thu động và âm thanh liên tục; Việc nghiệm thu độc lập về động lực, hơi thở và âm thanh môi trường của 004 vẫn chưa được hoàn thành và Việc nghiệm thu độc lập về đồng bộ hóa nghe nhìn của 003B vẫn chưa được hoàn thành.
+ - Không tuyên bố đã giải quyết được các hạn chế về khả năng của mô hình video nền tảng.
+- Trạng thái xác minh: V1.5 chưa bị đóng băng, đang chờ xác minh thực chiến. Bản nâng cấp này là bản nâng cấp chỉ có văn bản. Không có hình ảnh hoặc video nào được tạo ra và không có khoản hạn mức nào được sử dụng. Xem `CHANGELOG.md` V2.4 để biết bài kiểm tra hồi quy văn bản thuần túy, bài kiểm tra này không được mô tả vì chất lượng video thực tế đã được xác minh.
+- Bản chất của thao tác này: Chỉ cập nhật thông tin phiên bản tiêu đề file của module này, thêm phần 21 và 22, đồng thời cập nhật module tài liệu đời sống (phần 16 mới, tiêu đề file và tham chiếu phiên bản phần 13), `references/prompt-template.md` (phần mới), chính SKILL.md, CHANGELOG.md, INSTALL-NOTES.md, gói phát hành README.md; Các file lõi module phong cảnh, module camera movement chưa được sửa đổi và phiên bản gốc chưa được sửa đổi `muse-video-prompt-skill`, kết quả thử nghiệm được lưu trữ chưa được sửa đổi, không có hình ảnh hoặc video nào được tạo, không có khoản hạn mức nào được sử dụng và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.

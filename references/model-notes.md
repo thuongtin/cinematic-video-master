@@ -1,34 +1,34 @@
-# 内置 Muse Video 能力边界
+# Ranh giới khả năng Muse Video tích hợp
 
-## 硬限制
+## Giới hạn cứng
 
-- 单条约 10 秒，时长不可控。用户要 15/30 秒 → 必须分段生成再拼接。
-- 纯文本或图文序列输入；不接受音频输入。“用这首歌”“配这段音”做不到。
-- 自带合成音效；可用文字描述氛围，模型会配。
-- 画幅：在提示词里声明 16:9 / 9:16，模型大致遵守。
+- Một lần tạo khoảng 10 giây, không kiểm soát chính xác thời lượng. Nếu người dùng cần 15/30 giây, phải tạo theo từng đoạn rồi ghép.
+- Đầu vào là text thuần túy hoặc chuỗi hình + text; không nhận đầu vào âm thanh. Không thể yêu cầu “dùng bài hát này” hay “lồng đoạn âm thanh này”.
+- Có thể tự sinh hiệu ứng âm thanh; prompt có thể mô tả không khí bằng chữ để mô hình phối âm tương ứng.
+- Tỷ lệ khung hình: khai báo rõ 16:9 / 9:16 trong prompt, mô hình nhìn chung sẽ tuân theo.
 
-## 参考图
+## Ảnh tham khảo
 
-- 传图前先确认文件存在；临时目录是临时的，可能被清理，传图前重建。
-- 文件名必须 ASCII：中文文件名会被上游拒绝上传。
-- 提示词里用图片与文本有序传入；图在前、文在后。
+- Trước khi truyền ảnh, phải xác nhận file tồn tại; thư mục tạm thời có thể bị dọn sạch, vì vậy cần chuẩn bị lại trước khi truyền.
+- Tên file phải là ASCII; tên file tiếng Việt có dấu hoặc ký tự không phải ASCII có thể bị upstream từ chối.
+- Trong prompt, truyền ảnh và text theo đúng thứ tự: ảnh trước, text sau.
 
-## 输入路线（V1.1-dev 澄清）
+## Tuyến đầu vào (làm rõ trong V1.1-dev)
 
-- 通用视频任务以纯文本提示词为默认输入；人像专业任务按 `references/ultra-realistic-portrait.md` 第 7 节 Decision Engine 决定文生或图生路线，人像任务以模块规则为准。两者适用范围不同，不存在冲突。
+- Tác vụ video thông thường mặc định dùng prompt text thuần túy. Tác vụ chân dung chuyên môn chọn text-to-video hoặc image-to-video theo Decision Engine ở mục 7 của `references/ultra-realistic-portrait.md`, và ưu tiên quy tắc của module. Hai phạm vi áp dụng khác nhau, không xung đột.
 
-## 一致性
+## Tính nhất quán
 
-- 接续标识可接续同一生成上下文，用于多段长片，目标是尽可能保持连贯，不保证完全连贯。
-- 内置视频人物锁脸弱：即使加显式强锁脸指令，参考图人物仍可能不像。
-- 需要强锁脸 → 走第三方视频模型，本技能不承诺，须用户另行确认。
+- Continuation token có thể tiếp nối cùng một ngữ cảnh tạo, dùng cho video dài nhiều đoạn. Mục tiêu là giữ mạch lạc nhất có thể, không đảm bảo liên tục tuyệt đối.
+- Khả năng khóa mặt nhân vật của video tích hợp còn yếu: ngay cả khi thêm chỉ dẫn khóa mặt mạnh, nhân vật vẫn có thể không giống ảnh tham khảo.
+- Nếu cần khóa mặt chặt, nên dùng mô hình video bên thứ ba; skill này không cam kết và phải được người dùng xác nhận riêng.
 
-## 盲区（必须告知用户）
+## Vùng mù (phải thông báo cho người dùng)
 
-- 我看不见成片，只能抽帧自查；听不见音频，台词/口音/音效必须用户终验。
-- 动态连贯性抽帧只能部分发现，最终靠用户看片。
+- Không xem trực tiếp được toàn bộ thành phẩm, chỉ có thể trích xuất frame để tự kiểm tra; không nghe được âm thanh, vì vậy thoại/giọng nói/hiệu ứng âm thanh phải do người dùng nghiệm thu cuối.
+- Frame trích xuất chỉ phát hiện được một phần lỗi chuyển động liên tục; kết luận cuối cùng vẫn cần người dùng xem video.
 
-## 兼容性提醒
+## Nhắc nhở tương thích
 
-- 原仓库中关于内置视频被地区限制的说明已过时，本安装已删除。
-- 当前环境已验证可用，但可用性仍可能因账号、地区、额度而变化，以实际生成返回为准。
+- Thông tin trong repo gốc về việc video tích hợp bị giới hạn khu vực đã lỗi thời và đã được loại khỏi bản cài đặt này.
+- Môi trường hiện tại đã xác minh là khả dụng, nhưng khả năng sử dụng vẫn có thể thay đổi theo tài khoản, khu vực và hạn mức; kết quả/phản hồi thực tế của lần tạo là căn cứ cuối cùng.

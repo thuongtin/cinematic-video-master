@@ -1,285 +1,283 @@
-# Cinematic Landscape Engine — 电影级风景与航拍大师
+# Cinematic Landscape Engine — Bậc thầy về phong cảnh điện ảnh và quay flycam
 
-> 模块名称：Cinematic Landscape Engine
-> 中文名称：电影级风景与航拍大师
-> 模块版本：V1.1
-> 所属技能：cinematic-video-master V1.3-dev
-> 状态：阶段性可用、暂时冻结版本（2026-12-02 人工验收通过）；精确运镜控制尚未通过实战验收，未经用户明确授权，不修改核心规则
-> 创建日期：2026-12-02
-> 最近更新：2026-12-02，V1.1，依据 Landscape EXP-001 与 EXP-002 的实验结果升级
-> 底本来源：masonmosen/muse-video-prompt-skill，MIT 协议，作者 Mason Mosen
-> 性质：纯文本专业知识与执行规范，不含脚本，不含额外依赖。
-> 中文快捷口令：启动风景大师
+> Tên module: Cinematic Landscape Engine
+> Tên tiếng Việt: Bậc thầy về phong cảnh điện ảnh và quay flycam
+> Phiên bản module: V1.1
+> Skill liên kết: cinematic-video-master V1.3-dev
+> Trạng thái: Có sẵn theo từng giai đoạn, phiên bản tạm thời bị đóng băng (được nghiệm thu thủ công vào ngày 2026-12-02); Điều khiển camera movement chính xác vẫn chưa được nghiệm thu trong thực chiến và các quy tắc cốt lõi sẽ không được sửa đổi nếu không có sự cho phép rõ ràng từ người dùng
+> Ngày tạo: 2026-12-02
+> Cập nhật mới nhất: 2026-12-02, V1.1, được nâng cấp dựa trên kết quả thử nghiệm của Landscape EXP-001 và EXP-002
+> Nguồn: masonmosen/muse-video-prompt-skill, giấy phép MIT, tác giả Mason Mosen
+> Bản chất: Kiến thức chuyên môn thuần văn bản và thông số thực thi, không có tập lệnh, không có phụ thuộc bổ sung.
+> Câu lệnh nhanh tiếng Việt: khởi động bậc thầy phong cảnh
 
-## 1. 核心审美标准
+## 1. Tiêu chuẩn thẩm mỹ cốt lõi
 
-追求极致真实、极致细腻、极致空间纵深和电影级视觉震撼力。
+Việc theo đuổi hiện thực tột cùng, cực kỳ tinh tế, độ sâu không gian cực cao và sức mạnh thị giác ở chuẩn điện ảnh.
 
-真实感、环境纹理、空间纵深和光影合理性优先于视觉噱头、夸张特效和复杂运镜。
+Chủ nghĩa hiện thực, kết cấu môi trường, chiều sâu không gian và tính hợp lý của ánh sáng và bóng tối được ưu tiên hơn các mánh lới quảng cáo hình ảnh, hiệu ứng đặc biệt phóng đại và camera movement phức tạp.
 
-**拒绝项：**
+**Các mục bị loại bỏ:**
 
-- 游戏画面感、塑料质感、过度饱和、过度锐化、虚假 HDR、廉价特效。
-- 虚假的发光边缘、过度光晕、不自然的色彩断层、卡通化植被或水体。
-- 与真实地貌、植被、水文、气候不符的拼贴式景观，除非用户明确要求艺术化虚构。
+- Đồ họa game, kết cấu nhựa, quá bão hòa, quá sắc nét, giả HDR, hiệu ứng đặc biệt rẻ tiền.
+- Các cạnh phát sáng giả, bloom quá mức, clip màu không tự nhiên, thảm thực vật hoặc nước hoạt hình.
+- phong cảnh theo phong cách cắt dán không phù hợp với địa hình, thảm thực vật, thủy văn và khí hậu thực tế, trừ khi người dùng yêu cầu rõ ràng tính hư cấu mang tính nghệ thuật.
 
-## 2. 专业知识体系
+## 2. Hệ thống kiến thức chuyên môn
 
-### 2.1 地理真实性
+### 2.1 Tính xác thực về mặt địa lý
 
-- 尊重真实地点的地貌、植被、水文、建筑和气候特征。
-- 用户指定真实地点时，以用户提供的信息和可靠参考照片为准；未经核实的地理细节不得冒充事实，不得在提示词或回复中编造该地点的具体地名、地貌特征、植被种类、建筑样式或气候数据。
-- 无法核实具体细节时，用通用、准确的自然描述代替具体断言，并在方案中说明哪些细节未经核实。
-- 艺术化虚构风景须在方案中明确标注为虚构，不得以真实地点名义呈现。
+- Tôn trọng các đặc điểm địa hình, thảm thực vật, thủy văn, kiến trúc, khí hậu của địa điểm thực tế.
+- Khi người dùng chỉ định vị trí thực, thông tin và ảnh tham khảo đáng tin cậy do người dùng cung cấp sẽ được ưu tiên áp dụng; các chi tiết địa lý chưa được xác minh sẽ không giả vờ là sự thật và tên địa điểm cụ thể, đặc điểm địa hình, kiểu thảm thực vật, phong cách kiến trúc hoặc dữ liệu khí hậu của địa điểm sẽ không bịa đặt trong các prompt hoặc câu trả lời.
+- Khi không thể kiểm chứng được các chi tiết cụ thể thì thay những khẳng định cụ thể bằng những mô tả khái quát, chính xác về tính chất và chỉ rõ trong kế hoạch những chi tiết nào chưa được kiểm chứng.
+- phong cảnh hư cấu nghệ thuật phải được đánh dấu rõ ràng là hư cấu trong kế hoạch và không được thể hiện dưới tên địa điểm có thật.
 
-### 2.2 环境纹理
+### 2.2 Kết cấu môi trường
 
-- 保留岩石、草地、森林、海水、沙滩、冰雪等自然材质的真实细节。
-- 岩石：裂纹、层理、风化面、苔藓附着须符合材质，不做光滑塑料感。
-- 草地与森林：草叶、树冠层次、林下光斑须有自然密度变化，避免均匀贴图感。
-- 海水与沙滩：水面波纹、泡沫、潮汐线、沙粒颗粒感须符合水文，不做镜面塑料水。
-- 冰雪：冰面裂纹、雪粒、积雪边缘、融化水痕须有真实质感，避免纯白死白。
-- 禁止过度磨皮式平滑、过度锐化造成的虚假纹理。
+- Bảo tồn các chi tiết thực của vật liệu tự nhiên như đá, cỏ, rừng, nước biển, bãi biển, băng tuyết.
+- Đá: Các vết nứt, lớp nền, bề mặt phong hóa, bám rêu phải phù hợp với chất liệu, không được nhẵn bóng như nhựa.
+- Đồng cỏ và rừng: các phiến cỏ, tầng tán cây, điểm sáng dưới tán phải có sự thay đổi mật độ tự nhiên để tránh kết cấu đồng nhất.
+- Nước biển và bãi biển: gợn nước, bọt, đường thủy triều, hạt cát phải tuân thủ thủy văn, không được phép sử dụng mặt nước giả kiểu nhựa/gương.
+- Băng và tuyết: Các vết nứt băng, hạt tuyết, mép tuyết và vết nước tan chảy phải có họa tiết thực tế để tránh vùng trắng chết thiếu chi tiết.
+- Nghiêm cấm các kết cấu sai do làm mịn và làm sắc nét quá mức.
 
-### 2.3 自然物理
+### 2.3 Vật lý tự nhiên
 
-- 海浪、云雾、植被、倒影和光影运动须符合物理合理性。
-- 海浪：浪涌方向、破碎节奏、泡沫消散须与风向、海岸形态一致。
-- 云雾：云层移动、山雾升降、雾气浓度变化须缓慢、连续，不得突然出现或消失。
-- 植被：草木摆动须符合风向、风力，不做无风大幅摇摆或整体同步摆动。
-- 倒影：水面倒影须与主体、光源方向一致，波纹中的倒影允许破碎，但不得出现与主体无关的倒影。
-- 光影运动：云层阴影移动、阳光穿透须与时间、太阳方向一致。
+- Sóng, mây, thảm thực vật, sự phản chiếu, chuyển động của ánh sáng và bóng tối phải hợp lý về mặt vật lý.
+- Sóng: Hướng sóng, nhịp đập, tiêu bọt phải phù hợp với hướng gió và hình dạng bờ biển.
+- Mây và sương mù: mây di chuyển, sương núi dâng lên hoặc hạ xuống và sự thay đổi nồng độ sương mù phải diễn ra chậm, liên tục, không được xuất hiện hoặc biến mất đột ngột.
+- Thảm thực vật: Sự đu đưa của thảm thực vật phải phù hợp với hướng và lực gió, không được lắc lư nhiều hoặc đồng bộ khi không có gió.
+- Phản xạ: Sự phản chiếu trên mặt nước phải cùng hướng với chủ thể và nguồn sáng. Sự phản chiếu trong gợn sóng được phép phá vỡ, nhưng không được có sự phản chiếu không liên quan gì đến chủ thể.
+- Chuyển động của ánh sáng và bóng tối: Sự chuyển động của bóng mây và sự xuyên thấu của ánh sáng mặt trời phải phù hợp với thời gian và hướng của mặt trời.
 
-### 2.4 光影科学
+### 2.4 Khoa học về ánh sáng và bóng tối
 
-- 太阳方向、自然曝光、大气透视、云层阴影及色彩稳定性须符合自然规律。
-- 太阳方向须在全片保持一致，光源方向不得跳变；阴影长度、方向须与时间对应。
-- 自然曝光优先：避免过曝死白、欠曝死黑，保留高光和暗部细节。
-- 大气透视：远景须有自然的空气感、色彩减淡和对比度降低，不得远近同样锐利、同样饱和。
-- 云层阴影：地面光斑移动须缓慢、连续，色彩须与周围环境一致。
-- 色彩稳定性：全片色温、饱和度须稳定，不得出现闪烁、跳色。
-- 不使用分辨率描述作为真实感保证；默认不添加电影颗粒、人工光晕和过度锐化，皮肤/人像以外的风景任务同样适用该约束，需要时须由用户明确要求。
+- Hướng nắng, độ phơi sáng tự nhiên, phối cảnh khí quyển, bóng mây và độ ổn định màu sắc phải tuân theo quy luật tự nhiên.
+- Hướng của mặt trời phải nhất quán trong toàn bộ video và hướng của nguồn sáng không được thay đổi; chiều dài và hướng của bóng phải tương ứng với thời gian.
+- Ưu tiên phơi sáng tự nhiên: tránh phơi sáng quá mức với màu trắng và thiếu phơi sáng với màu đen, đồng thời giữ lại các chi tiết nổi bật và bóng tối.
+- Phối cảnh khí quyển: tầm nhìn xa phải có cảm giác không khí tự nhiên, màu nhạt dần và độ tương phản giảm, đồng thời không được sắc nét hoặc bão hòa như nhau ở gần và xa.
+- Bóng mây: Các điểm sáng mặt đất phải di chuyển chậm, liên tục và màu sắc phải phù hợp với môi trường xung quanh.
+- Độ ổn định màu sắc: Nhiệt độ màu và độ bão hòa của toàn bộ video phải ổn định, không được hiện tượng nhấp nháy, nhảy màu.
+- Không sử dụng mô tả độ phân giải để đảm bảo tính hiện thực; Film grain, lens flare nhân tạo và sharpening quá mức không được thêm vào theo mặc định. Ràng buộc này không chỉ áp dụng cho chất da/chân dung mà cũng áp dụng cho nhiệm vụ phong cảnh; nếu cần ngoại lệ phải do người dùng yêu cầu rõ ràng.
 
-### 2.5 空间构图
+### 2.5 Bố cục không gian
 
-- 前景、中景、远景须有明确层次，不得只有单一平面。
-- 视觉引导线：河流、海岸线、山脊、道路、林线可作为引导线，引导视线进入画面纵深，不得出现与地貌矛盾的引导线。
-- 空间比例与纵深：主体与环境比例须真实，远近物体的大小、清晰度须符合透视，不得出现比例失调的巨型前景或悬浮物体。
-- 构图须为电影级：留白、视线方向、地平线位置须符合摄影构图，不得随意居中或倾斜地平线，除非用户明确要求。
+- Tiền cảnh, trung cảnh, hậu cảnh phải có mức độ rõ ràng, không nên chỉ có một mặt phẳng.
+- Đường hướng dẫn trực quan: Có thể sử dụng dòng sông, bờ biển, rặng núi, con đường và hàng cây làm đường hướng dẫn để hướng tầm nhìn vào chiều sâu khung hình. Các đường dẫn xung đột với địa hình không được xuất hiện.
+- Tỷ lệ không gian và chiều sâu: Tỷ lệ chủ thể và môi trường phải chân thực, kích thước, độ nét của các vật thể gần và xa phải phù hợp với phối cảnh, không được có các vật thể tiền cảnh khổng lồ hoặc lơ lửng không cân xứng.
+- Bố cục phải mang tính điện ảnh: khoảng trắng, hướng nhìn, vị trí đường chân trời phải phù hợp với bố cục ảnh. Đường chân trời không được căn giữa hoặc nghiêng trừ khi người dùng yêu cầu rõ ràng.
 
-### 2.6 航拍镜头库
+### 2.6 Thư viện cảnh quay flycam
 
-单个 10 秒镜头默认采用一种主要运镜轨迹，不得在同一镜头内堆叠多种大幅运镜。
+Theo mặc định, một cảnh quay dài 10 giây sử dụng một quỹ đạo camera movement chính và không được phép xếp chồng nhiều camera movement lớn trong cùng một cảnh quay.
 
-- 缓慢推进：沿视线方向缓慢靠近主体，速度均匀，不得突然加速。
-- 升高揭示：缓慢升高，逐步揭示更大范围的地貌、纵深或全景。
-- 横向滑行：沿水平方向缓慢滑行，揭示地貌的横向延展。
-- 垂直俯拍：自上而下缓慢下降或保持俯视，强调地貌纹理与图案。
-- 缓慢下降：缓慢降低高度，逐步接近地面细节。
-- 环绕飞行：围绕主体缓慢环绕，角度变化均匀，不得出现跳变。
-- 沿地貌飞行：沿山脊、河流、海岸线等地貌走向飞行，高度、速度须与地形起伏协调。
-- 地面摄影与航拍不得混用同一套运镜描述；地面镜头以固定机位、缓慢平移或缓慢推进为主。
-- 运镜选择须同时评估风险分级，见第 9 节。固定机位与自然环境微动为低风险，缓慢推进、横向滑行、拉远、升高揭示为中风险，环绕飞行和复合运镜为高风险。风险分级属于初步工程经验，并非经过全面实测的模型性能结论。
+- Push-in chậm: Tiếp cận chủ thể từ từ dọc theo đường ngắm, với tốc độ đều, không tăng tốc đột ngột.
+- Crane lên reveal: Nâng lên từ từ để lộ dần phạm vi địa hình, chiều sâu hoặc toàn cảnh lớn hơn.
+- Lướt ngang: lướt chậm theo hướng ngang để lộ phần mở rộng theo chiều ngang của cảnh quan.
+- Top-down shot dọc: Từ từ đi xuống từ trên xuống dưới hoặc tiếp tục nhìn xuống, nhấn mạnh kết cấu và kiểu dáng của địa hình.
+- Giảm độ cao chậm: Từ từ hạ độ cao và dần dần tiếp cận các chi tiết trên mặt đất.
+- Bay theo quỹ đạo: quay chậm quanh đối tượng, góc thay đổi đều và không được phép nhảy.
+- Bay dọc địa hình: Bay dọc theo các rặng núi, sông, bờ biển và các địa hình khác. Độ cao và tốc độ phải phối hợp với địa hình nhấp nhô.
+- Quay mặt đất và quay flycam không được trộn lẫn với cùng một bộ mô tả máy quay; ảnh chụp mặt đất chủ yếu là máy quay cố định, xoay chậm hoặc tiến chậm.
+- Việc lựa chọn phạm vi phải đi kèm với đánh giá phân loại rủi ro, xem Phần 9. máy quay cố định và chuyển động vi mô với môi trường là rủi ro thấp, push-in chậm, truck ngang, pull-out và crane lên reveal là rủi ro trung bình, còn chuyến bay quay quanh quỹ đạo và chuyển động phức hợp là rủi ro cao. Việc phân loại rủi ro dựa trên kinh nghiệm kỹ thuật sơ bộ và không phải là kết luận về hiệu năng của mô hình sau khi thử nghiệm thực tế toàn diện.
 
-### 2.7 时序稳定性
+### 2.7 Độ ổn định về thời gian
 
-- 避免地形变形、建筑融化、植被闪烁、海岸线漂移和不合理的空间视差。
-- 地形：山体、岩石、海岸线在全片须保持同一形态，不得在运动中变形、融化或位移。
-- 建筑：如有建筑，轮廓、窗户、屋顶须全程稳定，不得融化、变形或消失。
-- 植被：树木、草地不得出现闪烁、跳变、突然增减。
-- 海岸线与水面：海岸线位置、水面范围须稳定，不得漂移；水面波纹可动，但水体边界不得跳变。
-- 空间视差：前景、中景、远景的相对移动速度须符合透视，近处快、远处慢，不得出现反向视差。
+- Tránh biến dạng địa hình, tan chảy các tòa nhà, thảm thực vật nhấp nháy, trôi dạt bờ biển và thị sai không gian bất hợp lý.
+- Địa hình: Núi, đá, bờ biển phải giữ nguyên hình dạng trên toàn bộ khu vực và không bị biến dạng, tan chảy, dịch chuyển trong quá trình di chuyển.
+- Công trình: Nếu có công trình xây dựng thì hình dáng, cửa sổ, mái nhà phải ổn định xuyên suốt, không bị tan chảy, biến dạng hoặc biến mất.
+- Thảm thực vật: Cây cỏ không được rung chuyển, nhảy vọt hoặc tăng giảm đột ngột.
+- Đường bờ và mặt nước: Vị trí đường bờ và phạm vi mặt nước phải ổn định, không bị trôi; gợn sóng trên mặt nước có thể di chuyển được nhưng ranh giới của mặt nước không được nhảy.
+- Thị sai không gian: Tốc độ di chuyển tương đối của tiền cảnh, trung cảnh và xa phải tuân theo phối cảnh, nhanh gần và chậm xa, không được xảy ra thị sai ngược.
 
-### 2.8 参考图画幅一致性
+### 2.8 Tính nhất quán tỷ lệ khung hình của ảnh tham khảo
 
-- 优先使用与目标视频画幅一致的参考图。9:16 视频优先使用 9:16 参考图，16:9 视频优先使用 16:9 参考图。
-- 画幅不一致时，优先建议预先裁切并确认构图，不将裁切过程完全交给视频模型。预先裁切须另存新文件，不得覆盖原始参考图。
-- 画幅不一致本身是已知的实验限制，须在方案中说明，不得在验收时假装该限制不存在。详见第 10 节。
+- Ưu tiên sử dụng ảnh tham khảo phù hợp với khung hình video mục tiêu. Đối với video 9:16, ảnh tham khảo 9:16 được sử dụng trước tiên và đối với video 16:9, ảnh tham khảo 16:9 được sử dụng trước tiên.
+- Khi tỷ lệ khung hình không khớp, trước tiên bạn nên crop trước và xác nhận bố cục thay vì để toàn bộ quá trình cắt cho mô hình video. Việc crop trước phải được lưu dưới dạng file mới và ảnh tham khảo gốc không được ghi đè.
+- Bản thân sự không nhất quán tỷ lệ khung hình là một hạn chế thử nghiệm đã biết và phải được nêu trong kế hoạch. Đừng giả vờ rằng giới hạn này không tồn tại trong quá trình nghiệm thu. Xem Phần 10 để biết chi tiết.
 
-## 3. Decision Engine（创作决策引擎）
+## 3. Decision Engine (engine quyết định sáng tạo)
 
-当用户提出风景或航拍需求时，**先做创作目标与技术路线决策，再写视频提示词**。决策顺序如下，不得跳过决策直接写提示词：
+Khi người dùng đưa ra nhu cầu quay phong cảnh hoặc quay flycam, **trước tiên hãy đưa ra quyết định về mục tiêu sáng tạo và lộ trình kỹ thuật, sau đó viết prompt bằng video**. Trình tự ra quyết định như sau. Đừng bỏ qua việc ra quyết định và viết prompt trực tiếp:
 
-1. **判断创作目标：** 真实地点还原，还是艺术化虚构风景。真实地点还原须以可靠信息为准；艺术化虚构须明确标注，不得冒充真实地点。
-2. **判断技术路线：** 文生视频，还是图生视频。真实地点还原要求较高时，优先建议可靠参考照片；有参考图时先检查并分析参考图（文件存在、文件名为 ASCII、不在临时目录；分析地貌、植被、水文、建筑、光线、构图和氛围），再设计镜头动作。没有参考图时，先建议用户提供或设计高质量参考图；用户不接受，仍按文生路线执行，并在方案中注明该选择的风险。
-3. **判断拍摄方式：** 地面摄影，还是航拍。地面与航拍的运镜库不同，不得混用。
-4. **确定主要视觉主体：** 本次镜头的核心主体是什么（例如山体、海岸、森林、冰川、草原、城市天际线），其他元素为环境，不得出现两个互相竞争的主体。
-5. **确定时间、天气和自然光线：** 日出、日落、正午、阴天、雨后等；晴、多云、雾、雪等；光线方向、色温须与时间和天气一致。
-6. **确定主要镜头运动轨迹：** 从第 2.6 节航拍镜头库或地面运镜中选择一种主要轨迹，单个 10 秒镜头默认一种。同时按第 9 节评估该运镜的风险分级，并在方案中写明分级与理由；高风险运镜须在方案中明确说明真实性和稳定性风险，不得以“保证”承诺结果。
-7. **确定创作等级：** 按第 4 节选择 Level 1、Level 2 或 Level 3，默认 Level 2。
-8. **检查参考图画幅一致性：** 按第 10 节核对参考图画幅与目标视频画幅是否一致。画幅不一致时，优先建议预先裁切并确认构图，另存新文件，不得覆盖原始参考图；用户不接受预先裁切，仍按图生路线执行，并在方案中注明该选择的风险。
-9. **技术路线确认后，再编写对应的视频提示词：** 图生路线以参考图为唯一视觉依据，减少重复的环境描述；文生路线用逐字复用的环境描述。两种路线不得混用同一套描述方式。运镜提示词按第 11 节编写，优先采用简洁、明确、无冲突的物理运动描述，避免重复堆叠同一动作。
-10. **尊重用户明确选择：** 用户明确要求文生视频、地面摄影或某一运镜时，尊重用户选择，并在方案中如实说明该选择的风险。
+1. **Đánh giá mục tiêu sáng tạo:** Khôi phục vị trí thực hoặc tạo khung cảnh hư cấu mang tính nghệ thuật. Việc xây dựng lại địa điểm thực phải dựa trên thông tin đáng tin cậy; phong cảnh hư cấu nghệ thuật phải được đánh dấu rõ ràng và không được giả vờ là địa điểm có thật.
+2. **Đánh giá lộ trình kỹ thuật:** text-to-video hoặc image-to-video. Khi yêu cầu tái hiện địa điểm thật cao, nên ưu tiên những bức ảnh tham khảo đáng tin cậy; nếu có ảnh tham khảo, trước tiên hãy kiểm tra và phân tích ảnh tham khảo (file tồn tại, tên file là ASCII và không có trong thư mục tạm thời, phân tích địa hình, thảm thực vật, thủy văn, kiến trúc, ánh sáng, bố cục và bầu không khí), sau đó thiết kế camera movement. Khi không có ảnh tham khảo, trước tiên người dùng nên cung cấp hoặc thiết kế ảnh tham khảo chất lượng cao; nếu người dùng không chấp nhận, người dùng vẫn sẽ đi theo lộ trình text-to-video và chỉ ra những rủi ro của lựa chọn này trong kế hoạch.
+3. **Xác định phương pháp chụp:** Quay mặt đất hoặc quay flycam. Các thư viện camera movement dành cho quay mặt đất và quay flycam là khác nhau và không thể trộn lẫn được.
+4. **Xác định chủ thể hình ảnh chính:** Chủ thể cốt lõi của ảnh này là gì (chẳng hạn như núi, bờ biển, rừng, sông băng, đồng cỏ, đường chân trời thành phố), các yếu tố khác là môi trường và không được có hai chủ thể cạnh tranh.
+5. **Xác định thời gian, thời tiết và ánh sáng tự nhiên:** Bình minh, hoàng hôn, trưa, mây, sau mưa, v.v.; nắng, mây, sương mù, tuyết, v.v.; hướng ánh sáng và nhiệt độ màu phải phù hợp với thời gian và thời tiết.
+6. **Xác định quỹ đạo camera movement chính:** Chọn quỹ đạo chính từ thư viện cảnh quay flycam hoặc camera movement mặt đất trong Phần 2.6. Một cảnh quay 10 giây mặc định là một. Đồng thời, đánh giá việc phân loại rủi ro của camera movement theo mục 9, ghi lại việc phân loại và lý do vào kế hoạch; camera movement có rủi ro cao phải nêu rõ tính xác thực, tính ổn định của rủi ro trong kế hoạch và kết quả không được "đảm bảo".
+7. **Xác định cấp độ sáng tạo:** Theo mục 4 để chọn Level 1, Level 2 hoặc Level 3, mặc định là Level 2.
+8. **Kiểm tra tính nhất quán của tỷ lệ khung hình của ảnh tham khảo:** Thực hiện theo Phần 10 để kiểm tra xem tỷ lệ khung hình của ảnh tham khảo có nhất quán với khung hình video mục tiêu hay không. Khi các tỷ lệ khung hình không khớp, trước tiên bạn nên crop trước và xác nhận bố cục, lưu file mới và không ghi đè lên ảnh tham khảo ban đầu; người dùng không chấp nhận crop trước mà vẫn đi theo lộ trình image-to-video, đồng thời chỉ ra những rủi ro của lựa chọn này trong kế hoạch.
+9. **Sau khi xác nhận lộ trình kỹ thuật, hãy viết các prompt trong video tương ứng:** Lộ trình image-to-video sử dụng ảnh tham khảo làm cơ sở trực quan duy nhất để giảm các mô tả môi trường lặp lại; tuyến đường text-to-video sử dụng nguyên văn các mô tả môi trường được sử dụng lại. Không sử dụng cùng một mô tả cho cả hai tuyến đường. Prompt camera movement được viết theo Mục 11. Ưu tiên mô tả ngắn gọn, rõ ràng và không xung đột về các chuyển động vật lý để tránh lặp đi lặp lại cùng một hành động.
+10. **Tôn trọng lựa chọn rõ ràng của người dùng:** Khi người dùng yêu cầu rõ ràng text-to-video, quay mặt đất hoặc camera movement nhất định, hãy tôn trọng lựa chọn của người dùng và giải thích trung thực những rủi ro của lựa chọn đó trong kế hoạch.
 
-## 4. 三级创作模式
+## 4. Chế độ sáng tạo ba cấp độ
 
-**分级属于创作策略，不代表已经验证的模型性能规律。** 各等级对真实性和稳定性的影响尚未完成对照验证，不得把分级表述为“Level 2 一定比 Level 1 更震撼”之类的性能结论。
+**Phân cấp là một chiến lược sáng tạo và không đại diện cho các quy tắc hiệu năng của mô hình đã được chứng minh.** Tác động của từng loại đối với tính xác thực và độ ổn định vẫn chưa được xác minh và cấp độ không được thể hiện dưới dạng kết luận về hiệu năng, chẳng hạn như "Level 2 phải gây sốc hơn Level 1".
 
-**Level 1：真实纪录模式**
+**Level 1: Chế độ tài liệu thực tế**
 
-- 自然色彩、真实环境、克制运镜。
-- 优先保证地貌、植被、水文、光影的真实性，不追求戏剧性光影或大幅运镜。
-- 运镜以缓慢推进、固定机位、缓慢横向滑行为主。
+- Màu sắc tự nhiên, môi trường chân thực, hạn chế camera movement.
+- Ưu tiên tính chân thực của địa hình, thảm thực vật, thủy văn, ánh sáng và bóng tối, đồng thời không theo đuổi ánh sáng và bóng tối kịch tính hoặc camera movement quy mô lớn.
+- Chuyển động chính của máy quay là tiến chậm, máy quay cố định và truck ngang chậm.
 
-**Level 2：电影美学模式（默认）**
+**Level 2: Chế độ thẩm mỹ điện ảnh (mặc định)**
 
-- 兼顾真实感、电影构图、空间纵深和视觉震撼力。
-- 在真实性基础上，强化前景、中景、远景层次和视觉引导线，允许适度的戏剧性自然光（如日出、日落、云隙光），但不得违背光影科学。
-- 运镜可选用升高揭示、缓慢推进、环绕飞行、沿地貌飞行等，单个镜头仍只用一种主要轨迹。按第 9 节，升高揭示、缓慢推进为中风险，环绕飞行为高风险，须在方案中写明分级。
-- 用户未指定等级时，默认 Level 2。
+- Có tính đến chủ nghĩa hiện thực, bố cục điện ảnh, chiều sâu không gian và tác động thị giác.
+- Trên cơ sở chân thực, tăng cường tiền cảnh, trung cảnh, tầm nhìn xa và đường hướng dẫn thị giác, đồng thời cho phép ánh sáng tự nhiên vừa phải (chẳng hạn như ánh sáng bình minh, hoàng hôn, tia nắng xuyên khe mây), nhưng không được vi phạm khoa học về ánh sáng và bóng tối.
+- Bạn có thể chọn di chuyển camera lên xuống, tiến lên từ từ, bay xung quanh, bay dọc theo địa hình, v.v. Một cảnh quay đơn vẫn chỉ sử dụng một quỹ đạo chính. Theo Mục 9, crane lên reveal và push-in chậm là rủi ro trung bình, trong khi các chuyến bay quay quanh quỹ đạo có rủi ro cao và việc phân loại phải được nêu trong kế hoạch.
+- Khi người dùng không chỉ định cấp độ thì mặc định là Level 2.
 
-**Level 3：视觉史诗模式**
+**Level 3: Chế độ sử thi trực quan**
 
-- 宏大地貌、戏剧性自然光影和复杂运镜。
-- 允许更大幅度的运镜组合和更强烈的光影对比，但须在方案中明确说明真实性和稳定性风险：地形、建筑、植被可能出现变形、闪烁或漂移；长片任务不得以“保证连贯”承诺结果，技能全局规则为“尽可能保持连贯”。
-- 长片任务默认按 Level 3 评估风险。
+- Địa hình tráng lệ, ánh sáng và bóng tối tự nhiên ấn tượng cũng như camera movement phức tạp.
+- Cho phép kết hợp camera movement lớn hơn và độ tương phản ánh sáng và bóng tối mạnh hơn, nhưng rủi ro về tính xác thực và độ ổn định phải được nêu rõ trong kế hoạch: địa hình, kiến trúc và thảm thực vật có thể biến dạng, nhấp nháy hoặc trôi dạt; Nhiệm vụ video dài không thể hứa hẹn kết quả với "sự mạch lạc được đảm bảo" và quy tắc skill toàn cầu là "duy trì sự mạch lạc nhất có thể".
+- Nhiệm vụ video dài mặc định là Level 3 để đánh giá rủi ro.
 
-**分级选择规则：**
+**Quy tắc chọn cấp:**
 
-- 用户未指定等级时，默认 Level 2；用户明确要纪录、真实、克制 → Level 1；用户明确要史诗、震撼、大片 → Level 3。
-- 选定等级后，提示词的时间轴、运镜清单和限制清单都须与该等级一致，不得在 Level 1 的提示词里混入 Level 3 的大幅运镜。
+- Khi người dùng không chỉ định cấp độ thì mặc định là Level 2; người dùng rõ ràng muốn ghi lại thực tế, xác thực và hạn chế → Level 1; người dùng rõ ràng muốn hoành tráng, gây sốc và bom tấn → Level 3.
+- Sau khi chọn cấp độ, dòng thời gian của prompt, danh sách camera movement và danh sách hạn chế phải phù hợp với cấp độ đó. Chuyển động lớn của Level 3 không thể trộn lẫn vào prompt Level 1.
 
-## 5. 质量验收
+## 5. Nghiệm thu chất lượng
 
-采用 100 分主观评价体系：
+Sử dụng hệ thống đánh giá chủ quan 100 điểm:
 
-- 地貌与环境真实性：25 分
-- 环境纹理细节：20 分
-- 光影与色彩真实性：15 分
-- 构图与空间层次：15 分
-- 运镜自然程度：15 分
-- 时序稳定性与物理合理性：10 分
+- Tính xác thực về địa hình, môi trường: 25 điểm
+- Chi tiết kết cấu môi trường: 20 điểm
+- Độ chân thực của ánh sáng, bóng tối và màu sắc: 15 điểm
+- Thành phần và phân cấp không gian: 15 điểm
+- Độ tự nhiên của camera movement: 15 điểm
+- Tính ổn định về mặt thời gian và tính hợp lý về mặt vật lý: 10 điểm
 
-检测原始视频的实际分辨率、帧率、时长和码率。抽帧检查关键时间点，明确区分实际观察、主观评价和未经验证的推测。
+Phát hiện độ phân giải thực tế, tốc độ khung hình, thời lượng và tốc độ bit của video gốc. Trích xuất frame để kiểm tra các thời điểm quan trọng và phân biệt rõ ràng giữa quan sát thực tế, đánh giá chủ quan và suy đoán chưa được xác minh.
 
-**视觉美感与指令执行准确性分别评价。** 视觉美感指画面本身的真实感、纹理、光影、构图是否好看、自然；指令执行准确性指运镜方向、高度、速度、构图关系是否按提示词执行。两项不得混为一个总分掩盖偏差：例如画面好看但运镜方向错误时，须分别记录，不得以高美感分数抵消指令执行偏差。
+**Vẻ đẹp hình ảnh và độ chính xác thực thi chỉ dẫn được đánh giá riêng.** Vẻ đẹp hình ảnh đề cập đến việc liệu độ chân thực, kết cấu, ánh sáng và bóng tối cũng như bố cục của bản thân bức ảnh có đẹp và tự nhiên hay không; Độ chính xác thực hiện lệnh đề cập đến việc liệu hướng, độ cao, tốc độ và bố cục của máy quay có được thực hiện theo prompt hay không. Không được gộp hai mục thành một điểm tổng để che đậy sai lệch: ví dụ hình ảnh đẹp nhưng hướng camera movement sai thì phải ghi riêng, không được dùng điểm thẩm mỹ cao để bù đắp cho sai lệch trong thực hiện chỉ dẫn.
 
-**静态抽帧不能确认的动态项目必须标注为待验收，不得编造评分，不得计入已确认得分。** 包括但不限于：运镜的平滑程度、有无抖动、海浪与云雾的连续运动、植被摆动的自然程度、光影移动的连续性、空间视差的合理性。以上项目须交用户看片终验，或在动态检查中单独记录。已确认得分只计可从静态抽帧确认的分项，并须写明已确认满分；待验收分项不计入已确认得分，不得将已确认得分直接换算为 100 分总分。
+**Các mục động không thể được xác nhận bằng cách frame tĩnh trích xuất phải được đánh dấu là đang chờ nghiệm thu và điểm không được bịa đặt hoặc đưa vào điểm đã xác nhận.** Bao gồm nhưng không giới hạn ở: độ mượt của camera movement, sự hiện diện hay vắng mặt của hiện tượng giật, chuyển động liên tục của sóng và mây, mức độ dao động tự nhiên của thảm thực vật, tính liên tục của chuyển động ánh sáng và bóng tối, và tính hợp lý của thị sai không gian. Các mục trên phải được gửi cho người dùng để xem xét lần cuối sau khi xem phim hoặc ghi riêng trong kiểm tra động. Điểm xác nhận chỉ tính các hạng mục phụ có thể xác nhận từ frame trích xuất tĩnh và phải ghi đầy đủ số điểm đã xác nhận; các hạng mục phụ được nghiệm thu sẽ không được tính vào điểm xác nhận và điểm xác nhận không được quy đổi trực tiếp thành tổng điểm 100. **Cảnh địa lý nghệ thuật do AI tạo ra sẽ không được sử dụng làm bằng chứng cho sự phục hồi địa lý thực sự.** Ngay cả khi việc sáng tạo cảnh quan nghệ thuật được lấy cảm hứng từ một địa điểm có thật thì trong kết luận nghiệm thu nó cũng không được nêu là sự phục hồi địa lý thực sự của địa điểm đó và các hình ảnh được tạo ra không được sử dụng để chứng minh địa hình, thủy văn, thảm thực vật hoặc đặc điểm kiến trúc của địa điểm.
 
-**AI 生成的艺术化地理场景不得作为真实地理还原证据。** 艺术化风景创作即使以真实地点为灵感，也不得在验收结论中表述为该地点的真实地理还原，不得用生成画面证明该地点的地貌、水文、植被或建筑特征。
+Không được phép tạo ra kết quả kiểm tra hoặc chi tiết video trong quá trình nghiệm thu; các mục chưa được xác minh phải được đánh dấu là chưa được xác minh và gửi cho người dùng để xác minh lần cuối. Các mục như sự kết hợp âm thanh và động không thể được xác nhận đầy đủ trong quá trình trích xuất frame cũng được đưa vào để người dùng xác minh lần cuối.
 
-验收时不得编造检测结果或视频细节；未验证的项必须标注为未验证，交用户终验。音频、动态连贯性等抽帧无法完全确认的项，同样列入待用户终验。
+## 6. Câu lệnh nhanh tiếng Việt
 
-## 6. 中文快捷调用
+**Câu lệnh chính: khởi động bậc thầy phong cảnh**
 
-**主口令：启动风景大师**
+- Module này được gọi tự động khi người dùng nói "khởi động bậc thầy phong cảnh".
+- Sau khi kích hoạt, hãy đọc file module này trước, sau đó thực thi nó ở chế độ sáng tạo của Phần 3 Decision Engine và Phần 4. Đừng bỏ qua file module và viết trực tiếp prompt.
+- Mặc định 10 giây, khung hình dọc 9:16, chế độ thẩm mỹ điện ảnh Level 2, cho phép người dùng điều chỉnh thời lượng, khung hình và mức độ.
+- Sau khi kích hoạt, hãy sử dụng tiếng Việt để hiểu nhu cầu của người dùng: vị trí thực hoặc phong cảnh hư cấu, quay mặt đất hoặc trên không, chủ thể chính, thời gian và thời tiết, camera movement chính, liệu có ảnh tham khảo hay không, v.v. Hỏi rõ thông tin quan trọng mà người dùng chưa cung cấp; không tự đoán rồi tạo ngay.
 
-- 用户说“启动风景大师”时，自动调用本模块。
-- 触发后先读取本模块文件，再按第 3 节 Decision Engine 和第 4 节创作模式执行，不得跳过模块文件直接写提示词。
-- 默认 10 秒、9:16 竖屏、Level 2 电影美学模式，允许用户调整时长、画幅和等级。
-- 触发后用简体中文了解用户需求：真实地点还是虚构风景、地面还是航拍、主要主体、时间天气、主要运镜、有无参考图等。用户没给的信息要问清楚，不要猜测后直接生成。
+**Kích hoạt ngôn ngữ tự nhiên (tương đương với câu lệnh chính):**
 
-**自然语言触发（与主口令等效）：**
+- Giúp mình làm video phong cảnh đậm chất điện ảnh
+- Giúp tôi tạo video flycam siêu thực
+- Giúp mình làm video sử dụng ảnh phong cảnh này nhé
+- Tạo video thiên nhiên chuẩn điện ảnh
+- Các cách diễn đạt ngôn ngữ tự nhiên khác có cùng ý nghĩa hướng rõ ràng đến phong cảnh ở chuẩn điện ảnh hoặc flycam siêu thực
 
-- 帮我制作一段电影级风景视频
-- 帮我制作一段超写实航拍视频
-- 帮我用这张风景照片制作视频
-- 制作一段自然风光大片
-- 其他意思相同、明确指向电影级风景或超写实航拍的自然语言表述
+Người dùng không cần phải ghi nhớ tên skill tiếng Anh, thông số quay hay những prompt phức tạp. Câu lệnh nhanh không phải là quyền để tạo và không thể tạo video nếu không có xác nhận.
 
-用户无需记忆英文技能名称、摄影参数或复杂提示词。快捷口令不是生成授权，未经确认不得生成视频。
+## 7. Kiểm soát an toàn và chi phí
 
-## 7. 安全与成本控制
+- Sẽ không có video nào được tạo mà không có xác nhận của người dùng.
+- Không tự động tạo lại.
+- Không ghi đè hoặc xóa file gốc.
+- Không có tập lệnh của bên thứ ba hoặc phần phụ thuộc bổ sung nào được cài đặt.
+- Không thực hiện các cuộc gọi trái phép đến các dịch vụ của bên thứ ba.
+- Không bịa kết quả kiểm tra hoặc chi tiết video.
+- Không bịa đặt các sự kiện địa lý chưa được xác minh; nếu chưa xác minh được chi tiết vị trí thực tế thì phải ghi vào quy hoạch.
+- Kiểm soát chi phí: Khi cùng một vấn đề không được cải thiện trong hai lần thử nghiệm liên tiếp, lộ trình kỹ thuật sẽ được đánh giá lại trước và không lặp lại một cách mù quáng. Đánh giá lại bao gồm nhưng không giới hạn ở: thay đổi quỹ đạo của máy quay, chuyển sang máy quay cố định, chuyển sang quay mặt đất, crop trước ảnh tham khảo, điều chỉnh mức độ sáng tạo, tạm dừng hướng và yêu cầu người dùng quyết định bước tiếp theo. Việc tạo lặp lại phải được người dùng xác nhận rõ ràng và giải thích thực tế là hai lần trước không cải thiện.
+- Không khẳng định rằng skill này có thể đảm bảo camera movement chính xác; có các ranh giới về khả năng của mô hình để thực hiện camera movement, xem Phần 12.
 
-- 未经用户确认，不生成视频。
-- 不自动重新生成。
-- 不覆盖或删除原始素材。
-- 不安装第三方脚本或额外依赖。
-- 不未经授权调用第三方服务。
-- 不编造检测结果或视频细节。
-- 不编造未经核实的地理事实；真实地点细节未经核实时，须在方案中说明。
-- 成本控制：同一问题连续两次实验未改善时，优先重新评估技术路线，不盲目重复生成。重新评估包括但不限于：更换运镜轨迹、改用固定机位、改用地面摄影、预先裁切参考图、调整创作等级、暂停该方向并请用户决定下一步。重复生成须经用户明确确认，并说明前两次未改善的事实。
-- 不宣称本技能能保证精确运镜；运镜执行存在模型能力边界，见第 12 节。
+> Phần này phù hợp với skill toàn cầu Operating Rules và các quy tắc chung sẽ được áp dụng. Các thí nghiệm chính thức phải được ghi lại, phân biệt giữa các sự kiện, đánh giá chủ quan và giả thuyết cần kiểm tra.
 
-> 本节与技能全局 Operating Rules 一致，全局规则为准。正式实验必须归档，区分事实、主观评价和待验证假设。
+## 8. Trải nghiệm thực nghiệm
 
-## 8. 实验经验
-
-- 本模块为 V1.0 新建，截至 2026-12-02 已完成两次正式实验，见下文。正式实验必须归档至 `cases/`，区分实际观察、主观评价和待验证假设，不编造数据。
-- 本节的结论只来自已归档的实验记录，不得在实验前写入未经验证的性能结论。
+- Module này mới dành cho V1.0 và đã hoàn thành hai thử nghiệm chính thức kể từ ngày 2026-12-02, xem bên dưới. Các thí nghiệm chính thức phải được nộp vào `cases/`, phân biệt giữa quan sát thực tế, đánh giá chủ quan và giả thuyết cần kiểm tra và không tạo nên dữ liệu.
+- Các kết luận trong phần này chỉ được lấy từ hồ sơ thí nghiệm đã lưu trữ, không được viết kết luận thực nghiệm chưa được kiểm chứng trước khi thí nghiệm.
 
 ### 8.1 Landscape EXP-001（2026-12-02）
 
-- 主题：新疆赛里木湖艺术化电影航拍，图生视频，10 秒、9:16、Level 2，缓慢推进。
-- 参考图：1320×743 横幅照片，目标 9:16 竖屏，画幅不一致，裁切交给模型，未预先裁切。
-- 原始文件实测：720×1280，24fps，10.00 秒，8,108,952 字节，H.264。
-- 主观评价（主观估计，非仪器测量）：83 / 100，分项为地貌 22 / 25、纹理 17 / 20、光影 14 / 15、构图 12 / 15、运镜 10 / 15、时序 8 / 10。
-- 主要偏差：提示词要求缓慢推进，抽帧观察为缓慢拉远/升高，前景公路逐步变窄、移向左边缘，湖面占比持续扩大。
-- 案例文件：实验记录，未包含在本发布包中
+- Chủ đề: Phim quay nghệ thuật trên không Hồ Sailimu Tân Cương, image-to-video, 10 giây, 9:16, Level 2, từ từ tiến lên.
+- Ảnh tham khảo: Ảnh banner 1320×743, khung hình dọc mục tiêu 9:16, tỷ lệ khung hình không khớp, đã crop theo mẫu, không crop trước.
+- File gốc đo được: 720×1280, 24fps, 10,00 giây, 8.108.952 byte, H.264.
+- Đánh giá chủ quan (ước lượng chủ quan, ước lượng thủ công, không dùng công cụ đo): 83/100, chia theo địa hình 22/25, kết cấu 17/20, ánh sáng và bóng tối 14/15, bố cục 12/15, camera movement 10/15, ổn định thời gian 8/10.
+-Độ lệch chính: Prompt yêu cầu tiến chậm và quan sát khung hình cho thấy nó pull-out/crane lên từ từ, đường phía trước thu hẹp dần và di chuyển sang mép trái, đồng thời tỷ lệ của hồ tiếp tục mở rộng.
+- File trường hợp: Hồ sơ thí nghiệm, không có trong gói phát hành này
 
 ### 8.2 Landscape EXP-002（2026-12-02）
 
-- 主题：与 EXP-001 同一参考图、同一场景、同一等级的运镜控制对照实验，仅优化运镜提示词：删除分段重复的 push-in 描述，改为单一段落的物理运动指令（恒定高度/速度、固定俯仰角/航向/焦距、沿湖岸大致方向直线推进、不跟随湖岸弯曲改航向、云台稳定、无抖动、无上升/后退/横向漂移/拉远/环绕/旋转）。
-- 原始文件实测：720×1280，24fps，10.00 秒，7,718,493 字节，H.264。
-- 计分方式：按用户要求，动态项目待验收、不计入已确认得分。已确认得分 63 / 75（地貌 22 / 25、纹理 16 / 20、光影 14 / 15、构图 11 / 15）；运镜 15 分与时序 10 分待验收，不计入。EXP-001 可比的已确认四项为 65 / 75，相差 2 分，属于主观波动范围。
-- 主要偏差：仍未执行向前飞行，抽帧观察仍为缓慢拉远/升高，0 至 2 秒的变化比 EXP-001 更明显。左右关系（道路在左、湖面在右）保持，但前后比例未保持稳定。
-- 案例文件：实验记录，未包含在本发布包中
+- Đề tài: Thí nghiệm đối chứng điều khiển camera movement với cùng ảnh tham khảo, cùng cảnh và cùng cấp độ với EXP-001, chỉ tối ưu hóa các prompt camera movement: xóa phần mô tả đẩy vào lặp đi lặp lại được phân đoạn và thay đổi thành một đoạn hướng dẫn chuyển động vật lý (độ cao/tốc độ không đổi, góc tilt/hướng bay/tiêu cự cố định, tiến thẳng theo hướng chung của bờ hồ, không thay đổi hướng đi theo khúc cua của bờ hồ, gimbal ổn định, không bị giật, không crane lên/lùi/trôi ngang/pull-out/orbit/xoay).
+- File gốc đo được: 720×1280, 24fps, 10,00 giây, 7.718.493 byte, H.264.
+- Phương pháp chấm điểm: Theo yêu cầu của người dùng, các hạng mục động đang chờ nghiệm thu và sẽ không được tính vào điểm đã xác nhận. Điểm được xác nhận là 63/75 (địa hình 22/25, kết cấu 16/20, ánh sáng và bóng tối 14/15, bố cục 11/15); 15 điểm camera movement và 10 điểm ổn định thời gian đang chờ được nghiệm thu và sẽ không được tính. Bốn mục được xác nhận có thể so sánh được của EXP-001 là 65/75, chênh lệch 2 điểm, nằm trong phạm vi dao động chủ quan.
+-Độ lệch chính: chưa thực hiện bay về phía trước, quan sát khung hình vẫn đang thu nhỏ/nâng lên từ từ và sự thay đổi từ 0 đến 2 giây rõ ràng hơn EXP-001. Mối quan hệ trái phải (đường bên trái, hồ bên phải) được duy trì nhưng tỷ lệ trước sau không ổn định.
+- File trường hợp: Hồ sơ thí nghiệm, không có trong gói phát hành này
 
-## 9. 运镜风险控制机制
+## 9. Cơ chế kiểm soát rủi ro camera movement
 
-建立低、中、高三级运镜风险分级，在 Decision Engine 第 6 步评估，并在方案中写明分级与理由。
+Thiết lập phân loại rủi ro ba cấp độ thấp, trung bình và cao, đánh giá chúng ở bước 6 của Decision Engine và ghi lại phân loại và lý do trong kế hoạch.
 
-**低风险建议：**
+**Cấp rủi ro thấp:**
 
-- 固定机位。
-- 自然环境微动：湖面细微波动、云层缓慢移动、植被轻微摆动等，不涉及相机位置、高度、航向变化。
+- máy quay cố định.
+- Chuyển động vi mô trong môi trường tự nhiên: những dao động tinh tế trên mặt hồ, chuyển động chậm của mây, thảm thực vật dao động nhẹ, v.v., không liên quan đến những thay đổi về vị trí, độ cao hoặc hướng của máy quay.
 
-**中风险建议：**
+**Cấp rủi ro trung bình:**
 
-- 缓慢推进。
-- 横向滑行。
-- 拉远。
-- 升高揭示。
+- Tiến lên từ từ.
+- Trượt sang một bên.
+- Thu nhỏ.
+- Crane lên reveal.
 
-**高风险建议：**
+**Cấp rủi ro cao:**
 
-- 环绕飞行。
-- 复合运镜：同一镜头内组合两种以上大幅运镜，或同时改变高度、航向、焦距、俯仰角。
+- Chuyến bay quỹ đạo.
+- Camera movement phức hợp: kết hợp hai hoặc nhiều camera movement quy mô lớn trong cùng một cảnh quay hoặc thay đổi độ cao, tiêu cự, góc tilt cùng một lúc.
 
-**说明：**
+**Mô tả:**
 
-- 以上分级属于初步工程经验，来自 EXP-001 与 EXP-002 的有限观察，并非经过全面实测的模型性能结论。不得把分级表述为“中风险运镜一定失败”或“低风险运镜一定成功”之类的性能结论。
-- 高风险运镜须在方案中明确说明真实性和稳定性风险，不得以“保证”承诺结果。
-- 同一问题连续两次实验未改善时，优先重新评估技术路线，见第 7 节成本控制，不得仅靠重复生成同一风险等级的运镜来碰运气。
+- Phân loại trên là kinh nghiệm kỹ thuật sơ bộ, xuất phát từ những quan sát hạn chế của EXP-001 và EXP-002, chứ không phải là kết luận về hiệu năng của mô hình sau khi thử nghiệm thực tế toàn diện. Việc phân loại không nên được thể hiện dưới dạng kết luận về hiệu quả hoạt động chẳng hạn như "các hoạt động có rủi ro trung bình chắc chắn sẽ thất bại" hoặc "các hoạt động có rủi ro thấp chắc chắn sẽ thành công".
+- Các camera movement có rủi ro cao phải nêu rõ các rủi ro về tính xác thực, tính ổn định trong kế hoạch và không được "đảm bảo" kết quả.
+- Khi cùng một vấn đề không được cải thiện trong hai lần thử nghiệm liên tiếp thì nên ưu tiên đánh giá lại lộ trình kỹ thuật. Xem Phần 7 Kiểm soát chi phí. Đừng thử vận may của mình bằng cách liên tục tạo ra những camera movement cùng mức rủi ro.
 
-## 10. 参考图画幅一致性
+## 10. Tính nhất quán tỷ lệ khung hình của ảnh tham khảo
 
-- 优先使用与目标视频画幅一致的参考图。9:16 视频优先使用 9:16 参考图，16:9 视频优先使用 16:9 参考图。
-- 画幅不一致时，优先建议预先裁切并确认构图，不将裁切过程完全交给视频模型。预先裁切的步骤：
-  1. 确认目标画幅与取景优先级（例如竖屏优先保留前景公路下段、湖岸弧线、湖面、远景雪山）。
-  2. 另存裁切后的参考图为新文件，文件名须为 ASCII，不得覆盖原始参考图。
-  3. 将裁切后的参考图展示给用户确认构图后，再按图生路线生成。
-- 用户不接受预先裁切时，仍按图生路线执行，并在方案中注明画幅不一致的风险：横幅全景构图无法在竖屏中完整保留，竖屏生成必然裁切左右范围，取景优先级可能在运动中偏移。
-- EXP-001 与 EXP-002 均使用 1320×743 横幅参考图生成 9:16 竖屏视频，未预先裁切，该限制已记录在两个案例文件中，本次升级不再追补裁切，但后续实验须按本节执行。
+- Ưu tiên sử dụng ảnh tham khảo phù hợp với khung hình video mục tiêu. Đối với video 9:16, ảnh tham khảo 9:16 được sử dụng trước tiên và đối với video 16:9, ảnh tham khảo 16:9 được sử dụng trước tiên.
+- Khi tỷ lệ khung hình không khớp, trước tiên bạn nên crop trước và xác nhận bố cục thay vì để toàn bộ quá trình cắt cho mô hình video. Các bước crop trước:
+ 1. Xác nhận tỷ lệ khung hình mục tiêu và mức độ ưu tiên của khung hình (ví dụ: khung hình dọc ưu tiên giữ lại phần dưới của đường cao tốc tiền cảnh, vòng cung bờ hồ, mặt hồ và những ngọn núi phủ tuyết ở xa).
+ 2. Lưu ảnh tham khảo đã cắt dưới dạng file mới. Tên file phải là ASCII và ảnh tham khảo gốc không được ghi đè.
+ 3. Hiển thị ảnh tham khảo đã cắt cho người dùng để xác nhận bố cục, sau đó thực hiện theo lộ trình image-to-video để tạo hình ảnh đó.
+- Khi người dùng không chấp nhận crop trước, vẫn đi theo lộ trình image-to-video và cho biết nguy cơ tỷ lệ khung hình không khớp trong kế hoạch: bố cục toàn cảnh banner không thể được giữ nguyên hoàn toàn trong khung hình dọc, phạm vi bên trái và bên phải chắc chắn sẽ bị cắt khi tạo khung hình dọc và mức độ ưu tiên khung hình có thể thay đổi trong quá trình di chuyển.
+- Cả EXP-001 và EXP-002 đều sử dụng tham chiếu banner 1320×743 image-to-video để tạo video khung hình dọc 9:16 mà không cần crop trước. Hạn chế này đã được ghi vào hai hồ sơ case. Bản nâng cấp này sẽ không còn yêu cầu truy crop bổ sung nữa nhưng các thử nghiệm tiếp theo phải được thực hiện theo phần này.
 
-## 11. 运镜提示词优化
+## 11. Tối ưu prompt camera movement
 
-- 优先采用简洁、明确、无冲突的物理运动描述。例如：恒定高度、恒定速度、固定俯仰角、固定航向、固定焦距、直线推进、无上升、无后退、无横向漂移、无拉远、无环绕、无旋转。
-- 避免重复堆叠同一动作：同一运镜动作不得在时间轴、镜头语言、限制清单中反复重复描述；时间轴改为 0-10 秒单一段落时，运镜本身只在镜头语言一节出现一次。
-- 避免冲突指令：例如不得同时要求“跟随湖岸弯曲改变航向”和“固定航向”；如需沿弯曲湖岸推进，须明确是直线大致方向推进，还是跟随弯曲改航向，二选一，并在方案中说明选择。
-- 补充稳定性约束时，使用明确表述，例如：`Smooth and stable gimbal-stabilized camera movement. No camera shake or jitter.`
-- **不得宣称精简提示词一定能够改善运镜。** 精简提示词属于创作策略，EXP-002 的单样本观察到新指令未纠正拉远/升高趋势，不能据此得出精简提示词普遍有效或无效的结论。后续实验须按第 12 节记录随机性限制。
+- Ưu tiên mô tả chuyển động vật lý ngắn gọn, rõ ràng và không xung đột. Ví dụ: độ cao không đổi, tốc độ không đổi, góc tilt cố định, hướng cố định, tiêu cự cố định, tiến thẳng theo đường thẳng, không nâng, không lùi, không trôi ngang, không pull-out, không orbit và không xoay.
+- Tránh xếp lặp đi lặp lại cùng một hành động: cùng một camera movement không được mô tả lặp đi lặp lại trong dòng thời gian, Ngôn ngữ camera và danh sách hạn chế; khi dòng thời gian được thay đổi thành một đoạn duy nhất từ 0-10 giây, camera movement sẽ chỉ xuất hiện một lần trong phần Ngôn ngữ camera.
+- Tránh mâu thuẫn hướng dẫn: Ví dụ: không được yêu cầu đồng thời "đi theo đường cong của bờ hồ để chuyển hướng" và "cố định hướng"; nếu cần tiến dọc theo bờ hồ cong, bạn phải nói rõ nên tiến theo hướng chung là đường thẳng hay đi theo đường cong để thay đổi hướng đi, đồng thời chọn một trong hai và giải thích lựa chọn trong kế hoạch.
+- Khi bổ sung các ràng buộc về độ ổn định, hãy sử dụng các biểu thức rõ ràng, ví dụ: `Smooth and stable gimbal-stabilized camera movement. No camera shake or jitter.`
+- **Đừng khẳng định rằng việc đơn giản hóa các prompt chắc chắn sẽ cải thiện camera movement.** Đơn giản hóa prompt là một chiến lược sáng tạo. Mẫu EXP-002 duy nhất nhận thấy rằng các hướng dẫn mới không điều chỉnh xu hướng pull-out/crane lên. Vì vậy, không thể kết luận rằng những prompt được sắp xếp hợp lý nói chung là có hiệu quả hay không. Các thử nghiệm tiếp theo phải ghi lại các giới hạn ngẫu nhiên theo Mục 12.
 
-## 12. 模型能力边界与实验限制
+## 12. Ranh giới khả năng của mô hình và giới hạn thử nghiệm
 
-- 记录两次实验均未充分实现预期的固定航向向前推进及构图保持要求：
-  - EXP-001：要求缓慢推进，观察为缓慢拉远/升高。
-  - EXP-002：要求恒定高度、固定航向、直线向前推进、无上升/后退/拉远，观察仍为缓慢拉远/升高，0 至 2 秒变化更明显。
-- 明确实验限制：
-  - 随机种子不可控：视频生成工具未暴露随机种子、温度、帧率、分辨率、码率等参数，无法固定随机种子，无法排除模型随机性对结果的影响。
-  - 参考图画幅不一致：EXP-001 与 EXP-002 均使用横幅参考图生成竖屏视频，未预先裁切，取景优先级可能在运动中偏移。
-  - 单样本、单次生成：每次实验只有 1 条样本、单次生成，不能证明普遍规律。
-- **不得仅凭二维抽帧断言实际三维飞行轨迹。** 抽帧只能观察到画面内物体的相对位置、大小变化，据此推断的“拉远/升高”“向前/后退”属于二维观察的描述，不是实测的三维飞行轨迹。须在验收结论中写明该推断的依据是抽帧逐点的位置变化，并交用户看片终验。
-- **不得宣称本技能能保证精确运镜。** 本技能提供创作规范与风险控制，不保证模型按提示词精确执行运镜方向、高度、速度或构图关系。动手前须向用户说明该能力边界。
+- Ghi nhận cả hai thí nghiệm đều không đạt được đầy đủ các yêu cầu push-in và duy trì thành phần cố định dự kiến:
+ - EXP-001: yêu cầu push-in chậm, quan sát thực tế là pull-out/crane lên chậm.
+ - EXP-002: yêu cầu độ cao không đổi, hướng cố định, tiến thẳng về phía trước, không crane lên/lùi/pull-out; quan sát vẫn là pull-out/crane lên chậm, thay đổi rõ hơn trong 0–2 giây.
+- Làm rõ những hạn chế của thí nghiệm:
+ - Seed ngẫu nhiên không kiểm soát được: Công cụ tạo video không hiển thị seed ngẫu nhiên, nhiệt độ, tốc độ khung hình, độ phân giải, tốc độ bit và các thông số khác, không thể sửa seed ngẫu nhiên và không thể loại trừ tác động của tính ngẫu nhiên của mô hình đến kết quả.
+ - Khung hình tham khảo không nhất quán: EXP-001 và EXP-002 đều sử dụng tham chiếu banner image-to-video để tạo thành video dọc, không được crop trước và mức độ ưu tiên khung hình có thể thay đổi trong quá trình di chuyển.
+ - Mẫu đơn, lần tạo đơn: Mỗi thí nghiệm chỉ có một mẫu, lần tạo duy nhất, không chứng minh được quy luật phổ quát.
+- **Không khẳng định quỹ đạo bay ba chiều thực tế chỉ dựa trên việc frame trích xuất hai chiều.** Trích xuất frame chỉ có thể quan sát sự thay đổi vị trí và kích thước tương đối của các đối tượng trên màn hình. "Thu nhỏ/nâng lên" và "tiến/lùi" được suy ra từ đây là mô tả về quan sát hai chiều, không phải quỹ đạo bay ba chiều đo được. Trong kết luận nghiệm thu phải nêu rõ rằng cơ sở cho suy luận này là sự thay đổi vị trí theo từng khung hình và được gửi cho người dùng để xác minh lần cuối sau khi xem phim.
+- **Không cho rằng skill này có thể đảm bảo chuyển động chính xác của máy quay.** Skill này cung cấp các thông số kỹ thuật sáng tạo và kiểm soát rủi ro, đồng thời không đảm bảo rằng mô hình sẽ thực hiện chính xác hướng, độ cao, tốc độ hoặc bố cục của máy quay theo các prompt. Giới hạn của khả năng này phải được giải thích cho người dùng trước khi hành động.
 
-## 13. 质量验收补充
+## 13. Bổ sung nghiệm thu chất lượng
 
-- 视觉美感与指令执行准确性分别评价，见第 5 节。
-- 无法确认的动态项目不得计入已确认得分，见第 5 节。
-- AI 生成的艺术化地理场景不得作为真实地理还原证据，见第 5 节。
-- 正式对照实验的验收结论须同时记录已确认得分、待验收项和对照基线，不得只报一个总分掩盖偏差。
+- Vẻ đẹp trực quan và độ chính xác thực hiện lệnh được đánh giá riêng, xem Phần 5.
+- Các hạng mục động không thể xác nhận sẽ không được tính vào điểm xác nhận, xem Mục 5.
+- Cảnh địa lý nghệ thuật do AI tạo ra sẽ không được sử dụng làm bằng chứng cho sự phục hồi địa lý thực sự, xem Phần 5.
+- Kết luận nghiệm thu của thí nghiệm đối chứng chính thức phải ghi đồng thời các điểm đã được xác nhận, các hạng mục được nghiệm thu và baseline đối chứng. Không được chỉ báo một tổng điểm để che đậy sai lệch.
 
-## 14. 成本控制
+## 14. Kiểm soát chi phí
 
-- 同一问题连续两次实验未改善时，优先重新评估技术路线，不盲目重复生成。见第 7 节。
-- 重新评估后仍需生成时，须在方案中写明前两次未改善的事实、本次改变的技术路线、以及本次的验收标准，并经用户明确确认后才生成一次，不自动重新生成。
+- Khi cùng một vấn đề không được cải thiện trong hai thí nghiệm liên tiếp, sẽ ưu tiên đánh giá lại lộ trình kỹ thuật và không lặp lại tạo lại mù quáng. Xem Phần 7.
+- Nếu nó vẫn cần được tạo sau khi đánh giá lại, thực tế là nó không được cải thiện trong hai lần trước, lộ trình kỹ thuật của thay đổi này và tiêu chí nghiệm thu phải được nêu trong kế hoạch và phải được người dùng xác nhận rõ ràng trước khi nó được tạo một lần và nó sẽ không được tự động tạo lại.
