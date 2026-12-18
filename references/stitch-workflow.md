@@ -1,30 +1,30 @@
-# 分段生成 → 拼接 → 验证工作流
+# Workflow tạo theo phân đoạn → ghép → xác minh
 
-> V1.1-dev：长片目标为“尽可能保持人物场景连贯”，不是“保证连贯”。不承诺跨段不换脸、不承诺场景不断裂。
+> V1.1-dev: mục tiêu của video dài là “giữ nhân vật và bối cảnh mạch lạc nhất có thể”, không phải “đảm bảo mạch lạc”. Không hứa nhân vật không đổi mặt xuyên các đoạn và không hứa bối cảnh không đứt quãng.
 
-## 拆段
+## Chia đoạn
 
-- 按节拍拆，每段 ≤10 秒，每段 2-3 个镜头。
-- 每段提示词段首声明接续关系（见 prompt-template.md 多段模板）。
+- Chia theo nhịp tường thuật; mỗi đoạn tối đa khoảng 10 giây và thường gồm 2–3 cảnh quay.
+- Khai báo quan hệ nối tiếp ở đầu prompt của từng đoạn (xem mẫu nhiều đoạn trong `prompt-template.md`).
 
-## 生成
+## Tạo video
 
-- 第 1 段正常生成，记下返回的接续标识。
-- 第 N+1 段传入上一段的接续标识，不重传参考图。
-- 确认每段尺寸一致，不一致不拼。
+- Tạo đoạn đầu tiên như bình thường và ghi lại continuation token được trả về.
+- Đoạn N+1 truyền continuation token của đoạn trước; không truyền lại ảnh tham khảo.
+- Xác nhận kích thước/tỷ lệ của các đoạn giống nhau. Nếu không khớp, không ghép trực tiếp.
 
-## 拼接
+## Ghép video
 
-- 用本地已有的视频处理工具做无损拼接：同编码同尺寸时直接拼接；有一段尺寸不同则先统一转码再拼。
-- 拼完后核对成片总时长。
+- Dùng công cụ xử lý video cục bộ hiện có để ghép lossless: nếu cùng codec và cùng kích thước thì ghép trực tiếp; nếu một đoạn khác kích thước thì chuẩn hóa/transcode trước rồi mới ghép.
+- Sau khi ghép, kiểm tra tổng thời lượng của thành phẩm.
 
-## 验证
+## Xác minh
 
-- 每段手工抽帧看：人物/服装/场景是否吃进提示词。不使用任何第三方脚本抽帧。
-- 全片在每个段交界前后、每个关键节拍点抽帧：查换脸、服装跳变、场景断裂。
-- 写结论：吃进项 / 偏差项 / 偏差原因推测；音频与动态细节列入“待用户终验”。
+- Trích xuất frame thủ công cho từng đoạn để kiểm tra nhân vật/trang phục/bối cảnh có đúng prompt không. Không dùng script bên thứ ba để trích xuất frame.
+- Với thành phẩm ghép, trích xuất frame ngay trước và sau điểm nối mỗi đoạn, cùng các nhịp tường thuật quan trọng: kiểm tra đổi mặt, trang phục thay đổi bất thường và bối cảnh đứt quãng.
+- Viết kết luận theo cấu trúc: nội dung đúng prompt / nội dung sai lệch / phỏng đoán nguyên nhân. Chi tiết âm thanh và chuyển động chưa xác minh được phải xếp vào “chờ người dùng nghiệm thu cuối”.
 
-## 交付
+## Bàn giao
 
-- 分段文件保留（用户可能要单看某段），拼接成片为主交付。
-- 统一放在工作区按日期分的实验目录下，命名：<主题>-segN.mp4 / <主题>-full.mp4。
+- Giữ lại các file phân đoạn (người dùng có thể muốn xem riêng từng đoạn) và dùng file đã ghép làm bản bàn giao chính.
+- Lưu trong thư mục thí nghiệm theo ngày của workspace, đặt tên `<topic>-segN.mp4` / `<topic>-full.mp4`.

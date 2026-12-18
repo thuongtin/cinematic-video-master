@@ -2,722 +2,722 @@
 
 ## V2.4 — 2026-12-03
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次为人像引擎情绪真实性专项升级与正式版升级，增量升级，不重写现有 Skill，不增加第五大引擎，不进行无关功能扩张，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
-- 修改前已完整备份 V2.3，备份路径：（local backup, not included in this release）（技能自动发现范围之外，146 个文件，文件清单与关键文件哈希均已核实一致）。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V2.3 → V2.4；人像模块 Ultra-Realistic Portrait Engine V1.4 → V1.5 Emotional Realism Edition，暂不冻结，等待实战验证；生活纪实模块 Life Documentary Engine V1.0 核心逻辑不变，仅通过通用执行机制继承适用能力，仍为初步实战验证通过、暂不冻结；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
-- 新增文件：无（本次未新增模块文件与实验记录文件）。
-- 修改文件：`references/ultra-realistic-portrait.md`（文件头版本信息、新增第 21 节情绪真实性、新增第 22 节升级记录）、`references/life-documentary.md`（文件头继承关系与所属技能、新增第 16 节继承说明、第 13 节人像版本引用、第 14 节新增继承说明）、`references/prompt-template.md`（新增人像情绪真实性约束模板与提示词完整性检查一节）、`SKILL.md`（版本 V2.4、前言、人像快捷口令、人像模块执行要点第 10 条、生活纪实模块执行要点第 4 条、模块协作状态、Workflow 第 2 条、版本记录）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.4 说明、V1.2 冻结记录补记 V1.5）、发布包 README.md（版本 V2.4、人像模块 V1.5、新增情绪真实性要点、验证状态表；仅作文档更新，未刷新发布包其他文件，未发布、未同步 GitHub）。
-- 未修改文件：`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（EXP-EMOTION-004 案例文件仅在升级授权前按用户验收结论补充“用户验收结论”一节，属验收记录更新，非升级修改）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
-- 本次为纯文本升级，不得宣称已经提升实际视频生成质量。
+- Đây là bản nâng cấp đặc biệt nhằm mang lại cảm xúc chân thực cho động cơ chân dung và là bản nâng cấp phiên bản chính thức. Đó là một nâng cấp gia tăng. Nó không viết lại các skill hiện có, không thêm công cụ thứ năm, không mở rộng các chức năng không liên quan, không tạo hình ảnh, video hoặc nhạc, không tiêu tốn hạn mức tạo, không gọi API bên ngoài và không kích hoạt cảnh báo bảo mật.
+- V2.3 đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (146 file nằm ngoài phạm vi skill khám phá tự động và danh sách file và băm file chính đã được xác minh là nhất quán). Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu; file trường hợp sẽ chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm đã lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V2.3 → V2.4; module chân dung Ultra-Realistic Portrait Engine V1.4 → V1.5 Emotional Realism Edition, tạm thời không bị đóng băng, chờ xác minh thực chiến; Logic lõi của module tài liệu đời sống Life Documentary Engine V1.0 không thay đổi, chỉ kế thừa các khả năng áp dụng thông qua cơ chế thực thi chung, vẫn vượt qua xác minh thực chiến sơ bộ, không bị đóng băng trong thời điểm hiện tại; module phong cảnh Cinematic Landscape Engine còn lại V1.1 vẫn có sẵn theo từng giai đoạn và tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0. Module giám đốc đám cưới đã bị xóa trong phiên bản V2.0, nó không tồn tại trong phiên bản này và không có nội dung để thay đổi.
+- File mới: Không có (không có file module và file bản ghi thử nghiệm nào được thêm vào lần này).
+- Các file được sửa đổi: `references/ultra-realistic-portrait.md` (thông tin phiên bản tiêu đề file, tính tính chân thực cảm xúc phần 21 mới, bản ghi nâng cấp phần 22 mới), `references/life-documentary.md` (mối quan hệ kế thừa tiêu đề file và các skill liên quan, mô tả kế thừa phần 16 mới, tham chiếu phiên bản chân dung phần 13, phần 14 mô tả kế thừa mới), `references/prompt-template.md` (phần mới về mẫu ràng buộc tính chân thực cảm xúc chân dung và kiểm tra tính đầy đủ của prompt), `SKILL.md` (phiên bản V2.4, Lời nói đầu, Câu lệnh nhanh chân dung, module chân dung Điểm triển khai số. 10, module tài liệu đời sống Điểm triển khai số 4, Trạng thái cộng tác module, Điều khoản workflow 2, Bản ghi phiên bản), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (Tiêu đề và V2.4 Mô tả, V1.2 Phụ lục bản ghi cố định V1.5), Gói phát hành README.md (Phiên bản V2.4, module chân dung V1.5, đã thêm các điểm chính về tính tính chân thực cảm xúc và bảng trạng thái xác minh; chỉ các bản cập nhật tài liệu, các file khác trong gói phát hành là không được làm mới và không được xuất bản hoặc được đồng bộ hóa với GitHub).
+- File chưa sửa đổi: Tất cả các bản ghi thử nghiệm trong `references/cinematic-landscape.md` (module phong cảnh V1.1, Frozen), `references/cinematic-camera-storyboard.md` (module camera movement V1.0), `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`, `cases/` (file vụ việc EXP-EMOTION-004 chỉ bổ sung phần "Kết luận nghiệm thu của người dùng" dựa trên kết luận nghiệm thu của người dùng trước khi cấp phép nâng cấp, là bản cập nhật của bản ghi chấp nhận, không phải là bản sửa đổi nâng cấp), `backups/` trong thư mục skill Tất cả ảnh chụp nhanh phiên bản lịch sử, phiên bản gốc `muse-video-prompt-skill`.
+- Đây là bản nâng cấp chỉ có văn bản và không được phép khẳng định rằng chất lượng tạo video thực tế đã được cải thiện.
 
-### V2.4 核心内容：六项情绪真实性能力
+### Nội dung cốt lõi V2.4: Sáu khả năng xác thực về cảm xúc
 
-- 升级依据：情绪真实性专项预研正式结束（2026-12-03，用户授权）。四项实验：EXP-EMOTION-001 安静窗边（Level 1，笑容渐消为平静，两次约 0.5~1 秒慢眨眼）、EXP-EMOTION-002 克制浅笑（Level 1，完整微笑弧线，9 个抽帧点无闭眼帧）、EXP-EMOTION-003/003B 咖啡馆大笑（Level 2，003 两项失败：男友入镜、新增红点；003B 仅补写肤质时序一致性与严格第一人称视角两段约束后，两项均修复，11 个抽帧点验证）、EXP-EMOTION-004 未说出口的告别（Level 1，情绪弧线成立，视觉初步验收通过：接受合理的轻微眉部变化及窗外自然街景流动，不再重新生成；动态、呼吸、环境音尚未完成独立验收）。四项实验均为初步正向案例，非严格对照验证。
-- 六项能力（人像模块第 21 节）：
-  1. **情绪动机**：优先通过情境、注意对象、记忆及人物关系建立自然动机，而非直接命令表演表情；动机用内在原因表述，不新增回忆画面、不改变当前场景，除非用户明确要求。
-  2. **情绪强度**：按用户需求与场景自适应选择平静、浅笑、自然大笑、伤感等；克制不等于面无表情，真实不等于必须克制。
-  3. **注意力变化**：明确眼神与注意对象的合理关系；严格第一人称视角场景必须在提示词中同时写明镜头即互动对象视点与互动对象全程完全不入镜（弱表述无效，003 的教训）。
-  4. **情绪生命周期**：按场景需要设计产生、发展、峰值、消退、余韵；不强制每个镜头都有完整弧线，不机械规定每秒动作，不为展示微表情而制造表演。
-  5. **肤质时序一致性**：强化 Clean Skin 在视频执行阶段的完整继承，保持参考图原始肤质及人物身份，不凭空增加雀斑、红点、痘痘、色素沉着或人工皮肤瑕疵；允许自然潮红、真实皮肤纹理及合理的表情变化。
-  6. **提示词完整性检查**：生成前核实最终执行提示词是否真正继承用户明确要求、模块关键约束、参考图一致性、视角、运镜、肤质及音频要求；检查机制简洁高效，不导致提示词无意义膨胀。
-- 保留的自然表演机制：Level 1/2/3 表演分级不变；不重新引入露齿、闭眼、转头、皱眉、表情变化的通用机械限制；正常生理动作与异常表演按场景判断；固定机位不等于背景冻结，允许合理的环境自然运动（004：窗外行人、车辆流动属自然）。
-- 生活纪实继承（生活纪实模块第 16 节）：核心逻辑不变，仅通过通用执行机制继承适用能力——情绪动机、强度、注意力变化、情绪生命周期适用于生活场景；严格第一人称视角约束适用于恋人视角模式；肤质时序一致性适用于全部人物；生成前执行提示词完整性检查；验收仍按生活纪实模块第 12 节执行，不混用人像 100 分体系。
+- Cơ sở nâng cấp: Nghiên cứu trước đặc biệt về tính xác thực của cảm xúc đã chính thức kết thúc (2026-12-03, ủy quyền của người dùng). Bốn thử nghiệm: EXP-EMOTION-001 Cửa sổ im lặng (Level 1, nụ cười dần dần trở nên bình tĩnh, hai chớp mắt chậm khoảng 0,5~1 giây), EXP-EMOTION-002 nụ cười kiềm chế (Level 1, nụ cười hoàn toàn, không nhắm mắt ở 9 điểm khung hình), EXP-EMOTION-003/003B Cười trong quán cà phê (Level 2, 003 Hai thất bại: Bạn trai bước vào bối cảnh cụ thể và một người mới dấu chấm đỏ đã được thêm vào; 003B chỉ thêm hai hạn chế về tính nhất quán chất da theo thời gian và mức nghiêm ngặt first-person POV, cả hai đều đã được sửa chữa và xác minh với 11 điểm khung hình), lời từ biệt không thành lời EXP-EMOTION-004 (Level 1, vòng cung cảm xúc đã được thiết lập và sự chấp nhận trực quan ban đầu đã được thông qua: những thay đổi nhẹ ở lông mày và dòng chảy của khung cảnh đường phố tự nhiên bên ngoài cửa sổ đã được chấp nhận và không có sự tái tạo nào được hoàn thành; sự chấp nhận độc lập về động lực, hơi thở và âm thanh môi trường vẫn chưa được hoàn thành). Bốn thí nghiệm đều là những trường hợp dương tính sơ bộ, chưa được kiểm chứng chặt chẽ.
+- Sáu khả năng (module chân dung Mục 21):
+ 1. **Động lực Cảm xúc**: Ưu tiên thiết lập động lực tự nhiên thông qua các tình huống, đối tượng chú ý, ký ức và các mối quan hệ nhân vật, thay vì trực tiếp ra lệnh cho các biểu thức diễn xuất; động lực được thể hiện bằng lý do bên trong và không được phép có cảnh hồi ức mới hoặc thay đổi cảnh hiện tại trừ khi người dùng yêu cầu rõ ràng.
+ 2. **Cường độ cảm xúc**: Chọn thích ứng sự bình tĩnh, nụ cười, tiếng cười tự nhiên, nỗi buồn, v.v. tùy theo nhu cầu và tình huống của người dùng; Kiềm chế không có nghĩa là vô cảm, và tính xác thực không có nghĩa là bạn phải kiềm chế.
+ 3. **Thay đổi sự chú ý**: Làm rõ mối quan hệ hợp lý giữa mắt và đối tượng chú ý; đúng first-person POV cảnh phải nêu rõ trong prompt rằng máy quay là điểm nhìn của đối tượng tương tác và đối tượng tương tác hoàn toàn nằm ngoài khung hình (biểu thức yếu không hợp lệ, bài học từ 003).
+ 4. **Vòng đời cảm xúc**: Thiết kế lần tạo, phát triển, đỉnh cao, phai nhạt, dư vị theo nhu cầu của cảnh; không buộc mỗi cảnh quay phải có một vòng cung hoàn chỉnh, không chỉ định một cách máy móc các hành động mỗi giây và không tạo ra các biểu thức vi mô diễn xuất.
+ 5. **chất da — tính nhất quán về thời gian**: Tăng cường kế thừa hoàn toàn của Clean Skin trong giai đoạn thực thi video, duy trì ảnh tham khảo chất da ban đầu và nhận dạng nhân vật, đồng thời không tự ý thêm tàn nhang, đốm đỏ, mụn trứng cá, nám hoặc khuyết điểm trên da nhân tạo; cho phép đỏ ửng tự nhiên trên da, chất da thật và thay đổi biểu hiện hợp lý.
+ 6. **Kiểm tra tính đầy đủ của prompt**: Trước khi tạo, hãy xác minh xem prompt thực thi cuối cùng có thực sự kế thừa các yêu cầu rõ ràng của người dùng, các ràng buộc về phím module, tính nhất quán của ảnh tham khảo, phối cảnh, camera movement, chất da và các yêu cầu về âm thanh hay không; cơ chế kiểm tra đơn giản và hiệu quả, đồng thời không dẫn đến việc mở rộng prompt một cách vô nghĩa.
+- Cơ chế diễn xuất tự nhiên được giữ lại: Level 1/2/3 diễn xuất Việc phân loại không thay đổi; các hạn chế cơ học chung về lộ răng, nhắm mắt, quay đầu, cau mày và thay đổi biểu cảm không được áp dụng lại; hành động sinh lý bình thường và bất thường diễn xuất được đánh giá theo bối cảnh cụ thể; máy quay cố định không đồng nghĩa với đóng băng hậu cảnh và cho phép chuyển động tự nhiên hợp lý của môi trường (004: người đi bộ và luồng phương tiện bên ngoài cửa sổ là tự nhiên).
+- Kế thừa tài liệu đời sống (module tài liệu đời sống Mục 16): Logic cốt lõi không thay đổi, chỉ có khả năng áp dụng được kế thừa thông qua cơ chế thực thi chung - động lực cảm xúc, cường độ, sự thay đổi sự chú ý và vòng đời cảm xúc được áp dụng cho các cảnh đời; các ràng buộc first-person POV nghiêm ngặt được áp dụng cho chế độ góc nhìn người yêu; tính nhất quán chất da theo thời gian được áp dụng cho tất cả nhân vật; kiểm tra tính đầy đủ của prompt được thực hiện trước khi tạo; Việc nghiệm thu vẫn được thực hiện theo module tài liệu đời sống Mục 12 và hệ thống 100 điểm chân dung không được trộn lẫn.
 
-### V2.4 修改后文件 SHA256 校验
+### File đã sửa đổi V2.4 Xác minh SHA256
 
-- 人像模块 `references/ultra-realistic-portrait.md`：`bf52e954fb322b29076d2e9d9721c132adf0ee926fece34abccdcf36eb52bc30`（V1.5，336 → 407 行）。
-- 生活纪实模块 `references/life-documentary.md`：`896846df6a08bbf2972d15ddb1d169e06c774653a1723a44718b73bf97f2b498`（V1.0 + 第 16 节，195 → 208 行）。
-- 主技能 `SKILL.md`：`ddebfb3e59003c0333e206a90e03870593d8d6d6d8f88f1376e15105e253f09e`（V2.4，294 → 296 行）。
-- 提示词模板 `references/prompt-template.md`：`bd352a0a8352b3c846a478162ca548e50df7dc626add8769b4cfd741fa369194`（116 → 132 行）。
-- 安装说明 `INSTALL-NOTES.md`：`380027d9f88f250f421b045412142e3de387ace2caf18010383854acf104b637`（V2.4，37 → 39 行）。
-- 发布包 发布包 README.md：`6f2d9ad72deaf76a3624b9bedbe333feecc2f032a8f74296d0d94df9ce704c0e`（V2.4 文档更新）。
+- module chân dung `references/ultra-realistic-portrait.md`: `bf52e954fb322b29076d2e9d9721c132adf0ee926fece34abccdcf36eb52bc30` (V1.5, dòng 336 → 407).
+- module tài liệu đời sống `references/life-documentary.md`: `896846df6a08bbf2972d15ddb1d169e06c774653a1723a44718b73bf97f2b498` (V1.0 + mục 16, dòng 195 → 208).
+- Skill chính `SKILL.md`: `ddebfb3e59003c0333e206a90e03870593d8d6d6d8f88f1376e15105e253f09e` (V2.4, dòng 294 → 296).
+- Mẫu prompt `references/prompt-template.md`: `bd352a0a8352b3c846a478162ca548e50df7dc626add8769b4cfd741fa369194` (dòng 116 → 132).
+- Hướng dẫn cài đặt `INSTALL-NOTES.md`: `380027d9f88f250f421b045412142e3de387ace2caf18010383854acf104b637` (V2.4, dòng 37 → 39).
+- Gói phát hành Gói phát hành README.md: `6f2d9ad72deaf76a3624b9bedbe333feecc2f032a8f74296d0d94df9ce704c0e` (cập nhật tài liệu V2.4).
 
-### V2.4 未修改模块 SHA256 校验
+### V2.4 Xác minh SHA256 module chưa sửa đổi
 
-- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与升级前一致，未修改。
-- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与升级前一致，未修改。
+- module phong cảnh `references/cinematic-landscape.md`: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, giống như trước khi nâng cấp, không sửa đổi.
+- module camera movement `references/cinematic-camera-storyboard.md`: `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`, giống như trước khi nâng cấp và chưa được sửa đổi.
 
-### V2.4 已知局限
+### V2.4 Những hạn chế đã biết
 
-- 自然眨眼与持续闭眼控制仍存在不确定性：001 两次约 0.5~1 秒慢眨眼；003B 大笑峰值 4~6 秒双眼完全闭合（与笑声绑定）；004 约 3 秒单帧闭眼（无法区分自然眨眼与较长闭合）。
-- 人体跑步及复杂运动真实性尚未突破（新娘奔跑 EXP-MOTION-001/002：裙长不一致、步态不均、机位漂移）。
-- 情绪动机策略已有初步正向案例（002 眼神先于笑容、003B 大笑弧线、004 克制遗憾），但尚未经过严格对照验证。
-- 肤质时序一致性与严格第一人称视角已有初步修复案例（003B），不保证每次生成成功。
-- 抽帧验收不能代替连续动态及音频验收；004 的动态、呼吸、环境音尚未完成独立验收，003B 的音画同步尚未完成独立验收。
-- 不宣称已经解决底层视频模型能力限制。
+- Còn chưa chắc chắn trong việc kiểm soát chớp mắt tự nhiên và nhắm mắt liên tục: 001 chớp 2 lần chậm khoảng 0,5~1 giây; 003B tiếng cười đỉnh điểm từ 4~6 giây với đôi mắt nhắm hoàn toàn (dễ cười); 004 nhắm mắt một khung trong khoảng 3 giây (không thể phân biệt chớp mắt tự nhiên với chớp mắt lâu hơn).
+- Tính xác thực của bước chạy và các chuyển động phức tạp của con người vẫn chưa được khám phá (Chạy cô dâu EXP-MOTION-001/002: chiều dài váy không nhất quán, dáng đi không đều và lệch vị trí camera).
+- Chiến lược tạo động lực cảm xúc có những trường hợp tích cực sơ bộ (002 mắt trước nụ cười, 003B vòng cung cười, 004 kiềm chế hối tiếc), nhưng chưa được kiểm chứng chặt chẽ.
+- Tính nhất quán chất da theo thời gian và strict first-person POV có trường hợp sửa chữa sơ bộ (003B) và không có gì đảm bảo rằng mọi lần tạo sẽ thành công.
+- Việc nghiệm thu trích xuất frame không thể thay thế Việc nghiệm thu động và âm thanh liên tục; Việc nghiệm thu độc lập về động lực, hơi thở và âm thanh môi trường của 004 vẫn chưa được hoàn thành và Việc nghiệm thu độc lập về đồng bộ hóa nghe nhìn của 003B vẫn chưa được hoàn thành.
+- Không tuyên bố đã giải quyết được các hạn chế về khả năng của mô hình video nền tảng.
 
-### V2.4 待验证事项
+### V2.4 Vấn đề cần xác minh
 
-- V1.5 暂不冻结，等待实战验证：六项能力在日常创作与专业实验中的重复通过率尚未验证；情绪动机策略的严格对照验证尚未执行；三模式对照实验（第 15 节）尚未执行；Luxury Beauty 尚未实测。
-- EXP-EMOTION-001、EXP-EMOTION-002 的动态与音频验收尚未完成用户终验；EXP-EMOTION-003B 的两项待验收问题（大笑峰值闭眼时长、视线方向）尚未给出用户结论。
-- EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005 的用户 verdict 尚未给出，原生音频均待用户终验；EXP-LIFE-006 的音频及连续动态尚未完成独立验收。
-- Natural Skin 已被用户明确否定，不符合其个人审美；此后所有人像与生活纪实创作默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin；Luxury Beauty 尚未实测。
-- 自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决。
+- V1.5 tạm thời không bị đóng băng, chờ xác minh thực chiến: tỷ lệ vượt qua lặp lại của sáu khả năng trong sáng sáng tạo hằng ngày và thí nghiệm chuyên nghiệp vẫn chưa được xác minh; việc xác minh kiểm soát chặt chẽ các chiến lược tạo động lực cảm xúc chưa được thực hiện; thí nghiệm điều khiển ba chế độ (Phần 15) chưa được thực hiện; Luxury Beauty chưa được thử nghiệm.
+- Việc nghiệm thu động và âm thanh của EXP-EMOTION-001 và EXP-EMOTION-002 vẫn chưa được người dùng hoàn thiện; hai vấn đề được chấp nhận đối với EXP-EMOTION-003B (thời gian nhắm mắt ở đỉnh điểm của tiếng cười, hướng nhìn) vẫn chưa được người dùng đưa ra kết luận.
+- Phán quyết của người dùng về EXP-LIFE-003, EXP-LIFE-004 và EXP-LIFE-005 vẫn chưa được đưa ra và âm thanh gốc phải được xác minh lần cuối bởi người dùng; âm thanh và động lực liên tục của EXP-LIFE-006 vẫn chưa được chấp nhận độc lập.
+- Natural Skin đã bị người dùng từ chối rõ ràng và không phù hợp với thẩm mỹ cá nhân của họ; kể từ đó, tất cả các tác phẩm tài liệu về chân dung và cuộc sống đều được đặt mặc định là Clean Skin và việc đề xuất hoạt động hoặc tự động chuyển đổi Natural Skin đều bị cấm; Luxury Beauty chưa được thử nghiệm.
+- Việc nhắm mắt liên tục vẫn có thể xảy ra khi chớp mắt tự nhiên. Điều này được liệt kê như một hạn chế kiểm soát của mô hình hiện tại cần được giải quyết và không thể khẳng định là đã được giải quyết.
 
 ## V2.3 — 2026-12-03
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次为生活纪实模块初步实战验证与正式版升级，仅做版本状态与记录更新，不增加新功能，不修改现有核心创作逻辑，不重新生成视频，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
-- 修改前已完整备份 V2.3-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，142 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V2.3-dev → V2.3；生活纪实模块 Life Documentary Engine V1.0 标记为初步实战验证通过（EXP-LIFE-006，2026-12-03，用户主观评分 95/100），暂不冻结，不宣称全部能力已经稳定；人像模块 Ultra-Realistic Portrait Engine 保持 V1.4，暂不冻结，等待实战验证；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
-- 新增文件：实验记录（未包含在本发布包中）（EXP-LIFE-006 实验记录：方案、逐字提示词、成片规格、八项抽帧验收、用户验收结论、经验沉淀）。
-- 修改文件：`references/life-documentary.md`（文件头状态、第 14 节、新增第 15 节初步实战验证记录）、`SKILL.md`（版本 V2.3、前言、生活纪实模块执行要点第 12 条、模块协作的生活纪实状态更新、版本记录）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.3 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.4）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/prompt-template.md`、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的其他全部实验记录、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
-- 本次为纯文本升级，不得宣称已经提升实际视频生成质量。
+- Đây là module tài liệu đời sống xác minh thực chiến sơ bộ và nâng cấp phiên bản chính thức. Nó chỉ cập nhật trạng thái và bản ghi phiên bản, không thêm chức năng mới, không sửa đổi logic tạo cốt lõi hiện có, không tạo lại video, không tạo hình ảnh, video hoặc nhạc, không tiêu tốn hạn mức tạo, không gọi API bên ngoài và không kích hoạt cảnh báo bảo mật.
+- V2.3-dev đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi khám phá tự động của các skill, 142 file, bao gồm `cases/`, tất cả các file đều nguyên vẹn; thư mục con `backups/` cũ trong thư mục skill chưa được sao lưu nhiều lần) và phiên bản rollback được giữ lại. Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu; file trường hợp chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm được lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V2.3-dev → V2.3; module tài liệu đời sống Life Documentary Engine V1.0 được đánh dấu là đã vượt qua quá trình xác minh thực chiến sơ bộ (EXP-LIFE-006, 2026-12-03, điểm chủ quan của người dùng 95/100), hiện tại nó không bị đóng băng và không khẳng định rằng tất cả các khả năng đều ổn định; module chân dung Ultra-Realistic Portrait Engine vẫn là V1.4, tạm thời không bị đóng băng, chờ xác minh thực chiến; module phong cảnh Cinematic Landscape Engine vẫn là V1.1, vẫn có sẵn theo từng giai đoạn và tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0. Module giám đốc đám cưới đã bị xóa trong phiên bản V2.0, nó không tồn tại trong phiên bản này và không có nội dung để thay đổi.
+- File mới được thêm: Bản ghi thử nghiệm (không có trong gói phát hành này) (Bản ghi thử nghiệm EXP-LIFE-006: kế hoạch, prompt nguyên văn, thông số phim, nghiệm thu frame tám mục, kết luận nghiệm thu của người dùng và tích lũy kinh nghiệm).
+- Các file đã sửa đổi: `references/life-documentary.md` (trạng thái tiêu đề file, Phần 14, bản ghi xác minh thực chiến sơ bộ Phần 15 mới được thêm vào), `SKILL.md` (Phiên bản V2.3, Lời nói đầu, module tài liệu đời sống Điểm thực hiện số 12, cập nhật trạng thái tài liệu đời sống cộng tác module, bản ghi phiên bản), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (tiêu đề và mô tả V2.3).
+- Các file chưa sửa đổi: `references/ultra-realistic-portrait.md` (module chân dung V1.4), `references/cinematic-landscape.md` (module phong cảnh V1.1, đã bị đóng băng), `references/cinematic-camera-storyboard.md` (module camera movement V1.0), `references/prompt-template.md`, `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`, `cases/`, tất cả các bản ghi thử nghiệm khác, tất cả ảnh chụp nhanh phiên bản lịch sử trong `backups/` trong thư mục skill và phiên bản gốc `muse-video-prompt-skill`.
+- Đây là bản nâng cấp chỉ có văn bản và không được phép khẳng định rằng chất lượng tạo video thực tế đã được cải thiện.
 
-### V2.3 核心内容：EXP-LIFE-006 初步实战验证
+### Nội dung cốt lõi của V2.3: EXP-LIFE-006 xác minh thực chiến sơ bộ
 
-- 任务：初恋雨夜，夏日傍晚小雨，24 岁中国女生与男朋友共撑一把伞走在普通街道，女生偶尔转头看向男友、自然开心笑；男友第一人称手机随拍；街边店铺暖光、湿润路面倒映灯光。模式：恋人视角。技术路线：文生视频，一次生成，无自动重试。
-- 成片：media file (not included in this release)，10.00 秒，9:16，720×1280，24fps，7,523,098 字节，MD5 `[hash removed]`；交付文件 `EXP-LIFE-006-First-Love-Rain.mp4`（MD5 一致）。
-- 抽帧验收（0、2、4、6、8、9.5 秒）：初恋情绪、Clean Skin 肤质、转头对视微笑连贯性、第一人称手机摄影真实性、共伞物理合理性、雨滴与湿路面灯光、人物一致性与生活气息共七项通过；原生音频抽帧无法确认，待用户终验。
-- 用户验收结论：**正式确认画面验收通过，综合主观评分 95/100**；用户已独立核对视频规格、MD5 及六个关键抽帧；音频及连续动态尚未完成独立验收。
-- 经验沉淀：恋人视角模式路由正确，POV 强约束（男友不入镜、仅手偶尔入画边缘、伞边在画面上方）全部达成；Clean Skin 与长期偏好一致；中文招牌本次清晰可读，未出现此前实验的乱码问题（单次结果，不得推广为文字能力已改善）；6 秒露齿大笑时眼睛眯起，为自然笑容本身，非持续闭眼缺陷。
+- Nhiệm vụ: Đó là một đêm mưa của mối tình đầu, một cơn mưa nhẹ trong buổi tối mùa hè, một cô gái Trung Quốc 24 tuổi cùng bạn trai đang cùng nhau cầm ô đi trên một con phố bình thường. Cô gái thỉnh thoảng quay lại nhìn bạn trai, tự nhiên mỉm cười vui vẻ; bạn trai first-person quay bằng điện thoại di động; ánh sáng ấm áp của những hàng quán ven đường và ánh đèn phản chiếu trên con đường ướt. Chế độ: Góc nhìn người yêu. Lộ trình kỹ thuật: text-to-video, được tạo một lần, không tự động thử lại.
+- Video thành phẩm: file media (không có trong bản phát hành này), 10,00 giây, 9:16, 720×1280, 24fps, 7.523.098 byte, MD5 `[hash removed]`; file phân phối `EXP-LIFE-006-First-Love-Rain.mp4` (MD5 nhất quán).
+- Nghiệm thu frame (0, 2, 4, 6, 8, 9,5 giây): Tổng cộng bảy hạng mục đã trôi qua: cảm xúc mối tình đầu, Clean Skin chất da, quay đầu và mỉm cười với nhau, first-person tính xác thực của quay bằng điện thoại di động, tính hợp lý vật lý của việc dùng chung ô, hạt mưa và ánh đèn đường ướt, tính nhất quán của các nhân vật và hơi thở của cuộc sống; Không thể xác nhận việc trích xuất frame âm thanh gốc và đang chờ người dùng xác minh lần cuối.
+- Kết luận nghiệm thu của người dùng: **Chính thức xác nhận rằng Việc nghiệm thu màn hình đã được thông qua, với điểm chủ quan toàn diện là 95/100**; người dùng đã kiểm tra độc lập các thông số kỹ thuật của video, MD5 và sáu khung hình chính; âm thanh và động lực liên tục vẫn chưa hoàn thành sự chấp nhận độc lập.
+- Tích lũy kinh nghiệm: Chế độ góc nhìn người yêu được định tuyến chính xác, POV hạn chế mạnh mẽ (bạn trai không vào khung hình, chỉ thỉnh thoảng đưa tay vào mép ảnh và mép ô ở trên cùng của ảnh) đều đạt được; Clean Skin phù hợp với sở thích lâu dài; tiếng Việt lần này ký hiệu có thể đọc được rõ ràng mà không gặp vấn đề bị crop như thử nghiệm trước đó (kết quả duy nhất, không thể khái quát hóa thành khả năng viết được cải thiện); mắt nheo lại khi cười toe toét trong 6 giây, đó là nụ cười tự nhiên chứ không phải khuyết tật nhắm mắt liên tục.
 
-### V2.3 未修改模块 SHA256 校验
+### V2.3 Xác minh module chưa sửa đổi SHA256
 
-- 人像模块 `references/ultra-realistic-portrait.md`：`b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`，与升级前一致，未修改。
-- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与升级前一致，未修改。
-- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与升级前一致，未修改。
+- module chân dung `references/ultra-realistic-portrait.md`: `b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`, giống như trước khi nâng cấp, không sửa đổi.
+- module phong cảnh `references/cinematic-landscape.md`: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, giống như trước khi nâng cấp, không sửa đổi.
+- module camera movement `references/cinematic-camera-storyboard.md`: `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`, giống như trước khi nâng cấp và chưa được sửa đổi.
 
-### V2.3 待验证事项
+### V2.3 Các vấn đề cần xác minh
 
-- V1.0 初步实战验证通过，暂不冻结，不宣称全部能力已经稳定：六大创作模式中仅恋人视角完成一次正式实战，其余五种模式尚未实战验证；多人物场景的一致性与手部接触稳定性尚未验证；蒸汽、食物、水流等物理交互的重复稳定性尚未验证；4:3 画幅的重复支持情况尚未验证（EXP-LIFE-005 单次成功，不得描述为稳定能力）；原生音频的实际生成能力未验证，不得承诺，EXP-LIFE-006 的音频及连续动态尚未完成独立验收；时代一致性的重复通过率尚未验证；中文文字乱码的改善情况尚未验证。
-- EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005 的用户 verdict 尚未给出，原生音频均待用户终验。
-- Natural Skin 已被用户明确否定，不符合其个人审美；此后所有人像与生活纪实创作默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin；Luxury Beauty 尚未实测。
-- 自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决。
+- V1.0 đã vượt qua quá trình xác minh thực chiến sơ bộ và hiện tại không bị đóng băng. Nó không khẳng định rằng tất cả các khả năng đã được ổn định: trong số sáu chế độ sáng tạo, chỉ có góc nhìn người yêu đã hoàn thành một trận chiến thực sự chính thức, và năm chế độ còn lại vẫn chưa được kiểm chứng trong thực chiến; tính nhất quán của các cảnh nhiều nhân vật và độ ổn định của việc tiếp xúc bằng tay vẫn chưa được xác minh; khả năng lặp lại của các tương tác vật lý như hơi nước, thức ăn và dòng nước vẫn chưa được xác minh; hỗ trợ lặp lại của định dạng 4:3 vẫn chưa được xác minh (EXP-LIFE-005 Một thành công duy nhất không được coi là khả năng ổn định); khả năng tạo âm thanh gốc thực tế chưa được xác minh và không thể hứa hẹn được. Âm thanh và động lực liên tục của EXP-LIFE-006 vẫn chưa được chấp nhận độc lập; tỷ lệ vượt qua lặp lại của tính nhất quán thời đại vẫn chưa được xác minh; khả năng cải thiện chữ trong hình bị crop vẫn chưa được xác minh.
+- Phán quyết của người dùng đối với EXP-LIFE-003, EXP-LIFE-004 và EXP-LIFE-005 vẫn chưa được đưa ra và âm thanh gốc phải được người dùng xác minh lần cuối.
+- Natural Skin đã bị người dùng từ chối rõ ràng và không phù hợp với thẩm mỹ cá nhân của họ; kể từ đó, tất cả các tác phẩm tài liệu về chân dung và cuộc sống đều được đặt mặc định là Clean Skin và việc đề xuất hoạt động hoặc tự động chuyển đổi Natural Skin đều bị cấm; Luxury Beauty chưa được thử nghiệm.
+- Việc nhắm mắt liên tục vẫn có thể xảy ra khi chớp mắt tự nhiên. Điều này được liệt kê như một hạn chế kiểm soát của mô hình hiện tại cần được giải quyết và không thể khẳng định là đã được giải quyết.
 
 ## V2.3-dev — 2026-12-03
 
-### 开发性质与范围
+### Tính chất và phạm vi phát triển
 
-- 本次为新增第四个专业模块的纯文本开发，仅新增生活纪实模块及必要的注册与引用更新，未新增功能、脚本或依赖，未修改人像模块、风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
-- 修改前已完整备份 V2.2，备份路径：（local backup, not included in this release）（技能自动发现范围之外，141 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V2.2 → V2.3-dev；新增 Life Documentary Engine V1.0（生活纪实大师）；人像模块 Ultra-Realistic Portrait Engine 保持 V1.4，暂不冻结，等待实战验证；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
-- 新增文件：`references/life-documentary.md`（Life Documentary Engine V1.0，14 节，25,124 字节）。
-- 修改文件：`SKILL.md`（版本 V2.3-dev、前言、description、生活纪实快捷口令、生活纪实模块、模块协作、Workflow 第 2、5、6 条、Output Contract、Operating Rules 第 9 条、兼容性提醒、版本记录）、`references/prompt-template.md`（新增生活纪实提示词 V1.0 一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.3-dev 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.4）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
-- 本次为纯文本开发，不得宣称已经提升实际视频生成质量。
+- Đây là sự phát triển văn bản thuần túy của module chuyên nghiệp thứ tư. Chỉ có module tài liệu đời sống và các bản cập nhật tham chiếu và đăng ký cần thiết mới được thêm vào. Không có chức năng, tập lệnh hoặc phần phụ thuộc mới nào được thêm vào. Các file lõi của module chân dung, module phong cảnh và module camera movement chưa được sửa đổi. `muse-video-prompt-skill` ban đầu chưa được sửa đổi. Kết quả thử nghiệm được lưu trữ chưa được sửa đổi. Không có hình ảnh, video hoặc âm nhạc đã được tạo ra. Không có hạn mức lần tạo đã được sử dụng. Không có API bên ngoài nào được gọi. Không có cảnh báo bảo mật nào được kích hoạt.
+- V2.2 đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi khám phá skill tự động, 141 file, bao gồm `cases/`, tất cả các file đều nguyên vẹn; thư mục con `backups/` cũ trong thư mục skill chưa được sao lưu nhiều lần) và phiên bản rollback được giữ lại. Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu; file trường hợp chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm được lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V2.2 → V2.3-dev; thêm Life Documentary Engine V1.0 (Bậc thầy tài liệu đời sống); module chân dung Ultra-Realistic Portrait Engine vẫn là V1.4, chưa bị đóng băng tạm thời, chờ xác minh thực chiến; module phong cảnh Cinematic Landscape Engine vẫn là V1.1, vẫn có sẵn theo từng giai đoạn, tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0. Module giám đốc đám cưới đã bị xóa trong phiên bản V2.0, nó không tồn tại trong phiên bản này và không có nội dung để thay đổi.
+- File mới: `references/life-documentary.md` (Life Documentary Engine V1.0, 14 phần, 25.124 byte).
+- Các file đã sửa đổi: `SKILL.md` (phiên bản V2.3-dev, lời nói đầu, mô tả, câu lệnh nhanh tài liệu đời sống, module tài liệu đời sống, cộng tác module, Mục workflow 2, 5, 6, Output Contract, Operating Rules Điều 9, prompt tương thích, bản ghi phiên bản), `references/prompt-template.md` (đã thêm phần mới của prompt tài liệu đời sống V1.0), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (tiêu đề và mô tả V2.3-dev).
+- Các file chưa sửa đổi: `references/ultra-realistic-portrait.md` (module chân dung V1.4), `references/cinematic-landscape.md` (module phong cảnh V1.1, đã bị đóng băng), `references/cinematic-camera-storyboard.md` (module camera movement V1.0), `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`, `cases/`, tất cả các bản ghi thử nghiệm trong `backups/`, tất cả ảnh chụp nhanh phiên bản lịch sử trong thư mục skill và phiên bản gốc `muse-video-prompt-skill`.
+- Đây là sự phát triển văn bản thuần túy và không được phép khẳng định rằng chất lượng tạo video thực tế đã được cải thiện.
 
-### V2.3-dev 核心规则
+### Quy tắc cốt lõi của V2.3-dev
 
-1. 六大创作模式（模块第 2 节）：恋人视角、人间烟火、家庭温情、时代记忆、日常 Vlog、人物故事；按用户主要创作目标六选一，短视频优先采用一个核心生活事件，避免堆叠复杂动作。
-2. Life Decision Engine（模块第 3 节，7 步）：主要人物、核心行为、环境背景、情感目标、事件因果关系、技术路线、摄影方式与画幅；日常默认参数自动补充（10 秒、9:16、所有人物 Clean Skin、自然真实光线、环境原声、无背景音乐），只问实质影响结果且无法合理推断的重要信息。
-3. 自然行为与物理交互（模块第 4 节）：继承人像大师 V1.4 Level 2 Natural Performance，不重复建设；重点关注人物步态、多人互动、手部接触、人与物体关系、食物、蒸汽、水流；表演与运镜独立决策。
-4. 环境真实性（模块第 5 节）：区分历史事实、合理推断和艺术化重建；未经核实，不声称精确还原真实历史；时代场景须做时代一致性检查。
-5. 纪实摄影（模块第 6 节）：继承运镜大师 V1.0，支持手机随拍、第一人称视角、家庭录像、观察式纪录片；固定机位、自然手持、跟拍、观察式摇摄按创作目标选择；允许合理的曝光变化、轻微手持晃动和非完美构图，但不主动制造严重画质缺陷。
-6. 年代影像（模块第 7 节）：区分模拟磁带录像、数字录像、电影胶片和现代手机摄影；1990 年代家庭录像可优先采用 4:3 及适度模拟录像质感；不得默认所有怀旧场景都使用泛黄、划痕、胶片颗粒或低画质。
-7. 环境原声（模块第 8 节）：默认不添加背景音乐，用户明确要求除外；模型音频能力未经验证时，必须说明，不得承诺一定生成。
-8. 专属肤质审美（模块第 9 节）：所有人物统一默认 Clean Skin；禁止主动推荐或自动切换 Natural Skin，除非用户明确要求；保留符合年龄的自然面部特征，不将中老年人物不合理地年轻化；真实人物参考图遵守身份保护规则。
-9. 提示词效率（模块第 10 节）：优先使用正向、自然、具体的导演语言；仅保留与当前场景直接相关的限制词，不将全部模块规则机械堆入每次生成提示词；普通创作任务输出简洁方案即可，不强制复杂报告。
-10. 实验经验沉淀（模块第 11 节）：恋人视角街头随拍、EXP-LIFE-003 早餐铺、EXP-LIFE-004 父女散步、EXP-LIFE-005 1998 年童年记忆，区分实际核验、主观评价和未验证事项；记录 Natural Skin 不符合用户审美的结果、重复文件交付问题、中文文字生成局限、年龄偏差、物理交互风险及 4:3 画幅成功案例；不将单次成功描述为稳定能力。
-11. 质量验收与安全（模块第 12 节）：继承生成授权、成本控制及失败停止机制；未经用户确认不得生成视频；不得自动重试；同一问题连续两次失败后重新评估路线；保留原始素材；实验视频采用唯一编号及场景名称命名，交付前核实实际文件内容；区分抽帧验收、连续动态验收和音频验收。
-12. 模块调用关系（模块第 13 节）：生活纪实为主模块时，人像模块（表演与肤质）、运镜模块（纪实摄影与运镜）、风景模块（环境表现）为辅助；验收体系不混用，生活纪实按模块第 12 节执行，不使用 100 分体系。
+1. Sáu chế độ sáng tạo chính (Phần 2 của module): góc nhìn người yêu, hơi thở đời thường, hơi ấm gia đình, ký ức về thời đại, Vlog hàng ngày và câu chuyện nhân vật; chọn một trong sáu mục tiêu dựa trên mục tiêu sáng tạo chính của người dùng và ưu tiên cho một sự kiện cốt lõi trong cuộc sống trong video ngắn để tránh xếp chồng các hành động phức tạp.
+2. Life Decision Engine (Phần 3, Bước 7): Nhân vật chính, hành vi cốt lõi, bối cảnh môi trường, mục tiêu cảm xúc, quan hệ nhân quả sự kiện, lộ trình kỹ thuật, phương thức quay và khung hình; các thông số mặc định hàng ngày được tự động bổ sung (10 giây, 9:16, tất cả nhân vật Clean Skin, ánh sáng tự nhiên chân thực, âm thanh nguyên bản của môi trường, không có nhạc nền) và chỉ những thông tin quan trọng ảnh hưởng đáng kể đến kết quả và không thể suy ra một cách hợp lý mới được yêu cầu.
+3. Hành vi tự nhiên và tương tác vật lý (module phần 4): Hình ảnh kế tiếp Master V1.4 Level 2 Natural Performance, không lặp lại cấu trúc; tập trung vào dáng đi của nhân vật, sự tương tác giữa nhiều người, tiếp xúc bằng tay, mối quan hệ giữa người và đồ vật, thức ăn, hơi nước, dòng nước; diễn xuất ra quyết định độc lập với máy quay.
+4. Tính xác thực về môi trường (Module 5): Phân biệt giữa các sự kiện lịch sử, suy luận hợp lý và sự tái tạo mang tính nghệ thuật; không có xác minh, nó không yêu cầu khôi phục chính xác lịch sử thực sự; cảnh thời đại phải được kiểm tra tính nhất quán của thời đại.
+5. Quay tài liệu (Phần 6): Kế thừa từ Bậc thầy camera movement V1.0, nó hỗ trợ quay phim bằng điện thoại di động, first-person POV, video gia đình và phim tài liệu quan sát; máy quay cố định, handheld tự nhiên, tracking shot và lia máy quan sát được chọn theo mục tiêu sáng tạo; Cho phép thay đổi độ phơi sáng hợp lý, rung tay nhẹ và bố cục không hoàn hảo nhưng không tạo ra lỗi nghiêm trọng nào về chất lượng hình ảnh.
+6. Hình ảnh thời đại (Phần 7): Phân biệt giữa video băng analog, video kỹ thuật số, phim nhựa và quay bằng điện thoại di động hiện đại; Video gia đình những năm 1990 có thể ưu tiên chất lượng video analog 4:3 và vừa phải; không mặc định ố vàng, trầy xước, film grain hoặc chất lượng hình ảnh thấp cho tất cả các cảnh hoài cổ.
+7. Âm thanh gốc môi trường (Phần 8 của module): Nhạc nền không được thêm vào theo mặc định, trừ khi người dùng yêu cầu rõ ràng; khi khả năng âm thanh của mô hình chưa được xác minh thì phải nêu rõ và không được hứa sẽ tạo ra.
+8. Tính thẩm mỹ độc quyền của chất da (Phần module 9): Tất cả nhân vật mặc định là Clean Skin; đề xuất hoạt động hoặc tự động chuyển đổi Natural Skin đều bị cấm trừ khi người dùng yêu cầu rõ ràng; các nét mặt tự nhiên phù hợp với độ tuổi được giữ lại, các nhân vật trung niên và cao tuổi không trẻ hơn một cách vô lý; ảnh tham khảo của nhân vật thật tuân thủ các quy tắc bảo vệ danh tính.
+9. Hiệu quả của prompt (Phần 10 của module): Ưu tiên sử dụng ngôn ngữ đạo diễn tích cực, tự nhiên và cụ thể; chỉ giữ lại các từ hạn chế liên quan trực tiếp đến cảnh hiện tại và không dồn tất cả các quy tắc module vào việc tạo ra các prompt một cách máy móc mỗi lần; đối với các nhiệm vụ sáng tạo thông thường, chỉ cần đưa ra một kế hoạch ngắn gọn là đủ và không cần phải có các báo cáo phức tạp.
+10. Kết tủa trải nghiệm thử nghiệm (Phần 11 của module): quay đường phố từ góc nhìn người yêu, cửa hàng ăn sáng EXP-LIFE-003, chuyến đi dạo của cha con EXP-LIFE-004, ký ức tuổi thơ EXP-LIFE-005 năm 1998, phân biệt giữa xác minh thực chiến, đánh giá chủ quan và các vấn đề chưa được xác minh; ghi lại kết quả Natural Skin không đáp ứng tính thẩm mỹ của người dùng, vấn đề phân phối file trùng lặp, giới hạn tạo văn bản tiếng Việt, sai lệch độ tuổi, rủi ro tương tác vật lý và câu chuyện thành công về tỷ lệ 4:3; không mô tả một thành công nào là khả năng ổn định.
+11. Chấp nhận và bảo mật chất lượng (Module Phần 12): Kế thừa cơ chế ủy quyền tạo video, kiểm soát chi phí và dừng sự cố; không có video nào được tạo ra mà không có sự xác nhận của người dùng; không tự động thử lại; đánh giá lại lộ trình sau hai lần thất bại liên tiếp vì cùng một vấn đề; giữ lại vật liệu ban đầu; video thử nghiệm được đặt tên bằng số và tên cảnh duy nhất, đồng thời nội dung file thực tế được xác minh trước khi bàn giao; phân biệt giữa nghiệm thu frame, nghiệm thu chuyển động liên tục và nghiệm thu âm thanh.
+12. Mối quan hệ gọi module (module phần 13): Khi tài liệu đời sống là module chính, module chân dung (diễn xuất và chất da), module camera movement (quay tài liệu và camera movement), module phong cảnh (hiệu năng môi trường) là phụ trợ; hệ thống nghiệm thu không bị trộn lẫn và tài liệu đời sống được triển khai theo module phần 12 và không sử dụng hệ thống 100 điểm.
 
-### V2.3-dev 未修改模块 SHA256 校验
+### Xác minh SHA256 module V2.3-dev chưa sửa đổi
 
-- 人像模块 `references/ultra-realistic-portrait.md`：`b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`，与开发前一致，未修改。
-- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与开发前一致，未修改。
-- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与开发前一致，未修改。
+- module chân dung `references/ultra-realistic-portrait.md`: `b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`, phù hợp với trước khi phát triển, chưa sửa đổi.
+- module phong cảnh `references/cinematic-landscape.md`: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, phù hợp với trước khi phát triển, không sửa đổi.
+- module camera movement `references/cinematic-camera-storyboard.md`: `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`, phù hợp với trước khi phát triển, không sửa đổi.
 
-### V2.3-dev 纯文本调用测试结果（仅验证模式选择逻辑，不代表实际视频质量已验证）
+### Kết quả kiểm tra cuộc gọi văn bản đơn giản V2.3-dev (chỉ xác minh logic lựa chọn chế độ, không có nghĩa là chất lượng video thực tế đã được xác minh)
 
-- A. 恋人视角：男友第一人称手机记录女友在街头回头笑 → 恋人视角模式。第一人称手机 POV、手持跟拍；表演继承人像大师 V1.4 Level 2 Natural Performance；所有人物 Clean Skin；生活真实感优先，无参考图时一致性仅限单条内。
-- B. 人间烟火：清晨菜市场，摊主称菜、顾客挑菜、讨价还价 → 人间烟火模式。单一核心生活事件（买菜）；手机随拍、近距离手持；环境细节（摊位、蔬菜、秤、现金交易）按地域与年代补充；食物与手部接触重点验收。
-- C. 家庭温情：祖孙二人在厨房包饺子，奶奶手把手教孙女捏褶子 → 家庭温情模式。多人互动、手部接触（捏褶子）重点验收；保留祖孙各自的年龄特征，奶奶不年轻化；所有人物 Clean Skin；环境原声（擀面声、交谈声），无背景音乐。
-- D. 时代记忆：1980 年代弄堂里孩子们跳皮筋，晾晒衣物、搪瓷脸盆、自行车 → 时代记忆模式。年代影像：1980 年代家庭录像可优先 4:3 及适度模拟录像质感；时代一致性检查（无智能手机、现代汽车、共享单车、LED 屏）；历史事实与合理推断、艺术化重建须区分，未经核实不声称精确还原。
-- E. 日常 Vlog：周末公园散步，妈妈随手记录孩子追蝴蝶 → 日常 Vlog 模式。手机随拍、轻微手持晃动、随意构图、自然曝光；核心事件单一（追蝴蝶）；无背景音乐；不堆叠复杂动作。
-- F. 人物故事：快递员清晨在站点分拣包裹，汗水、传送带、扫码枪 → 人物故事模式。职业行为纪实叙事；核心事件单一（分拣）；观察式纪录片、跟拍；职业动作真实性与事件因果须清晰；环境原声（传送带、扫码声、交谈声）。
-- 结论：六个场景均能根据创作意图选择适当的模式，继承关系正确（表演继承人像 V1.4、摄影继承运镜 V1.0），未机械堆叠全部模块规则。以上为纯文本验证，不得描述为实际视频质量已经得到验证。
+- A. Góc nhìn người yêu: Điện thoại của bạn trai first-person ghi lại cảnh bạn gái nhìn lại và cười trên đường phố → Chế độ góc nhìn người yêu. first-person Điện thoại di động POV, handheld tracking shot; diễn xuất kế thừa từ Bậc thầy chân dung V1.4 Level 2 Natural Performance; Tất cả nhân vật Clean Skin; Ưu tiên cho tính hiện thực của cuộc sống. Nếu không có ảnh tham khảo, tính nhất quán sẽ bị giới hạn trong một clip duy nhất.
+- B. Pháo hoa thế giới: Chợ rau sáng sớm, chủ sạp cân món ăn, khách hàng chọn món và mặc cả giá → Pháo hoa thế giới. Sự kiện cuộc sống cốt lõi duy nhất (mua sắm tạp hóa); chụp và cầm tay bằng điện thoại di động ở cự ly gần; chi tiết về môi trường (quầy hàng, rau củ, cân, giao dịch bằng tiền mặt) được bổ sung theo khu vực và độ tuổi; thức ăn và tập trung tiếp xúc bằng tay.
+- C. Ấm áp gia đình: Ông nội và cháu trai đang làm bánh bao trong bếp, bà ngoại dạy cháu gái cách làm bánh bao → Chế độ ấm áp gia đình. Tập trung vào sự tương tác giữa nhiều người và tiếp xúc bằng tay (nhào nếp gấp); giữ được đặc điểm tuổi tác của ông bà và cháu, bà sẽ không trẻ hơn; tất cả nhân vật Clean Skin; âm thanh môi trường nguyên bản (âm thanh lăn bột, tiếng trò chuyện), không có nhạc nền.
+- D. Ký ức thời đại: Những năm 1980, trẻ con trong ngõ nhảy múa dây cao su, phơi quần áo, chậu tráng men, xe đạp → Chế độ ký ức thời đại. Hình ảnh thời đại: Video gia đình từ những năm 1980 có thể được ưu tiên ở tỷ lệ 4:3 và chất liệu video analog ở mức vừa phải; kiểm tra tính nhất quán thời đại (không có điện thoại thông minh, ô tô hiện đại, xe đạp dùng chung, màn hình LED); sự kiện lịch sử phải được phân biệt với những suy luận hợp lý và sự tái tạo mang tính nghệ thuật. Việc khôi phục chính xác không được yêu cầu nếu không có xác minh.
+- E. Hàng ngày Vlog: Cuối tuần đi dạo công viên, mẹ tình cờ ghi lại hình ảnh con mình đuổi bắt bướm → Chế độ Hàng ngày Vlog. Chụp ngẫu nhiên bằng điện thoại di động, rung tay nhẹ, bố cục ngẫu nhiên, phơi sáng tự nhiên; sự kiện cốt lõi duy nhất (đuổi bướm); không có nhạc nền; không xếp chồng các hành động phức tạp.
+- F. Câu chuyện nhân vật: Nhân viên chuyển phát nhanh sắp xếp các gói hàng tại địa điểm vào sáng sớm, đổ mồ hôi, băng chuyền và súng quét mã → Chế độ câu chuyện nhân vật. Tường thuật tài liệu về hành vi chuyên nghiệp; sự kiện lõi đơn (sắp xếp); phim tài liệu quan sát, tracking shot; tính xác thực của hành động nghề nghiệp và nguyên nhân, kết quả của sự việc phải rõ ràng; âm thanh môi trường nguyên bản (âm thanh băng tải, âm thanh quét mã, âm thanh hội thoại).
+- Kết luận: Tất cả sáu cảnh có thể chọn chế độ thích hợp theo ý định sáng tạo, mối quan hệ kế thừa là chính xác (diễn xuất Chân dung kế thừa V1.4, Kế thừa nhiếp ảnh Mirror Movement V1.0) và tất cả các quy tắc module không được xếp chồng lên nhau một cách máy móc. Ở trên chỉ là xác minh bằng văn bản và không được mô tả là cho biết chất lượng video thực tế đã được xác minh.
 
-### V2.3-dev 待验证事项
+### Vấn đề V2.3-dev cần được xác minh
 
-- V1.0 暂不冻结，等待实战验证：六大创作模式在本模块下的实际生成效果尚未验证；多人物场景的一致性与手部接触稳定性尚未验证；蒸汽、食物、水流等物理交互的重复稳定性尚未验证；4:3 画幅的重复支持情况尚未验证（EXP-LIFE-005 单次成功，不得描述为稳定能力）；原生音频的实际生成能力未验证，不得承诺；时代一致性的重复通过率尚未验证；中文文字乱码的改善情况尚未验证。
-- 四项前置实验（恋人视角街头随拍、EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005）均在模块开发前以人像大师 V1.4 执行，是经验来源，不是本模块自身的正式验证；三项实验（EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005）的用户 verdict 尚未给出，原生音频均待用户终验。
-- Natural Skin 已被用户明确否定，不符合其个人审美；此后所有人像与生活纪实创作默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin；Luxury Beauty 尚未实测。
-- 自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决。
+- V1.0 chưa bị đóng băng, đang chờ xác minh thực chiến: hiệu ứng tạo thực tế của sáu chế độ sáng tạo trong module này chưa được xác minh; tính nhất quán của các cảnh nhiều nhân vật và độ ổn định của việc tiếp xúc bằng tay vẫn chưa được xác minh; khả năng lặp lại của các tương tác vật lý như hơi nước, thức ăn và dòng nước vẫn chưa được xác minh; hỗ trợ lặp lại định dạng 4:3 vẫn chưa được xác minh (EXP-LIFE-005 Một thành công duy nhất không được coi là khả năng ổn định); khả năng tạo âm thanh gốc thực tế chưa được xác minh và không thể hứa hẹn; tỷ lệ vượt qua lặp lại của tính nhất quán thời đại chưa được xác minh; khả năng cải thiện chữ trong hình bị crop vẫn chưa được xác minh.
+- Bốn thử nghiệm trước (Quay đường phố từ góc nhìn người yêu, EXP-LIFE-003, EXP-LIFE-004, EXP-LIFE-005) đều được thực hiện bằng Bậc thầy chân dung V1.4 trước khi phát triển module. Chúng là nguồn kinh nghiệm chứ không phải là sự xác minh chính thức của module; phán quyết của người dùng về ba thử nghiệm (EXP-LIFE-003, EXP-LIFE-004, EXP-LIFE-005) Nó vẫn chưa được đưa ra và âm thanh gốc phải được người dùng xác minh lần cuối.
+- Natural Skin đã bị người dùng từ chối rõ ràng và không phù hợp với thẩm mỹ cá nhân của họ; kể từ đó, tất cả các tác phẩm tài liệu về chân dung và cuộc sống đều được đặt mặc định là Clean Skin và việc đề xuất hoạt động hoặc tự động chuyển đổi Natural Skin đều bị cấm; Luxury Beauty chưa được thử nghiệm.
+- Việc nhắm mắt liên tục vẫn có thể xảy ra khi chớp mắt tự nhiên. Điều này được liệt kê như một hạn chế kiểm soát của mô hình hiện tại cần được giải quyết và không thể khẳng định là đã được giải quyết.
 
 ## V2.2 — 2026-12-03
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次为人像引擎专项升级，仅修改本次升级涉及的纯文本内容，未新增模块、功能、脚本或依赖，未修改风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
-- 修改前已完整备份 V2.1，备份路径：（local backup, not included in this release）（技能自动发现范围之外，131 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V2.1 → V2.2；人像模块 Ultra-Realistic Portrait Engine V1.3 Efficiency Edition → V1.4 Natural Performance Edition（用户明确授权解除 V1.3 阶段性冻结后实施，见模块第 20 节）；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。
-- 修改文件：`references/ultra-realistic-portrait.md`（文件头版本、第 8 节表演机制重构、新增第 8.2 节表演提示词设计、新增第 20 节升级记录）、`SKILL.md`（版本 V2.2、前言、人像快捷口令默认等级、人像模块执行要点第 5 条、模块协作、Operating Rules 第 12 条、版本记录）、`references/prompt-template.md`（新增人像表演提示词 V1.4 一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.2 说明）。
-- 未修改文件：`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
-- 本次为纯文本升级，不得宣称已经提升实际视频生成质量。
+- Đây là bản nâng cấp đặc biệt của engine chân dung. Chỉ nội dung văn bản đơn giản liên quan đến bản nâng cấp này mới được sửa đổi. Không có module, chức năng, tập lệnh hoặc phần phụ thuộc mới nào được thêm vào. File lõi module phong cảnh và module camera movement chưa được sửa đổi. Phiên bản gốc `muse-video-prompt-skill` chưa được sửa đổi. Các kết quả thử nghiệm được lưu trữ chưa được sửa đổi. Không có hình ảnh, video hoặc âm nhạc đã được tạo ra. Hạn mức tạo video chưa được sử dụng. Không có API bên ngoài nào được gọi. Không có cảnh báo bảo mật nào được kích hoạt.
+- V2.1 đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi khám phá skill tự động, 131 file, bao gồm `cases/`, tất cả các file đều nguyên vẹn; thư mục con `backups/` cũ trong thư mục skill chưa được sao lưu nhiều lần) và phiên bản rollback được giữ lại. Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu; file trường hợp chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm được lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V2.1 → V2.2; module chân dung Ultra-Realistic Portrait Engine V1.3 Efficiency Edition → V1.4 Natural Performance Edition (được triển khai sau khi người dùng ủy quyền rõ ràng việc dỡ bỏ trạng thái đóng băng theo giai đoạn V1.3, xem phần module 20); module phong cảnh Cinematic Landscape Engine vẫn là V1.1, vẫn có sẵn theo từng giai đoạn và tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0. Module giám đốc đám cưới đã bị xóa trong phiên bản V2.0, nó không tồn tại trong phiên bản này và không có nội dung để thay đổi.
+- Các file đã sửa đổi: `references/ultra-realistic-portrait.md` (phiên bản tiêu đề file, tái tạo cơ chế phần 8 diễn xuất, thiết kế prompt phần 8.2 diễn xuất mới, bản ghi nâng cấp phần 20 mới), `SKILL.md` (phiên bản V2.2, lời nói đầu, cấp độ mặc định của câu lệnh nhanh chân dung, module chân dung điểm triển khai 5, cộng tác module, Operating Rules Phần 12 Bài viết, bản ghi phiên bản), `references/prompt-template.md` (Đã thêm phần chân dung diễn xuất prompt từ V1.4), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (tiêu đề và mô tả V2.2).
+- Các file chưa sửa đổi: `references/cinematic-landscape.md` (Module cảnh quan V1.1, bị đóng băng), `references/cinematic-camera-storyboard.md` (Module camera movement V1.0), tất cả các bản ghi thử nghiệm trong `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`, `cases/`, tất cả ảnh chụp nhanh phiên bản lịch sử trong `backups/` trong thư mục skill và phiên bản gốc `muse-video-prompt-skill`.
+- Đây là bản nâng cấp chỉ có văn bản và không được phép khẳng định rằng chất lượng tạo video thực tế đã được cải thiện.
 
-### V2.2 核心规则变化
+### Thay đổi quy tắc cốt lõi của V2.2
 
-1. 表演机制重构（模块第 8 节）：原“最小动作原则”不再作为普通人像的默认规则。Level 1 — Strict Control：静态感肖像、精准身份控制、低动态场景，允许自然眨眼、呼吸及必要的生理性微动作；Level 2 — Natural Performance：普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式，允许自然微笑、适度露齿、灵动眼神、自然眨眼、连贯微表情、轻微头部姿态变化、自然嘴部运动及身体律动，不强制执行所有动作；Level 3 — Cinematic Performance：电影叙事、音乐 MV、情绪变化、复杂人物表演。三级模式代表表演复杂度与生成风险，不代表画质或真实度等级；用户明确要求的动作优先，不得以降低风险为由擅自取消；人物表演与摄影机运动独立决策，固定机位不再是所有人像任务的默认要求。
-2. 表演提示词设计（模块第 8.2 节，新增）：优先使用正向、整体性的电影导演语言；推荐表演语言见模块第 8.2 节；不再将 `No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change` 作为普通人像的默认限制词，仅在用户明确要求或具体镜头确实需要时使用；避免重复、矛盾、过度细化的限制词；不通过强烈、含义模糊的情绪词诱发与场景不符的哭泣、痛苦或夸张表情。
-3. 保留的核心优势：Clean Skin 肤质体系、真实人物身份特征保护、极致超写实摄影标准、电影级光影与构图、人物一致性管理、文生与图生技术路线决策、用户生成授权、原始素材保护、禁止自动重试、成本控制与效率优先原则，均未修改。
-4. 日常工作流程：自主补充专业细节；只问实质影响结果且无法合理推断的信息；优先输出简洁方案与可执行提示词，不默认输出冗长实验报告；生成后以实际视觉效果为核心简洁评价；同一问题连续两次优化未解决时停止重复生成、重新评估创作策略（SKILL.md Operating Rules 第 12 条已同步扩展至日常优化）。
-5. 旧规则冲突检查：原第 8 节默认闭唇微笑、禁止露齿/张嘴/转头作为默认要求的内容已重构，仅 Level 1 保留严格控制；`references/prompt-template.md` 经检查无与新版表演机制冲突的限制词条目，仅新增 V1.4 表演提示词一节。
+1. diễn xuất Tái tạo cơ chế (module phần 8): "Nguyên tắc chuyển động tối thiểu" ban đầu không còn là quy tắc mặc định cho các chân dung thông thường. Level 1 — Strict Control: Chân dung tĩnh, kiểm soát nhận dạng chính xác, cảnh có ít chuyển động, cho phép chớp mắt, thở tự nhiên và các chuyển động sinh lý vi mô cần thiết; Level 2 — Natural Performance: Chế độ ưu tiên chụp chân dung thông thường, tình yêu tuổi trẻ, chân dung phong cách sống, chân dung đám cưới, cận cảnh nhân vật trong đám cưới, cho phép mỉm cười tự nhiên, lộ răng vừa phải, mắt thông minh, chớp mắt tự nhiên, biểu cảm vi mô mạch lạc, thay đổi tư thế đầu nhẹ, cử động miệng và nhịp điệu cơ thể tự nhiên, mọi hành động đều không bắt buộc; Level 3 — Cinematic Performance: Tường thuật phim, MV ca nhạc, những thay đổi về cảm xúc, nhân vật có diễn xuất phức tạp. Chế độ cấp ba đại diện cho độ phức tạp diễn xuất và tạo ra rủi ro, nhưng không thể hiện mức độ chất lượng hình ảnh hoặc độ chân thực; các hành động do người dùng yêu cầu rõ ràng sẽ được ưu tiên và không được hủy khi chưa được phép với lý do giảm thiểu rủi ro; diễn xuất nhân vật và camera movement được quyết định độc lập, máy quay cố định và không còn là yêu cầu mặc định cho tất cả các tác vụ chân dung.
+2. diễn xuất Thiết kế prompt (module phần 8.2, mới): Ưu tiên sử dụng ngôn ngữ đạo diễn phim tích cực và toàn diện; đề xuất ngôn ngữ diễn xuất xem phần module 8.2; không còn sử dụng `No teeth showing`, `No mouth opening`, `No smile change`, `No head turn`, `No facial expression change` Là từ hạn chế mặc định cho ảnh chân dung thông thường, nó chỉ được sử dụng khi người dùng yêu cầu rõ ràng hoặc khi cảnh quay cụ thể thực sự yêu cầu; tránh những từ hạn chế lặp đi lặp lại, mâu thuẫn và quá chi tiết; không dùng từ ngữ mạnh mẽ, mơ hồ để gợi cảm xúc khóc, đau đớn hoặc biểu cảm cường điệu không phù hợp với bối cảnh.
+3. Các ưu điểm cốt lõi được giữ lại: hệ thống Clean Skin chất da, bảo vệ danh tính nhân vật thực, tiêu chuẩn quay siêu thực tối ưu, bố cục và ánh sáng ở chuẩn điện ảnh, quản lý tính nhất quán nhân vật, quyết định lộ trình kỹ thuật text-to-video và image-to-video, ủy quyền do người dùng tạo, bảo vệ tài liệu gốc, cấm tự động thử lại, kiểm soát chi phí và nguyên tắc ưu tiên hiệu quả, tất cả đều chưa được sửa đổi.
+4. Luồng công việc hàng ngày: Bổ sung các chi tiết nghiệp vụ một cách độc lập; chỉ yêu cầu thông tin thực sự ảnh hưởng đến kết quả và không thể suy luận một cách hợp lý; ưu tiên xuất ra các giải pháp ngắn gọn và prompt thực thi, đồng thời không xuất ra các báo cáo thử nghiệm dài dòng theo mặc định; đưa ra những đánh giá ngắn gọn dựa trên hiệu ứng hình ảnh thực tế sau mỗi lần tạo; dừng việc tạo lặp lại và đánh giá lại chiến lược sáng tạo khi cùng một vấn đề không được giải quyết bằng hai lần tối ưu hóa liên tiếp (SKILL.md Operating Rules Điều 12 đã được mở rộng đồng thời sang tối ưu hóa hàng ngày).
+5. Kiểm tra xung đột quy tắc cũ: Phần 8 ban đầu, mặc định là cười mím môi và cấm lộ răng/mở/xoay đầu như yêu cầu mặc định, đã được xây dựng lại và chỉ có Level 1 giữ lại sự kiểm soát chặt chẽ; `references/prompt-template.md` Sau khi kiểm tra, không có mục từ hạn chế nào xung đột với phiên bản mới của cơ chế diễn xuất và chỉ thêm một phần mới của prompt V1.4 diễn xuất.
 
-### V2.2 未修改模块 SHA256 校验
+### V2.2 Xác minh module chưa sửa đổi SHA256
 
-- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与升级前一致，未修改。
-- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与升级前一致，未修改。
-- 人像模块 `references/ultra-realistic-portrait.md`：升级前 `24c9ac4310e56fb6d19c04b2e9fd5339bfcae61e7f125ceab9284f9ca939b207`，本次按授权修改，升级后 `b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4`。
+- module phong cảnh `references/cinematic-landscape.md`: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, giống như trước khi nâng cấp, không sửa đổi.
+- module camera movement `references/cinematic-camera-storyboard.md`: `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`, giống như trước khi nâng cấp và chưa được sửa đổi.
+- module chân dung `references/ultra-realistic-portrait.md`: `24c9ac4310e56fb6d19c04b2e9fd5339bfcae61e7f125ceab9284f9ca939b207` trước khi nâng cấp, sửa đổi theo ủy quyền lần này, `b54dc939db176b47317aa05b56e9f2230ce04814433a936f06b6d973f4814cb4` sau khi nâng cấp.
 
-### V2.2 纯文本测试结果（仅验证模式选择逻辑，不代表实际视频质量已验证）
+### Kết quả kiểm tra văn bản thuần túy V2.2 (chỉ xác minh logic lựa chọn chế độ, không có nghĩa là chất lượng video thực tế đã được xác minh)
 
-- A. 安静凝视镜头的人像特写 → Level 1 Strict Control。静态感肖像、精准身份控制场景；固定机位，自然眨眼与呼吸，表情姿态保持不变。
-- B. 海边自然微笑的青春女生 → Level 2 Natural Performance。青春爱情、生活化人像的优先模式；自然微笑、适度露齿、灵动眼神、轻微头部姿态变化，按场景自主选择合理表演，不强制执行全部动作。
-- C. 婚礼上幸福微笑、自然流露情绪的新郎 → Level 2 Natural Performance。婚礼人物特写的优先模式；自然微笑、连贯微表情、自然嘴部运动与身体律动，情绪自然流露。说明：婚礼导演模块在 V2.0 已移除，本场景由人像模块 Level 2 执行，不涉及婚礼模块。
-- 结论：三个场景均能根据创作意图选择适当的表演模式，未机械套用限制词。以上为纯文本验证，不得描述为实际视频质量已经得到验证。
+- A. Cận cảnh một người đang lặng lẽ nhìn vào camera → Level 1 Strict Control. Chân dung tĩnh, cảnh kiểm soát nhận dạng chính xác; máy quay cố định, chớp mắt và thở tự nhiên, biểu cảm và tư thế không thay đổi.
+- B. Một cô gái trẻ mỉm cười tự nhiên trên bãi biển → Level 2 Natural Performance. Chế độ ưu tiên cho chân dung tình yêu tuổi trẻ và hướng tới cuộc sống; nụ cười tự nhiên, lộ răng vừa phải, mắt thông minh, thay đổi tư thế đầu nhẹ, tùy theo cảnh mà chọn kiểu phù hợp diễn xuất, không ép buộc phải thực hiện mọi hành động.
+- C. Chú rể mỉm cười hạnh phúc trong đám cưới, thể hiện cảm xúc một cách tự nhiên → Level 2 Natural Performance. Chế độ ưu tiên chụp cận cảnh nhân vật trong đám cưới; nụ cười tự nhiên, biểu cảm vi mô mạch lạc, cử động miệng và nhịp điệu cơ thể tự nhiên cũng như biểu hiện cảm xúc tự nhiên. Lưu ý: Module giám đốc đám cưới đã bị xóa trong V2.0. Cảnh này được thực hiện bởi module chân dung Level 2 và không liên quan đến module đám cưới.
+- Kết luận: Trong cả ba cảnh, có thể chọn chế độ diễn xuất thích hợp theo ý đồ sáng tạo và không áp dụng từ ngữ hạn chế một cách máy móc. Ở trên chỉ là xác minh bằng văn bản và không được mô tả là cho biết chất lượng video thực tế đã được xác minh.
 
-### V2.2 待验证事项
+### V2.2 Vấn đề cần xác minh
 
-- V1.4 暂不冻结，等待实战验证：自然表演模式在实际生成中的人物一致性、肤质稳定性与情绪自然度尚未验证，不得宣称已经提升实际视频生成质量。
-- Natural Skin 及 Luxury Beauty 尚未实测；三模式对照实验（模块第 15 节）尚未执行。
-- 自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决。
-- 5 秒视频生成单次成功，但时长仍不可保证；5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定。
+- V1.4 tạm thời không bị đóng băng, đang chờ xác minh thực chiến: tính nhất quán của nhân vật, độ ổn định của chất da và cảm xúc tự nhiên của chế độ hiệu năng tự nhiên trong lần tạo thực tế vẫn chưa được xác minh và không thể khẳng định rằng nó đã cải thiện chất lượng tạo video thực tế.
+- Natural Skin và Luxury Beauty chưa được thử nghiệm; thí nghiệm điều khiển ba chế độ (module phần 15) vẫn chưa được thực hiện.
+- Việc nhắm mắt liên tục vẫn có thể xảy ra khi chớp mắt tự nhiên. Điều này được liệt kê như một hạn chế kiểm soát của mô hình hiện tại cần được giải quyết và không thể khẳng định là đã được giải quyết.
+- Việc tạo video 5 giây thành công một lần nhưng thời lượng vẫn không được đảm bảo; Các cảnh quay ngắn 5 giây có thể được sử dụng làm chiến lược sản xuất ưu tiên và không thể khẳng định là ổn định hơn 10 giây.
 
 ## V2.1 — 2026-12-03
 
-### 优化性质与范围
+### Bản chất và phạm vi tối ưu hóa
 
-- 本次为人像模块效率优化，仅修改七项优化指定的纯文本内容，未新增模块、功能、脚本或依赖，未修改风景模块、运镜模块核心文件，未修改原版 `muse-video-prompt-skill`，未修改已归档实验结果，未生成图片、视频或音乐，未消耗生成额度，未调用外部 API，未触发安全警告。
-- 修改前已完整备份 V2.0，备份路径：（local backup, not included in this release）（技能自动发现范围之外，131 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V2.0 → V2.1；人像模块 Ultra-Realistic Portrait Engine V1.2 → V1.3 Efficiency Edition（用户明确授权解除 V1.2 阶段性冻结后实施，见模块第 18 节）；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。
-- 修改文件：`references/ultra-realistic-portrait.md`（文件头版本与改动说明、第 7.1 节新增第 8 步日常默认参数自动补充、第 8.1 节分离视觉真实度与表演复杂度、第 10 节日常创作与专业实验适用说明、第 10.2 节按所选模式评价、第 13 节真实人物参考图验收修正、第 14.1 节自适应抽帧、第 14.2 节审美否决区分原有特征与新增异常、第 15 节节首当前验证状态标注、新增第 18 节效率优化记录）、`SKILL.md`（版本 V2.1、前言、description 不变、人像快捷口令默认参数说明、人像模块执行要点第 3、5、8 条、模块协作人像冻结状态更新、Workflow 第 5 条日常与实验验收区分、删除“未来新增专业模块的口令规则”一节及“其他模块待后续加入”规划性说明、版本记录新增 V2.1 条目）、`references/prompt-template.md`（人像摄影与肤质约束标题 V1.2 → V1.3，肤质模式默认表述修正为 AI 生成人物 Clean Skin、真实人物保留身份特征与真实肤质，参考图前置验收补充真实人物原有特征不构成不通过）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题 V2.1、新增 V2.1 说明、V1.2 冻结条目补充解除说明）。
-- 未修改文件：`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（含 `cases/wedding-exp001/` 历史档案）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
-- 本次为纯文本优化，不得宣称已经提升实际视频生成质量。
+- Lần này là tối ưu hóa hiệu quả module chân dung, chỉ có nội dung văn bản thuần túy được chỉ định trong bảy tối ưu hóa đã được sửa đổi, không có module, chức năng, tập lệnh hoặc phần phụ thuộc mới nào được thêm vào, không có file lõi module phong cảnh, module camera movement nào được sửa đổi, không có phiên bản gốc `muse-video-prompt-skill` nào được sửa đổi, không có kết quả thử nghiệm lưu trữ nào được sửa đổi, không có hình ảnh, video hoặc âm nhạc nào được tạo, không sử dụng hạn mức lần tạo, không có API bên ngoài nào được gọi và không có cảnh báo bảo mật nào được kích hoạt.
+- V2.0 đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi khám phá tự động các skill, 131 file, bao gồm `cases/`, tất cả các file đều nguyên vẹn; thư mục con `backups/` cũ trong thư mục skill chưa được sao lưu nhiều lần) và phiên bản rollback được giữ lại. Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu; file trường hợp chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm được lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V2.0 → V2.1; module chân dung Ultra-Realistic Portrait Engine V1.2 → V1.3 Efficiency Edition (được triển khai sau khi người dùng ủy quyền rõ ràng việc dỡ bỏ trạng thái đóng băng theo giai đoạn V1.2, xem phần module 18); module phong cảnh Cinematic Landscape Engine vẫn là V1.1, vẫn có sẵn theo từng giai đoạn và tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0.
+- File đã sửa đổi: `references/ultra-realistic-portrait.md` (phiên bản tiêu đề file và mô tả thay đổi, Phần 7.1 Đã thêm bổ sung tự động tham số mặc định hàng ngày của bước 8, Phần 8.1 Tách chủ nghĩa hiện thực trực quan và độ phức tạp diễn xuất, Phần 10 Hướng dẫn áp dụng cho việc sáng tạo hằng ngày và thử nghiệm chuyên nghiệp, Phần 10.2 Đánh giá theo chế độ đã chọn, Phần 13 Hiệu chỉnh chấp nhận ảnh tham khảo người thật, Phần 14.1 Trích xuất frame thích ứng, Phần 14.2 Phần phủ quyết thẩm mỹ phân biệt các tính năng ban đầu và các ngoại lệ mới, phần Nhãn trạng thái xác minh hiện tại của đầu phần 15, bản ghi tối ưu hóa hiệu quả của phần 18 mới), `SKILL.md` (phiên bản V2.1, lời nói đầu, mô tả không thay đổi, mô tả tham số mặc định của câu lệnh nhanh chân dung, module chân dung điểm thực thi 3, 5, 8, cập nhật trạng thái đóng băng chân dung cộng tác module, Phần workflow 5 Phân biệt giữa chấp nhận hàng ngày và thử nghiệm, xóa phần "Quy tắc câu lệnh cho các module chuyên nghiệp mới trong tương lai" và "Các module khác sẽ được thêm sau", hướng dẫn lập kế hoạch, thêm mục nhập V2.1 vào bản ghi phiên bản), `references/prompt-template.md` (quay chân dung và chất da ràng buộc tiêu đề V1.2 → V1.3, chế độ chất da câu lệnh mặc định được sửa lại thành nhân vật do AI tạo ra Clean Skin, nhân vật thật giữ nguyên đặc điểm nhận dạng và chất da thật, tham khảo Việc nghiệm thu trước ảnh để bổ sung các đặc điểm ban đầu của nhân vật thật không cấu thành lỗi), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (Tiêu đề V2.1, hướng dẫn V2.1 mới, V1.2 hướng dẫn nâng bổ sung cho các mục đông lạnh).
+- Các file chưa sửa đổi: `references/cinematic-landscape.md` (module phong cảnh V1.1, đã bị đóng băng), `references/cinematic-camera-storyboard.md` (module camera movement V1.0), `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`, `cases/`, tất cả các bản ghi thử nghiệm (bao gồm các file lịch sử `cases/wedding-exp001/`), tất cả ảnh chụp nhanh phiên bản lịch sử trong `backups/` trong thư mục skill và phiên bản gốc `muse-video-prompt-skill`.
+- Đây chỉ là tối ưu hóa văn bản thuần túy và không được phép khẳng định rằng chất lượng tạo video thực tế đã được cải thiện.
 
-### V2.1 七项优化完成情况
+### V2.1 Trạng thái hoàn thành của bảy lần tối ưu hóa
 
-1. 简化需求确认：完成。模块第 7.1 节新增第 8 步，日常默认参数（10 秒、9:16、AI 人物 Clean Skin、真实人物保留身份特征与真实肤质、按场景选择自然真实光线、按用户创作目标自动选择运镜与动作）自动补充；只问实质影响结果且无法合理推断的重要信息；不重复询问已提供信息；用户明确要求优先于默认值。主 SKILL.md 人像快捷口令同步更新。
-2. 分离视觉真实度与表演复杂度：完成。模块第 8.1 节明确 Level 1–3 属于表演复杂度及风险分级，不是视觉真实度等级；三个等级均追求极致真实摄影质感；不得因追求极致真实感擅自取消用户明确要求的奔跑、微笑、转头等动作；固定机位、最小动作属于低复杂度策略，不代表已证实在所有场景中效果更好。主 SKILL.md 执行要点第 5 条同步更新。
-3. 三肤质模式验收逻辑修正：完成。模块第 10.2、14.1、14.2 节按所选模式目标评价；Natural Skin 的自然纹理、雀斑、肤色变化不作为异常瑕疵扣分；审美否决区分参考图原有特征与生成过程中新增的异常瑕疵。Clean Skin、Natural Skin、Luxury Beauty 三种模式及第 12.1 节质量底线保留。
-4. 真实人物参考图验收修正：完成。模块第 13 节真实人物身份特征默认完整保留，不得因原有特征不符合 Clean Skin 审美直接判定不合格；美化须经用户明确授权，修正版另存。prompt-template.md 人像肤质约束同步修正。
-5. 区分日常创作与专业实验流程：完成。未创建新模块，仅调整工作流：模块第 10 节与第 18 节明确日常创作为默认（简明方案、可执行提示词、必要抽帧检查与关键验收，不强制完整 100 分报告、不强制归档），专业实验由用户明确提出时执行（完整 100 分体系、变量控制、抽帧分析、实验记录及归档）；两种流程均不得降低核心质量底线。主 SKILL.md Workflow 第 5 条与人像执行要点第 8 条同步更新。
-6. 自适应抽帧：完成。模块第 14.1 节固定 0、2、4、6、8、9.5 秒节点替换为按实测时长 0%、20%、40%、60%、80%、95% 附近抽帧，表情变化、异常瑕疵或动作变化处补充抽帧；不得访问超出实际时长的节点，不得将静态抽帧冒充完整动态验收。主 SKILL.md Workflow 第 5 条同步更新。
-7. 精简主 Skill：完成。删除 SKILL.md“未来新增专业模块的口令规则”一节及“其他模块待后续加入”规划性说明；主 SKILL.md 仅保留必要的技能说明、三个模块的调用入口、调度规则、公共工作流、交付标准、全局安全和成本控制规则；减少主 Skill 与人像模块的重复约束，必读文件与关键规则仍可正确调用。详细历史记录统一由 CHANGELOG.md 保存，未删除历史记录或原始案例。
+1. Xác nhận yêu cầu đơn giản: Đã hoàn thành. Bước 8 mới được thêm vào Phần 7.1 của module. Các thông số mặc định hàng ngày (10 giây, 9:16, nhân vật AI Clean Skin, người thật giữ nguyên đặc điểm nhận dạng và chất da thật, chọn ánh sáng tự nhiên và thực tế theo cảnh, đồng thời tự động chọn chuyển động và hành động của camera theo mục tiêu sáng tạo của người dùng) được tự động bổ sung; chỉ những thông tin quan trọng ảnh hưởng đáng kể đến kết quả và không thể suy luận một cách hợp lý mới được hỏi; thông tin đã được cung cấp không được hỏi nhiều lần; yêu cầu rõ ràng của người dùng được ưu tiên hơn các giá trị mặc định. Câu lệnh nhanh chân dung trong SKILL.md chính được cập nhật đồng thời.
+2. Tách biệt hiện thực trực quan khỏi độ phức tạp diễn xuất: Xong. Phần 8.1 của module làm rõ rằng Level 1–3 thuộc về độ phức tạp diễn xuất và phân loại rủi ro, không phải cấp độ hiện thực trực quan; cả ba cấp độ đều theo đuổi chất lượng quay thực tế đỉnh cao; các hành động như chạy, mỉm cười, quay đầu, v.v. do người dùng yêu cầu rõ ràng sẽ không bị hủy nếu không được phép do theo đuổi chủ nghĩa hiện thực tối thượng; máy quay cố định, chuyển động tối thiểu là các chiến lược có độ phức tạp thấp, điều đó không có nghĩa là chúng đã được chứng minh là hiệu quả hơn trong mọi tình huống. Chính SKILL.md Điểm thực hiện số 5 Cập nhật đồng bộ.
+3. Ba sửa đổi logic chấp nhận chế độ chất da: đã hoàn thành. Các phần 10.2, 14.1 và 14.2 của module được đánh giá theo mục tiêu chế độ đã chọn; Kết cấu tự nhiên, tàn nhang và sự thay đổi màu da của Natural Skin không bị coi là khuyết điểm bất thường; quyền phủ quyết thẩm mỹ phân biệt các đặc điểm ban đầu của ảnh tham khảo với các sai sót bất thường mới được thêm vào trong quá trình tạo. Ba chế độ Clean Skin, Natural Skin, Luxury Beauty và Lưu giữ dòng dưới cùng về chất lượng theo Mục 12.1.
+4. Chỉnh sửa chấp nhận ảnh tham khảo người thật: đã hoàn thành. Module Phần 13: Các đặc điểm nhận dạng của người thật theo mặc định được giữ nguyên và không thể trực tiếp đánh giá là không đủ tiêu chuẩn vì các đặc điểm ban đầu không đáp ứng được tính thẩm mỹ Clean Skin; việc làm đẹp phải được người dùng ủy quyền rõ ràng và phiên bản sửa đổi sẽ được lưu riêng. Ràng buộc chất da chân dung trong prompt-template.md được chỉnh sửa đồng bộ.
+5. Phân biệt giữa quy trình thử nghiệm sáng sáng tạo hằng ngày và quy trình thử nghiệm chuyên nghiệp: Xong. Không có module mới nào được tạo, chỉ có workflow được điều chỉnh: Phần 10 và 18 của module nêu rõ rằng việc sáng tạo hằng ngày là mặc định (kế hoạch ngắn gọn, prompt thực thi, kiểm tra frame cần thiết và nghiệm thu hạng mục then chốt, không bắt buộc phải hoàn thành báo cáo 100 điểm, không lưu trữ bắt buộc) và các thử nghiệm chuyên nghiệp được thực hiện khi được người dùng đề xuất rõ ràng (hoàn chỉnh hệ thống 100 điểm, kiểm soát biến, phân tích khung, ghi và lưu trữ thử nghiệm); không quá trình nào phải làm giảm điểm mấu chốt của chất lượng cốt lõi. Chính SKILL.md Workflow Điều 5 và Điểm thực thi chân dung Điều 8 được cập nhật đồng thời.
+6. Trích xuất frame thích ứng: hoàn thành. Trong Phần 14.1 của module, các nút cố định 0, 2, 4, 6, 8 và 9,5 giây được thay thế bằng các khung được vẽ gần 0%, 20%, 40%, 60%, 80% và 95% thời lượng đo thực tế. Các khung được thêm vào khi biểu thức thay đổi, sai sót bất thường hoặc thay đổi chuyển động xảy ra; các nút vượt quá thời lượng thực tế sẽ không được phép truy cập và các khung tĩnh không được phép chuyển thành nghiệm thu chuyển động hoàn toàn. Chính SKILL.md Workflow Điều 5 được cập nhật đồng thời.
+7. Tinh giản skill chính: Hoàn thành. SKILL.md Xóa phần "Quy tắc câu lệnh cho các module chuyên môn mới trong tương lai" và mô tả quy hoạch của "Các module khác sẽ được bổ sung sau"; SKILL.md chính chỉ giữ lại các mô tả skill cần thiết, lối vào cuộc gọi cho ba module, quy tắc lập lịch, workflow công cộng, chuẩn bàn giao, quy tắc kiểm soát chi phí và bảo mật toàn cầu; giảm các ràng buộc trùng lặp giữa Skill chính và module chân dung, đồng thời các file đọc và quy tắc chính được yêu cầu vẫn có thể được gọi chính xác. Bản ghi lịch sử chi tiết được lưu thống nhất bởi CHANGELOG.md và bản ghi lịch sử hoặc trường hợp gốc không bị xóa.
 
-### V2.1 规则冲突与版本检查
+### V2.1 Xung đột quy tắc và kiểm tra phiên bản
 
-- 过时版本编号：已检查并修正。`references/ultra-realistic-portrait.md` 文件头“所属技能 V1.5-dev”→ V2.1、“模块版本 V1.2”→ V1.3 Efficiency Edition；`references/prompt-template.md` 人像摄影与肤质约束标题 V1.2 → V1.3；`INSTALL-NOTES.md` 标题 V2.0 → V2.1，V1.2 冻结条目补充解除说明；`SKILL.md` 中人像模块版本引用统一为 V1.3。模块第 17 节 V1.2 阶段性冻结记录作为历史记录保留，新增第 18 节说明冻结已解除。
-- 实验状态：已检查并标注。模块第 15 节节首新增当前验证状态标注：A、B 阶段已于 2026-12-02 实际执行（Clean Skin EXP-001-A、EXP-001-B），三模式对照尚未执行；第 17、18 节记录 Clean Skin 已初步验证、Natural Skin 及 Luxury Beauty 尚未实测、5 秒时长不可保证。2026-12-03 教室窗边人像 Level 1 未通过结果为日常创作记录，未归档为正式实验案例。
-- 引用冲突：已检查。SKILL.md 与 prompt-template.md 引用的全部模块文件路径均存在：`references/ultra-realistic-portrait.md`、`references/cinematic-landscape.md`、`references/cinematic-camera-storyboard.md`、`references/prompt-template.md`、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`；无失效路径。prompt-template.md 检查结果：人像摄影约束与肤质约束两节存在与本次升级冲突的版本与默认肤质表述，已按“仅在确有冲突时修改相关人像条目”修正；其余内容（六段式模板、运镜、长片用语）无冲突，未修改。
-- 残余引用：通过。SKILL.md 中已无“未来新增专业模块的口令规则”及“其他模块待后续加入”的规划性执行指令；三个模块的中文快捷口令与自然语言触发完整保留且互不重叠；“启动婚礼导演”仍无效，无空壳模块、无隐藏入口、无备用入口。
-- 保留规则：通过。用户确认后生成、不自动重试、不覆盖原始素材及成本控制规则（Operating Rules 第 2、10、11、12 条）未修改；人像模块第 12.1 节质量底线未修改；历史 V1.1 评分不追溯修改。
+- Số phiên bản lỗi thời: đã kiểm tra và sửa lỗi. `references/ultra-realistic-portrait.md` Tiêu đề file "Skill liên kết V1.5-dev" → V2.1, "Phiên bản module V1.2" → V1.3 Efficiency Edition; `references/prompt-template.md` Quay chân dung và tiêu đề ràng buộc chất da V1.2 → V1.3; `INSTALL-NOTES.md` Tiêu đề V2.0 → V2.1, V1.2 Hướng dẫn phát hành bổ sung mục nhập đóng băng; `SKILL.md` Các tham chiếu phiên bản module chân dung được thống nhất thành V1.3. Module Phần 17 V1.2 các bản ghi đóng băng theo giai đoạn được lưu giữ dưới dạng bản ghi lịch sử và Phần 18 mới được thêm vào để cho biết rằng việc đóng băng đã được dỡ bỏ.
+- Trạng thái thí nghiệm: Đã kiểm tra và đánh dấu. Chú thích trạng thái xác minh hiện tại được thêm vào đầu Phần 15 của module: Giai đoạn A và B thực tế đã được thực hiện vào ngày 02/12/2026 (Clean Skin EXP-001-A, EXP-001-B) và so sánh ba chế độ vẫn chưa được thực thi; Phần 17 và 18 ghi lại rằng Clean Skin đã được xác minh ban đầu, Natural Skin và Luxury Beauty chưa được kiểm tra và không thể đảm bảo thời lượng 5 giây. 2026-12-03 Chân dung bên cửa sổ lớp học Level 1 Kết quả không thành công là bản ghi sáng tạo hằng ngày và không được lưu trữ dưới dạng trường hợp thử nghiệm chính thức.
+- Xung đột tham chiếu: đã kiểm tra. Tất cả các đường dẫn file module được tham chiếu bởi SKILL.md và prompt-template.md đều tồn tại: `references/ultra-realistic-portrait.md`, `references/cinematic-landscape.md`, `references/cinematic-camera-storyboard.md`, `references/prompt-template.md`, `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`; không có đường dẫn không hợp lệ. prompt-template.md Kết quả kiểm tra: Có các phiên bản và câu lệnh chất da mặc định xung đột với bản nâng cấp này trong phần Ràng buộc quay chân dung và Ràng buộc chất da. Chúng đã được sửa theo nguyên tắc "Chỉ sửa đổi các mục chân dung có liên quan khi có xung đột"; phần còn lại của nội dung (mẫu sáu phần, camera movement, thuật ngữ video dài) không có xung đột và chưa được sửa đổi.
+- Số trích dẫn còn lại: Đạt. Không có hướng dẫn thực hiện kế hoạch nào cho "quy tắc câu lệnh cho các module chuyên môn mới trong tương lai" và "các module khác sẽ được bổ sung sau" trong SKILL.md; lệnh nhanh tiếng Việt và trình kích hoạt ngôn ngữ tự nhiên của ba module được giữ lại hoàn toàn và không trùng lặp với nhau; "Start Wedding Director" vẫn không hợp lệ, không có module trống, không có lối vào ẩn và không có lối vào dự phòng.
+- Quy tắc lưu giữ: Đạt. Được tạo sau khi người dùng xác nhận, không tự động thử lại, không ghi đè tài liệu gốc và các quy tắc kiểm soát chi phí (Operating Rules Điều 2, 10, 11 và 12) chưa được sửa đổi; module chân dung Mục 12.1 Điểm mấu chốt về Chất lượng chưa được sửa đổi; điểm V1.1 lịch sử sẽ không được sửa đổi hồi tố.
 
-### V2.1 未修改模块 SHA256 校验
+### V2.1 Xác minh module chưa sửa đổi SHA256
 
-- 风景模块 `references/cinematic-landscape.md`：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，与升级前一致，未修改。
-- 运镜模块 `references/cinematic-camera-storyboard.md`：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，与升级前一致，未修改。
-- 人像模块 `references/ultra-realistic-portrait.md`：升级前 `e95ff7b5f8ebe179dfd690c0b4b32f43f4cc0d100cf726ea9d783a5361fff4af`，本次按授权修改，升级后 `24fc1df4e64bd0a7b86684d8325c23f979876fdfd94f15920f2012afb24f842e`。
+- module phong cảnh `references/cinematic-landscape.md`: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, giống như trước khi nâng cấp, không sửa đổi.
+- module camera movement `references/cinematic-camera-storyboard.md`: `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`, giống như trước khi nâng cấp và chưa được sửa đổi.
+- module chân dung `references/ultra-realistic-portrait.md`: `e95ff7b5f8ebe179dfd690c0b4b32f43f4cc0d100cf726ea9d783a5361fff4af` trước khi nâng cấp, sửa đổi theo ủy quyền lần này, `24fc1df4e64bd0a7b86684d8325c23f979876fdfd94f15920f2012afb24f842e` sau khi nâng cấp.
 
-### V2.1 待验证事项
+### V2.1 Những điều cần xác minh
 
-- V1.3 Efficiency Edition 首次日常创作已于 2026-12-03 完成（青春甜美人像，见 V1.3 阶段性冻结记录）：画面质量与人物审美通过，Level 1 因两次持续闭眼未通过；简化需求确认、日常创作流程、自适应抽帧在更多场景中的效果仍待积累，不得宣称已经提升实际视频生成质量。
-- Natural Skin 及 Luxury Beauty 尚未实测；三模式对照实验（模块第 15 节）尚未执行。
-- 5 秒视频生成单次成功，但时长仍不可保证；5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定。
-- 三条模拟指令的调用检查（见执行报告）为纯文本模拟，未实际生成，未消耗额度。
+- Tác phẩm hàng ngày đầu tiên của V1.3 Efficiency Edition được hoàn thành vào ngày 2026-12-03 (chân dung trẻ trung và ngọt ngào, xem bản ghi đóng băng theo giai đoạn V1.3): chất lượng hình ảnh và thẩm mỹ nhân vật đạt, Level 1 thất bại do nhắm mắt liên tục hai lần; Hiệu ứng của xác nhận nhu cầu đơn giản hóa, quy trình sáng tạo hằng ngày và trích xuất frame thích ứng trong nhiều cảnh hơn vẫn cần được tích lũy và không được phép khẳng định rằng chất lượng tạo video thực tế đã được cải thiện.
+- Natural Skin và Luxury Beauty chưa được thử nghiệm; thí nghiệm điều khiển ba chế độ (module phần 15) vẫn chưa được thực hiện.
+- Việc tạo video 5 giây thành công một lần nhưng thời lượng vẫn không được đảm bảo; Các cảnh quay ngắn 5 giây có thể được sử dụng làm chiến lược sản xuất ưu tiên và không thể khẳng định là ổn định hơn 10 giây.
+- Kiểm tra lệnh gọi của ba lệnh mô phỏng (xem báo cáo thực hiện) là một mô phỏng văn bản thuần túy, không thực sự được tạo ra hoặc sử dụng.
 
-### V1.3 阶段性冻结记录 — 2026-12-03
+### V1.3 Bản ghi đóng băng theo giai đoạn — 2026-12-03
 
-- 用户确认本次成片画面质量与人物审美验收通过、Level 1 表演控制未通过，接受当前结果，不重新生成；正式将 Ultra-Realistic Portrait Engine V1.3 Efficiency Edition 标记为阶段性冻结、可投入日常创作。
-- 本次操作仅更新版本状态及必要的使用记录：人像模块新增第 19 节阶段性冻结记录、文件头冻结状态说明、第 18 节授权条目同步更新；主 SKILL.md 模块协作条目同步更新；本文件新增本节；INSTALL-NOTES.md 新增 V1.3 冻结说明。未修改核心创作规则，未新增功能，未修改已归档实验记录，未生成图片或视频，未消耗额度，未安装脚本或依赖。
-- 实际创作经验（日常创作记录，非正式实验案例）：人物一致性、皮肤质感、自然光影及固定机位表现良好；自然眨眼仍可能出现持续闭眼现象（本次成片两次持续闭眼约 1–1.5 秒），列为当前模型待解决的控制局限，不得宣称已经解决。
-- 参考图、成片与验收记录保留：参考图 media file (not included in this release)（1152×2048），成片 media file (not included in this release)（704×1248，24fps，10.00s，MD5 `[hash removed]`）。
-- Cinematic Video Master V2.1 继续只保留人像、风景、运镜三个核心模块。今后以实际创作为主，只有出现明确且具有改进价值的问题时，才考虑解除冻结并进行针对性升级。
+- Người dùng xác nhận rằng chất lượng hình ảnh và tính thẩm mỹ nhân vật của video này đã vượt qua mức chấp nhận, nhưng điều khiển Level 1 diễn xuất chưa vượt qua và kết quả hiện tại sẽ được chấp nhận mà không cần tái tạo; Ultra-Realistic Portrait Engine V1.3 Efficiency Edition được đánh dấu chính thức là đóng băng theo giai đoạn và có thể được đưa vào workflow sáng tạo hằng ngày.
+- Thao tác này chỉ cập nhật trạng thái phiên bản và các bản ghi sử dụng cần thiết: module chân dung Đã thêm phần 19 bản ghi đóng băng theo giai đoạn, mô tả trạng thái đóng băng tiêu đề file, cập nhật đồng bộ hóa các mục nhập ủy quyền phần 18; cập nhật đồng bộ hóa các mục cộng tác của module SKILL.md chính; thêm phần này vào tài liệu này; INSTALL-NOTES.md đã thêm hướng dẫn đóng băng V1.3. Không có quy tắc tạo cốt lõi nào được sửa đổi, không có tính năng mới nào được thêm vào, không có hồ sơ thử nghiệm lưu trữ nào được sửa đổi, không có hình ảnh hoặc video nào được tạo, không có hạn mức nào được sử dụng và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.
+- Trải nghiệm sáng tạo thực tế (hồ sơ sáng sáng tạo hằng ngày, trường hợp thử nghiệm không chính thức): tính nhất quán của nhân vật, chất da, ánh sáng và bóng tối tự nhiên và hiệu năng máy quay cố định đều tốt; chớp mắt tự nhiên vẫn có thể khiến mắt nhắm liên tục (mắt nhắm hai lần trong khoảng 1-1,5 giây trong video này), được liệt kê là hạn chế kiểm soát của mô hình hiện tại cần được giải quyết và không thể khẳng định là đã được giải quyết.
+- Ảnh tham khảo, hồ sơ sản xuất và nghiệm thu được giữ lại: file media ảnh tham khảo (không có trong bản phát hành này) (1152×2048), file media phim đã hoàn thiện (không có trong bản phát hành này) (704×1248, 24fps, 10,00s, MD5 `[hash removed]`).
+- Cinematic Video Master V2.1 tiếp tục chỉ giữ lại ba module cốt lõi là chân dung, phong cảnh và camera movement. Từ giờ trở đi, chúng tôi sẽ tập trung vào việc sáng tạo thực tế. Chỉ khi phát sinh vấn đề rõ ràng có giá trị để cải thiện, chúng tôi mới xem xét việc giải phóng và tiến hành nâng cấp có mục tiêu.
 
 ## V2.0 — 2026-12-03
 
-### 精简性质与范围
+### Đơn giản hóa bản chất và phạm vi
 
-- 本次为结构精简与重构，仅删除一个专业模块文件并清理主技能调用入口与相关文档的注册信息与引用，未重写、压缩或修改三个核心模块文件，未新增任何功能，未创建新 Skill，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片、视频或音乐，未消耗生成额度，未触发安全警告。
-- 修改前已完整备份 V1.6-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，132 个文件，含 `cases/` 全部文件原样；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并恢复 `references/wedding-director.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V1.6-dev → V2.0；人像模块 Ultra-Realistic Portrait Engine 保持 V1.2，仍为阶段性冻结、可投入实际创作状态；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。
-- 删除文件：`references/wedding-director.md`（Wedding Director Engine V1.0，18 节，SHA256 `c002193747680ba6885fb8923cbd7d27cc89c7504cf4da04c262f868fa73aba9`；已移入可恢复废纸篓，同时完整保留于 V1.6-dev 备份中）。
-- 经检查不存在的文件：`references/music-video-director.md` 与 `references/quality-control.md` 在技能目录中不存在，无文件可删；全目录亦无对二者的引用。
-- 修改文件：`SKILL.md`（版本 V2.0、前言、description、删除婚礼导演模块快捷口令小节、删除 Wedding Director Engine V1.0 专业模块、模块协作改写为三模块、Workflow 第 1、2、4、5、6 条删除婚礼任务要求、Output Contract 删除婚礼任务额外交付项、Operating Rules 第 9 条删除婚礼相关约束、版本记录新增 V2.0 条目）、`references/prompt-template.md`（删除“婚礼摄影与分镜约束”一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.0 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.2，阶段性冻结）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`、`cases/` 中的全部实验记录（含 `cases/wedding-exp001/`，作为历史档案原样保留，未删除、未修改）、技能目录内 `backups/` 中的全部历史版本快照、原版 `muse-video-prompt-skill`。
-- 快捷口令：“启动人像大师”继续有效，调用人像模块 V1.2；“启动风景大师”继续有效，调用风景模块 V1.1；“启动运镜大师”继续有效，调用运镜模块 V1.0；三者触发词无重叠。“启动婚礼导演”及相关自然语言触发（韩式浪漫婚礼微电影、婚礼开场大片、婚礼誓言影片、婚礼主持词等）不再有效，无空壳模块、无隐藏入口、无备用入口。
-- 本节即为本次精简的完整修改记录。
+- Lần này, cấu trúc được sắp xếp hợp lý và được xây dựng lại. Chỉ một file module chuyên nghiệp bị xóa và thông tin đăng ký cũng như tài liệu tham khảo của lối vào cuộc gọi skill chính và các tài liệu liên quan sẽ được xóa. Ba file module lõi không được viết lại, nén hoặc sửa đổi. Không có chức năng mới nào được thêm vào, không có Skill mới nào được tạo, `muse-video-prompt-skill` ban đầu không được sửa đổi, không có tập lệnh của bên thứ ba nào được cài đặt, không có phần phụ thuộc bổ sung nào được cài đặt, không có API bên ngoài nào được gọi, không có hình ảnh, video hoặc nhạc nào được tạo, không sử dụng hạn mức tạo và không có cảnh báo bảo mật nào được kích hoạt.
+- V1.6-dev đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi khám phá tự động của các skill, 132 file, bao gồm `cases/`, tất cả các file đều nguyên vẹn; thư mục con `backups/` cũ trong thư mục skill chưa được sao lưu nhiều lần) và phiên bản rollback được giữ lại. Phương pháp khôi phục: ghi đè file tương ứng bằng file trong thư mục sao lưu và khôi phục `references/wedding-director.md`; file trường hợp sẽ chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm đã lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V1.6-dev → V2.0; module chân dung Ultra-Realistic Portrait Engine vẫn là V1.2, vẫn bị đóng băng theo từng giai đoạn và có thể được đưa vào quá trình tạo thực tế; module phong cảnh Cinematic Landscape Engine vẫn là V1.1, vẫn có sẵn theo từng giai đoạn, tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0.
+- File đã xóa: `references/wedding-director.md` (Wedding Director Engine V1.0, 18 phần, SHA256 `c002193747680ba6885fb8923cbd7d27cc89c7504cf4da04c262f868fa73aba9`; đã chuyển vào thùng rác có thể phục hồi, còn nguyên trong bản sao lưu V1.6-dev).
+- File không tồn tại sau khi kiểm tra: `references/music-video-director.md` và `references/quality-control.md` không tồn tại trong thư mục skill và không có file nào cần xóa; không có tài liệu tham khảo nào về chúng trong toàn bộ thư mục.
+- File đã sửa đổi: `SKILL.md` (phiên bản V2.0, lời nói đầu, mô tả, xóa phần câu lệnh nhanh module Wedding Director, xóa module chuyên nghiệp Wedding Director Engine V1.0, viết lại module cộng tác thành ba module, Mục workflow 1, 2, 4, 5, 6 xóa yêu cầu nhiệm vụ đám cưới, Output Contract xóa các sản phẩm bổ sung của nhiệm vụ đám cưới, Operating Rules Điều 9 xóa các ràng buộc liên quan đến đám cưới, bản ghi phiên bản đã thêm mục nhập V2.0), `references/prompt-template.md` (xóa phần này) "Những ràng buộc về Quay đám cưới và storyboard"), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (tiêu đề và mô tả V2.0).
+- Các file chưa sửa đổi: `references/ultra-realistic-portrait.md` (module chân dung V1.2, đóng băng theo giai đoạn), `references/cinematic-landscape.md` (module phong cảnh V1.1, bị đóng băng), `references/cinematic-camera-storyboard.md` (module camera movement V1.0), `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`, `cases/` tất cả các bản ghi thử nghiệm (bao gồm `cases/wedding-exp001/`, được giữ lại dưới dạng file lịch sử, không bị xóa hoặc sửa đổi), `backups/` trong thư mục skill Tất cả ảnh chụp nhanh phiên bản lịch sử, phiên bản gốc `muse-video-prompt-skill`.
+- Câu lệnh nhanh: "khởi động bậc thầy chân dung" tiếp tục có hiệu lực, gọi module chân dung V1.2; "khởi động bậc thầy phong cảnh" tiếp tục hợp lệ, gọi module phong cảnh V1.1; "khởi động bậc thầy camera movement" tiếp tục hợp lệ, gọi module camera movement V1.0; ba từ kích hoạt không có sự trùng lặp. "Bắt đầu đạo diễn đám cưới" và các yếu tố kích hoạt ngôn ngữ tự nhiên liên quan (phim vi mô đám cưới lãng mạn Hàn Quốc, bom tấn mở màn đám cưới, video lời thề trong đám cưới, lời chủ trì đám cưới, v.v.) không còn hiệu lực. Không có module vỏ trống, không có lối vào ẩn và không có lối vào dự phòng.
+- Phần này là bản ghi sửa đổi hoàn chỉnh của việc tinh giản này.
 
-### V2.0 完整性检查报告
+### Báo cáo kiểm tra tính toàn vẹn V2.0
 
-- 核心模块完整性：通过。三个核心模块文件 SHA256 精简前后一致，未改动：人像模块 `e95ff7b5f8ebe179dfd690c0b4b32f43f4cc0d100cf726ea9d783a5361fff4af`、风景模块 `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`、运镜模块 `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`。
-- 残余引用：通过。`SKILL.md`、`references/prompt-template.md`、`INSTALL-NOTES.md` 中已无 wedding / 婚礼、music-video / 音乐视频、quality-control 的注册、调用、触发或功能介绍引用；`references/` 其余文件（consistency.md、model-notes.md、stitch-workflow.md）无此类引用。CHANGELOG.md 本文件及以下历史记录中保留 wedding 字样，仅作为 V1.6-dev 版本历史与 V2.0 精简记录，不构成模块注册或调用：CHANGELOG.md 历史 V1.6-dev 节、`cases/wedding-exp001/` 历史实验档案、技能目录内 `backups/` 历史版本快照、V1.6-dev 备份目录。
-- 失效路径：通过。SKILL.md 与 prompt-template.md 中引用的全部模块文件路径均存在：`references/ultra-realistic-portrait.md`、`references/cinematic-landscape.md`、`references/cinematic-camera-storyboard.md`、`references/prompt-template.md`、`references/consistency.md`、`references/model-notes.md`、`references/stitch-workflow.md`；无指向已删除文件的引用。
-- 自动识别与模块调用：通过。三个模块的中文快捷口令与自然语言触发完整保留且互不重叠；模块协作仍按用户主要创作目标选择主模块，必要时读取辅助模块；人像、风景、运镜三模块的质量控制规则（人像第 10、14 节 100 分体系与 Clean Skin 底线、风景第 5 节 100 分体系、运镜第 10 节 100 分体系）完整保留。
-- 专业生成能力：未受影响。三个核心模块的专业规则、参数、提示词模板、质量标准及经过验证的生成逻辑均未修改；本次仅为结构精简，未进行视频生成，未消耗额度。
-- 潜在问题：见下节。
+- Tính toàn vẹn của module lõi: Đạt. Ba file module lõi SHA256 nhất quán và không thay đổi: module chân dung `e95ff7b5f8ebe179dfd690c0b4b32f43f4cc0d100cf726ea9d783a5361fff4af`, module phong cảnh `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, module camera movement `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`.
+- Số trích dẫn còn lại: Đạt. Không có tài liệu tham khảo đăng ký, gọi điện, kích hoạt hoặc giới thiệu chức năng cho đám cưới/đám cưới, MV-video/ca nhạc, kiểm soát chất lượng trong `SKILL.md`, `references/prompt-template.md`, `INSTALL-NOTES.md`; `references/` Không có tham chiếu nào như vậy trong các file còn lại (consistency.md, model-notes.md, stitch-workflow.md). CHANGELOG.md Từ đám cưới được giữ lại trong file này và các bản ghi lịch sử sau, chỉ được sử dụng làm lịch sử phiên bản V1.6-dev và bản ghi được sắp xếp hợp lý V2.0 và không cấu thành đăng ký hoặc gọi module: CHANGELOG.md Phần lịch sử V1.6-dev, `cases/wedding-exp001/` File thử nghiệm lịch sử, `backups/` Ảnh chụp nhanh phiên bản lịch sử trong thư mục skill và thư mục sao lưu V1.6-dev.
+- Đường dẫn thất bại: Đạt. Tất cả các đường dẫn file module được tham chiếu trong SKILL.md và prompt-template.md đều tồn tại: `references/ultra-realistic-portrait.md`, `references/cinematic-landscape.md`, `references/cinematic-camera-storyboard.md`, `references/prompt-template.md`, `references/consistency.md`, `references/model-notes.md`, `references/stitch-workflow.md`; không có tham chiếu đến các file đã bị xóa.
+- Tự động nhận dạng và gọi module: Đạt. Các trình kích hoạt lệnh nhanh tiếng Việt và ngôn ngữ tự nhiên của ba module được giữ lại hoàn toàn và không trùng lặp với nhau; cộng tác module vẫn chọn module chính theo mục tiêu sáng tạo chính của người dùng và đọc module phụ khi cần thiết; các quy tắc kiểm soát chất lượng của ba module chân dung, phong cảnh và camera movement (hệ thống 100 điểm cho mục 10 và 14 của module chân dung và dòng dưới cùng Clean Skin, hệ thống 100 điểm cho phần phong cảnh 5 và hệ thống 100 điểm cho phần camera movement phần 10) được giữ nguyên hoàn toàn.
+- Khả năng tạo nghề: Không bị ảnh hưởng. Các quy tắc chuyên môn, tham số, mẫu prompt, tiêu chuẩn chất lượng và logic tạo đã được xác minh của ba module lõi chưa được sửa đổi; lần này nó chỉ là một cấu trúc được sắp xếp hợp lý, không tạo video và không tiêu thụ hạn mức.
+- Các vấn đề tiềm ẩn: xem phần tiếp theo.
 
-### V2.0 潜在问题
+### V2.0 Các vấn đề tiềm ẩn
 
-- `cases/wedding-exp001/` 历史实验档案仍保留在技能目录内（含 V0.1 成片与全部 NPM 实验记录），按“保留全部历史版本和实验记录”的既往约定未删除；它不再被任何模块引用，不构成可用模块，但会继续占用 42MB 磁盘空间。如需彻底清理历史档案，须由用户另行明确授权。
-- 历史版本快照 `backups/` 与 （local backup, not included in this release） 中仍含有 `references/wedding-director.md`，属于版本回滚所需的完整备份，有意保留；如需彻底清除，须由用户另行明确授权。
-- 2026-12-03 早晨在主聊天中曾向用户说明“额度 100% 时做不了视频生成”，后经实测证明图片与视频均可生成，该结论已在当日纠正并记入记忆；与本次精简无关，不影响技能结构。
+- `cases/wedding-exp001/` Các file lịch sử thử nghiệm vẫn được lưu giữ trong thư mục skill (bao gồm sản xuất V0.1 và tất cả các bản ghi thử nghiệm NPM) và chưa bị xóa theo thỏa thuận trước đó là "bảo toàn tất cả các phiên bản lịch sử và hồ sơ thử nghiệm"; nó không còn được tham chiếu bởi bất kỳ module nào và không tạo thành một module có thể sử dụng được nhưng sẽ tiếp tục chiếm 42 MB dung lượng đĩa. Nếu bạn cần xóa hoàn toàn các file lịch sử, bạn phải nhận được sự cho phép rõ ràng từ người dùng.
+- Ảnh chụp nhanh phiên bản lịch sử `backups/` và (sao lưu cục bộ, không có trong bản phát hành này) vẫn chứa `references/wedding-director.md`, đây là bản sao lưu hoàn chỉnh cần thiết cho việc khôi phục phiên bản và được giữ lại có chủ đích; nếu cần phải xóa hoàn toàn thì nó phải được người dùng ủy quyền rõ ràng.
+- Vào sáng ngày 03-12-2026, người dùng đã giải thích trong cuộc trò chuyện chính rằng "không thể tạo video khi hạn mức là 100%". Sau đó, thử nghiệm thực tế đã chứng minh rằng cả hình ảnh và video đều có thể được tạo ra. Kết luận này đã được sửa chữa và ghi vào trí nhớ ngay trong ngày; nó không liên quan gì đến việc tinh giản này và không ảnh hưởng đến cấu trúc skill.
 
 ## V1.6-dev — 2026-12-02
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次升级为纯文本升级，仅新增一个专业模块文件并修改主技能调用入口与相关文档，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md`、风景模块 `references/cinematic-landscape.md` 与运镜模块 `references/cinematic-camera-storyboard.md` 的核心模块文件，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片、视频或音乐，未消耗生成额度，未触发安全警告。
-- 修改前已完整备份 V1.5-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，67 个文件，含 `cases/` 全部文件原样，含自动生成的 `.thumbnails` 文件；技能目录内旧的 `backups/` 子目录未重复备份），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/wedding-director.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V1.5-dev → V1.6-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.2，仍为阶段性冻结、可投入实际创作状态；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0；新增婚礼导演模块 Wedding Director Engine V1.0。
-- 开发依据：用户 2026-12-02 的 Wedding Director Engine V1.0 开发设计方案审核通过、正式授权实施文本升级，及同日补充及修正规则十一项。
-- 中文快捷口令新增“启动婚礼导演”，调用婚礼导演模块 V1.0；“启动人像大师”“启动风景大师”“启动运镜大师”继续有效，无重叠。
+- Nâng cấp này là nâng cấp văn bản thuần túy. Nó chỉ thêm một file module chuyên nghiệp và sửa đổi lối vào cuộc gọi skill chính và các tài liệu liên quan. Các file module lõi cố định của module chân dung `references/ultra-realistic-portrait.md`, module phong cảnh `references/cinematic-landscape.md` và module camera movement `references/cinematic-camera-storyboard.md` không được sửa đổi. `muse-video-prompt-skill` ban đầu không được sửa đổi. Không có tập lệnh của bên thứ ba nào được cài đặt. Không có phụ thuộc bổ sung được cài đặt. Không có API bên ngoài nào được gọi. Không có hình ảnh, video hoặc âm nhạc được tạo ra. Không có hạn mức lần tạo được tiêu thụ. Không có cảnh báo bảo mật nào được kích hoạt.
+- V1.5-dev đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi khám phá tự động các skill, 67 file, bao gồm `cases/`, tất cả các file đều nguyên vẹn, kể cả các file `.thumbnails` được tạo tự động; thư mục con `backups/` cũ trong thư mục skill chưa được sao lưu nhiều lần) và phiên bản rollback được giữ lại. Phương pháp khôi phục: ghi đè file tương ứng bằng file trong thư mục sao lưu và xóa `references/wedding-director.md` mới được thêm vào; file trường hợp sẽ chỉ được lưu như trong thư mục sao lưu và các bản ghi thử nghiệm đã lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V1.5-dev → V1.6-dev; module chân dung Ultra-Realistic Portrait Engine vẫn là V1.2, vẫn bị đóng băng theo từng giai đoạn và có thể được đưa vào quá trình tạo thực tế; module phong cảnh Cinematic Landscape Engine vẫn là V1.1, vẫn có sẵn theo từng giai đoạn và tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0; module giám đốc đám cưới mới Wedding Director Engine V1.0 được thêm vào.
+- Cơ sở phát triển: Kế hoạch thiết kế và phát triển Wedding Director Engine V1.0 của người dùng vào ngày 2026-12-02 đã được phê duyệt, việc nâng cấp văn bản đã được chính thức cho phép và 11 quy tắc đã được bổ sung và sửa đổi trong cùng ngày.
+- lệnh nhanh tiếng Việt Đã thêm "Start Wedding Director" để gọi module đạo diễn đám cưới V1.0; "khởi động bậc thầy chân dung", "khởi động bậc thầy phong cảnh" và "khởi động bậc thầy camera movement" sẽ tiếp tục hợp lệ mà không bị trùng lặp.
 
-### 1. 新增第四个专业模块 — Wedding Director Engine V1.0
+### 1. Đã thêm module chuyên nghiệp thứ tư - Wedding Director Engine V1.0
 
-- 新增文件：`references/wedding-director.md`（Wedding Director Engine V1.0，18 节）。
-- 修改内容：婚礼导演属于综合创作层，负责协调人像、风景、运镜三个基础技术模块；七种婚礼创作模式（新人爱情微电影、婚礼开场大片、新人入场氛围影片、誓言与情感影片、成长与亲情微电影、婚礼商业宣传大片、婚礼仪式叙事影片）；六种美学风格库（韩式浪漫电影、欧式奢华大片、日系治愈电影、东方中式美学、好莱坞史诗电影、真实纪实电影）；Wedding Decision Engine（12 步内部检查流程）；故事叙事结构库（顺叙式、倒叙式、双线并行、书信独白式、故事指纹式、无对白意象式）；情绪与叙事引擎（五种情绪曲线原型、反模板机制）；原创文字创作能力（主持词、旁白、歌词、誓言草稿、独白、字幕及片尾文案，均为草稿，须经用户或新人确认）；双人物一致性管理（独立人物母版、双人同框参考图、双人互动风险分级、身份交换与面部融合检查）；音乐优先与故事优先双工作流；Suno 音乐设计；剪映后期工作流；婚礼现场 Cue Sheet；生成时长与成本控制；婚礼专属 100 分验收体系；中文快捷调用；版本与安全管理；首次实战验证建议方案。
-- 补充及修正规则落实：
-  - 新增第七种创作模式：婚礼仪式叙事影片，服务于主持人开场、爱情故事讲述、新人登场、问誓、父母感恩及仪式结尾，考虑主持词、音乐、大屏、灯光、音响、婚礼督导及现场动作之间的衔接。
-  - 原创文字创作能力：允许根据用户提供的真实故事创作主持词、旁白、歌词、誓言草稿、独白、字幕及片尾文案；不得擅自编造真实经历、承诺或人物关系；涉及真实新人的文字须经用户或新人确认。
-  - 故事叙事结构库新增六种结构；三处真实故事指纹适用于以真实爱情故事为核心的影片，不作为所有婚礼创作模式的硬性门槛；纯氛围影片、概念片及明确标注的虚构影片可以不提供真实故事指纹。
-  - 双人物一致性管理：建立新郎、新娘独立人物母版及双人同框参考图机制，记录身份、身高差、体型、发型、服装、配饰及人物关系；增加双人互动风险分级、身份交换、面部融合、肢体异常及人物连续性检查；双人物生成尚未实测，不得承诺锁脸或一致性成功率。
-  - 音乐与画面双工作流：支持音乐优先和故事优先两种创作流程；婚礼开场、入场氛围影片优先音乐驱动，爱情故事、亲情影片优先故事驱动；没有实际音频分析能力时，不得虚构 BPM、节拍点或音乐同步结果。
-  - 婚礼现场 Cue Sheet：除剪映剪辑时间表外新增现场执行提示表，至少包括时间节点、大屏画面、音乐节点、主持人提示、灯光提示、音响提示、新人动作、婚礼督导提示、应急备用方案；实际执行时间以现场彩排为准。
-  - 生成时长与成本控制：严格区分目标成片时长、生成素材时长、实际剪辑使用时长及转场重叠时长；不得将 6 段 5 秒素材描述为 60 秒成片；根据目标成片时长计算镜头数量，预留合理备用素材，但未经授权不得额外生成；5 秒短镜头只是优先尝试策略，不保证模型执行。
-  - 风格与决策规则修正：允许有明确艺术理由的跨风格融合，不设置不必要的绝对风格禁令；已知用户信息不得重复询问；12 步 Decision Engine 作为内部检查流程，不要求每次向用户逐项提问；文件名兼容性按实际工具限制处理，不擅自重命名原始素材。
-  - 质量管理修正：皮肤审美否决须结合所选肤质模式、参考图身份特征及用户明确要求；动态项目、现场播放适配及用户审美分未确认时，不得给出完整终验总分；有备用方案不代表原始问题已经通过验收，须检查修正后的实际结果。
-  - 首次实验调整：Wedding EXP-001 建议采用 30 秒韩式浪漫婚礼开场概念片，先验证完整的叙事、分镜、参考图、视频、Suno 配乐及剪映后期规划工作流；具体故事、人物、画幅及预算等待用户确认；本次不执行实验。
+- File mới: `references/wedding-director.md` (Wedding Director Engine V1.0, Mục 18).
+- Nội dung sửa đổi: Đạo diễn đám cưới thuộc lớp sáng tạo toàn diện và chịu trách nhiệm điều phối ba module kỹ thuật cơ bản là chân dung, phong cảnh và camera movement; bảy chế độ sáng tạo đám cưới (phim vi mô tình yêu cặp đôi mới, phim bom tấn khai mạc đám cưới, phim không khí lễ cưới của cặp đôi mới cưới, phim lời thề và tình cảm, phim vi mô về sự trưởng thành và gia đình, phim bom tấn quảng cáo thương mại đám cưới, phim tường thuật lễ cưới); sáu thư viện phong cách thẩm mỹ (phim lãng mạn Hàn Quốc, phim bom tấn sang trọng châu Âu, phim chữa bệnh Nhật Bản, thẩm mỹ phương Đông Trung Quốc, phim sử thi Hollywood, phim tài liệu chân thực); Đám cưới Decision Engine (quy trình kiểm tra nội bộ từng bước 12); thư viện cấu trúc tường thuật câu chuyện (theo trình tự thời gian, hồi tưởng, song song hai dòng, độc thoại sử thi, dấu ấn câu chuyện, hình ảnh không đối thoại); công cụ kể chuyện và cảm xúc (năm nguyên mẫu đường cong cảm xúc, cơ chế chống khuôn mẫu); khả năng tạo văn bản gốc (lời chủ trì, tường thuật, lời bài hát, lời thề) Bản nháp, độc thoại, phụ đề và bản sao kết thúc đều là bản nháp và phải được người dùng hoặc người mới xác nhận); quản lý tính nhất quán nhân vật kép (chủ nhân nhân vật độc lập, ảnh tham khảo nhân vật kép trong cùng một khung, phân loại rủi ro tương tác kép, trao đổi danh tính và kiểm tra tổng hợp khuôn mặt); workflow kép đầu tiên là âm nhạc và câu chuyện; Thiết kế âm nhạc Suno; quy trình chỉnh sửa và hậu kỳ; cảnh đám cưới Cue Sheet; kiểm soát thời gian và chi phí tạo video; hệ thống nghiệm thu 100 điểm độc quyền cho đám cưới; tiếng Việt gọi nhanh; quản lý phiên bản và bảo mật; đề xuất xác minh thực chiến đầu tiên.
+- Thực hiện các quy định bổ sung, sửa đổi:
+ - Thêm chế độ sáng tạo thứ bảy: video tường thuật lễ cưới, phục vụ phần mở đầu của chủ nhà, kể chuyện tình yêu, sự xuất hiện của người mới đến, lời thề, tạ ơn cha mẹ và kết thúc buổi lễ, có tính đến sự kết nối giữa lời nói của chủ nhà, âm nhạc, màn hình lớn, ánh sáng, âm thanh, giám sát đám cưới và các hành động tại chỗ.
+ - Khả năng tạo văn bản gốc: Được phép tạo lời chủ trì, tường thuật, lời bài hát, lời thề, độc thoại, phụ đề và kết thúc copywriting dựa trên những câu chuyện có thật do người dùng cung cấp; không được bịa đặt những trải nghiệm thực tế, những cam kết hoặc mối quan hệ nhân vật khi chưa được phép; văn bản liên quan đến người mới thực sự phải được người dùng hoặc người mới xác nhận.
+ - Sáu cấu trúc mới đã được thêm vào thư viện cấu trúc tường thuật câu chuyện; ba dấu vân tay của câu chuyện có thật có thể áp dụng cho các bộ phim lấy câu chuyện tình yêu có thật làm cốt lõi và không được sử dụng làm ngưỡng cứng cho tất cả các chế độ tạo đám cưới; phim có bầu không khí thuần khiết, phim ý tưởng và phim hư cấu được đánh dấu rõ ràng không cần cung cấp dấu ấn câu chuyện có thật.
+ - Quản lý tính nhất quán nhân vật kép: Xây dựng phiên bản chính nhân vật độc lập của chú rể và cô dâu và cơ chế ảnh tham khảo cho hai nhân vật trong cùng một khung để ghi lại danh tính, chênh lệch chiều cao, hình dáng cơ thể, kiểu tóc, quần áo, phụ kiện và mối quan hệ giữa các nhân vật; thêm phân loại rủi ro tương tác giữa hai người, trao đổi danh tính, hợp nhất khuôn mặt, các bất thường về chi và kiểm tra tính liên tục của nhân vật; Việc tạo nhân vật kép chưa được thử nghiệm trong thực tế và không thể hứa hẹn tỷ lệ thành công của khóa khuôn mặt hoặc tính nhất quán.
+ - Workflow kép âm nhạc và hình ảnh: hỗ trợ hai quy trình sáng tạo: âm nhạc trước và câu chuyện trước; phim khai mạc, khai mạc đám cưới ưu tiên thiên về âm nhạc, phim tình cảm, gia đình ưu tiên thiên về cốt truyện; không có khả năng phân tích âm thanh thực tế, không cho phép BPM hư cấu, điểm nhịp hoặc kết quả đồng bộ hóa âm nhạc.
+ - Bảng gợi ý cảnh đám cưới: Ngoài lịch chỉnh sửa, một bảng nhắc thực hiện tại chỗ mới được thêm vào, ít nhất bao gồm các nút thời gian, hình ảnh màn hình lớn, nút âm nhạc, prompt của người dẫn chương trình, prompt về ánh sáng, prompt bằng âm thanh, hành động của cặp đôi, prompt giám sát đám cưới và kế hoạch dự phòng khẩn cấp; thời gian thực hiện thực tế tùy thuộc vào buổi diễn tập tại chỗ.
+ - Kiểm soát thời gian và chi phí phát sinh: Phân biệt chặt chẽ giữa thời gian sản xuất mục tiêu, thời gian nguyên liệu sản xuất, thời gian chỉnh sửa thực tế và thời gian chồng chéo chuyển tiếp; sáu clip dài 5 giây không được coi là phim dài 60 giây; số lượng mũi tiêm được tính toán theo thời gian sản xuất mục tiêu, dự trữ vật tư dự phòng hợp lý nhưng không được phép sản xuất bổ sung khi chưa được phép; cảnh quay ngắn 5 giây chỉ là chiến lược thử nghiệm ưu tiên và không đảm bảo việc thực hiện mô hình.
+ - Chỉnh sửa quy tắc về phong cách và ra quyết định: cho phép kết hợp đa phong cách với lý do nghệ thuật rõ ràng và không đặt ra những cấm đoán tuyệt đối về phong cách không cần thiết; thông tin người dùng đã biết không thể được yêu cầu nhiều lần; 12 bước Decision Engine là quy trình kiểm tra nội bộ và không yêu cầu người dùng phải hỏi từng người một mỗi lần; Khả năng tương thích của tên file được xử lý theo các hạn chế của công cụ thực tế và các tài liệu gốc không được đổi tên nếu không được phép.
+ - Chỉnh sửa quản lý chất lượng: loại bỏ thẩm mỹ da phải dựa trên chế độ chất da đã chọn, đặc điểm nhận dạng ảnh tham khảo và yêu cầu rõ ràng của người dùng; khi các dự án động, khả năng thích ứng phát lại trực tiếp và điểm thẩm mỹ của người dùng không được xác nhận thì tổng điểm kiểm tra cuối cùng sẽ không được đưa ra; có phương án dự phòng không có nghĩa là vấn đề ban đầu đã được chấp nhận và kết quả thực tế sau khi khắc phục phải được kiểm tra.
+ - Điều chỉnh thử nghiệm lần đầu: Wedding EXP-001 khuyến nghị sử dụng phim concept mở đầu đám cưới lãng mạn kiểu Hàn Quốc dài 30 giây. Trước tiên, hãy xác minh câu chuyện hoàn chỉnh, storyboard, ảnh tham khảo, video, nhạc phim Suno và quy trình lập kế hoạch hậu kỳ; câu chuyện, nhân vật, khung hình và ngân sách cụ thể đang chờ người dùng xác nhận; lần này sẽ không có thí nghiệm nào được thực hiện
 
-### 2. 主技能调用入口更新
+### 2. Cập nhật lối vào gọi skill chính
 
-- 修改文件：`SKILL.md`。
-- 修改内容：(a) 版本 V1.5-dev → V1.6-dev，description 增加婚礼导演模块与“启动婚礼导演”；(b) “中文快捷调用口令”新增婚礼导演模块快捷口令小节；(c) Professional Modules 新增 Wedding Director Engine V1.0 调用规则与执行要点；(d) “模块协作”改写为四模块，婚礼导演为主模块时人像、风景、运镜为辅助，验收体系增加婚礼专属 100 分体系；(e) Workflow 第 1、2、4、5、6 条同步婚礼任务的 Decision Engine、叙事结构、情绪曲线、时长区分、验收与归档要求；(f) Output Contract 增加婚礼任务额外交付项（分镜表、Continuity Bible 含双人物字段、Suno 提示词、剪映时间表、现场 Cue Sheet）；(g) Operating Rules 第 9 条增加婚礼叙事结构、情绪曲线、双人物一致性、Suno 音乐设计、剪映时间线、现场 Cue Sheet；(h) 版本记录新增 V1.6-dev 条目。
-- 修改文件：`references/prompt-template.md`，新增“婚礼摄影与分镜约束（V1.6-dev）”一节。
+- Sửa file: `SKILL.md`.
+- Nội dung sửa đổi: (a) Phiên bản V1.5-dev → V1.6-dev, mô tả thêm module đạo diễn đám cưới và "Start Wedding Director"; (b) "lệnh gọi nhanh tiếng Việt" thêm phần Câu lệnh nhanh cho module điều phối đám cưới; (c) Professional Modules thêm các quy tắc gọi và điểm thực thi của Wedding Director Engine V1.0; (d) "Cộng tác theo module" được viết lại thành bốn module. Khi giám đốc đám cưới là module chính, chuyển động chân dung, phong cảnh và máy quay là phụ trợ và hệ thống nghiệm thu bổ sung thêm hệ thống 100 điểm dành riêng cho đám cưới; (e) Các Điều 1, 2, 4, 5 và 6 của Workflow đồng bộ hóa Decision Engine, cấu trúc tường thuật, đường cong cảm xúc, phân biệt thời lượng, các yêu cầu chấp nhận và lưu trữ đối với nhiệm vụ đám cưới; (f) Output Contract Thêm các sản phẩm bổ sung cho nhiệm vụ đám cưới (storyboard, Continuity Bible bao gồm các trường nhân vật kép, prompt Suno, lịch chỉnh sửa, Bảng Cue tại chỗ); (g) Operating Rules Số 9 Đã thêm cấu trúc tường thuật đám cưới, đường cong cảm xúc, tính nhất quán của nhân vật kép, thiết kế nhạc Suno, dòng thời gian chỉnh sửa và Bảng Cue tại chỗ; (h) Đã thêm mục nhập V1.6-dev vào bản ghi phiên bản.
+- Sửa đổi file: `references/prompt-template.md`, thêm phần mới "Ràng buộc Quay đám cưới và storyboard (V1.6-dev)".
 
-### 3. 版本管理与文件清单
+### 3. Quản lý phiên bản và danh sách file
 
-- 新增文件：`references/wedding-director.md`（Wedding Director Engine V1.0，18 节）。
-- 更新文件：`SKILL.md`（版本 V1.6-dev、前言、中文快捷调用口令新增婚礼导演模块小节、Professional Modules 新增婚礼导演模块、模块协作改写为四模块、Workflow 第 1、2、4、5、6 条、Output Contract、Operating Rules 第 9 条、版本记录新增 V1.6-dev 条目）、`references/prompt-template.md`（新增婚礼摄影与分镜约束）、`CHANGELOG.md`（本节及 EXP-002 勘误）、`INSTALL-NOTES.md`（标题与 V1.6-dev 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.2，阶段性冻结）、`references/cinematic-landscape.md`（风景模块 V1.1，冻结）、`references/cinematic-camera-storyboard.md`（运镜模块 V1.0）、`cases/` 中的全部实验记录（EXP-002 案例文件仅追加勘误节，原始记录保留，未覆盖），原版 `muse-video-prompt-skill`。
-- 本节即为本次升级的完整修改记录，含修改内容、修改原因和待验证假设。
+- File mới: `references/wedding-director.md` (Wedding Director Engine V1.0, Mục 18).
+- File cập nhật: `SKILL.md` (phiên bản V1.6-dev, lời nói đầu, lệnh gọi nhanh tiếng Việt thêm phần module đạo diễn đám cưới mới, Professional Modules thêm module đạo diễn đám cưới mới, cộng tác module được viết lại thành bốn module, Mục workflow 1, 2, 4, 5, 6, Output Contract, Operating Rules Điều 9, bản ghi phiên bản thêm mục nhập V1.6-dev), `references/prompt-template.md` (ràng buộc Quay đám cưới và storyboard mới), `CHANGELOG.md` (phần này và lỗi EXP-002), `INSTALL-NOTES.md` (tiêu đề và mô tả V1.6-dev).
+- File chưa sửa đổi: `references/ultra-realistic-portrait.md` (module chân dung V1.2, đóng băng theo từng giai đoạn), `references/cinematic-landscape.md` (module phong cảnh V1.1, đóng băng), `references/cinematic-camera-storyboard.md` (module camera movement V1.0), tất cả các bản ghi thử nghiệm trong `cases/` (file vụ EXP-002 chỉ có thêm phần lỗi, bản ghi gốc được giữ lại, không ghi đè), phiên bản gốc `muse-video-prompt-skill`.
+- Phần này là bản ghi sửa đổi đầy đủ của bản nâng cấp này, bao gồm nội dung sửa đổi, lý do sửa đổi và các giả định cần được xác minh.
 
-### V1.6-dev 冲突检查报告
+### Báo cáo kiểm tra xung đột V1.6-dev
 
-- 版本一致性：通过。SKILL.md、CHANGELOG.md、INSTALL-NOTES.md 均为 V1.6-dev；人像模块 Ultra-Realistic Portrait Engine 为 V1.2（阶段性冻结）；风景模块 Cinematic Landscape Engine 为 V1.1（冻结）；运镜模块 Cinematic Camera & Storyboard Engine 为 V1.0；婚礼导演模块 Wedding Director Engine 为 V1.0（暂不冻结）。
-- 人像模块冻结：通过。`references/ultra-realistic-portrait.md` SHA256 升级前后一致，未改动。升级前与升级后均为：`e95ff7b5f8ebe179dfd690c0b4b32f43f4cc0d100cf726ea9d783a5361fff4af`，已复核。
-- 风景模块冻结：通过。`references/cinematic-landscape.md` SHA256 升级前后一致，未改动。升级前与升级后均为：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，已复核。
-- 运镜模块：通过。`references/cinematic-camera-storyboard.md` SHA256 升级前后一致，未改动。升级前与升级后均为：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，已复核。
-- 实验记录保留：通过。`cases/` 中的全部实验记录未修改或覆盖；EXP-002 案例文件仅追加勘误节，原始记录保留，见本文件 EXP-002 勘误。
-- 规则冲突：已解决，无未解决的规则冲突。婚礼导演与人像 Level 1 最小动作、运镜单镜头单景别单运镜、模型单条约 10 秒硬上限、模型不接受音频输入、默认 9:16 与婚礼大屏 16:9、真实故事还原与艺术化虚构、用户审美满意度打分、Suno 与剪映自动操作、已冻结模块核心规则等十项潜在冲突，已在婚礼导演模块第 9、13、14 节及 SKILL.md“模块协作”中写明处理规则：故事与情绪优先于运镜，人物真实性优先于运镜炫技，婚礼导演只做协调、不修改基础模块文件，冲突时以基础模块核心规则与全局 Operating Rules 为准。
-- 验收规则一致性：通过。婚礼模块第 14 节、SKILL.md Workflow 第 5 条、Output Contract、prompt-template 婚礼摄影与分镜约束均一致：婚礼专属 100 分体系（故事与情绪 20、人物一致性 15、视觉美学 20、镜头连续性 15、音乐与画面匹配 15、婚礼现场适配 10、用户审美满意度 5），动态项目、现场播放适配及用户审美分未确认时不得给出完整终验总分，用户审美满意度由用户打分，皮肤审美否决须结合肤质模式、参考图身份特征及用户明确要求，有备用方案不代表原始问题已经通过验收。
-- 安全规则：通过。四个模块均服从全局 Operating Rules 第 2、3、6、7、8、10、11、12 条；婚礼模块第 16 节与全局规则一致；本次升级未生成图片、视频或音乐、未调用外部服务、未触发安全警告。
-- 快捷口令：通过。“启动婚礼导演”继续有效，调用婚礼导演模块 V1.0；“启动人像大师”继续有效，调用人像模块 V1.2；“启动风景大师”继续有效，调用风景模块 V1.1；“启动运镜大师”继续有效，调用运镜模块 V1.0；四者触发词无重叠。
+- Tính nhất quán của phiên bản: Đạt. SKILL.md, CHANGELOG.md, INSTALL-NOTES.md đều là V1.6-dev; module chân dung Ultra-Realistic Portrait Engine là V1.2 (đóng băng theo giai đoạn); module phong cảnh Cinematic Landscape Engine là V1.1 (đông lạnh); module camera movement Cinematic Camera & Storyboard Engine là V1.0; module giám đốc đám cưới Wedding Director Engine là V1.0 (chưa bị đóng băng).
+- module chân dung Đóng băng: Đạt. `references/ultra-realistic-portrait.md` SHA256 nhất quán trước và sau khi nâng cấp và không bị thay đổi. Trước và sau khi nâng cấp là: `e95ff7b5f8ebe179dfd690c0b4b32f43f4cc0d100cf726ea9d783a5361fff4af`, đã xem xét lại.
+- module phong cảnh Đóng băng: Đạt. `references/cinematic-landscape.md` SHA256 nhất quán trước và sau khi nâng cấp và không bị thay đổi. Trước và sau khi nâng cấp là: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, đã xem xét lại.
+- module camera movement: Đạt. `references/cinematic-camera-storyboard.md` SHA256 nhất quán trước và sau khi nâng cấp và không bị thay đổi. Trước và sau khi nâng cấp là: `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`, đã xem xét lại.
+- Lưu giữ hồ sơ thí nghiệm: Đạt. Tất cả các bản ghi thử nghiệm trong `cases/` chưa bị sửa đổi hoặc ghi đè; chỉ một phần lỗi được thêm vào hồ sơ case EXP-002 và hồ sơ gốc được giữ lại. Xem lỗi của EXP-002 trong tài liệu này.
+- Xung đột quy tắc: Đã giải quyết, không có xung đột quy tắc nào chưa được giải quyết. Đạo diễn đám cưới và Chân dung Level 1 Mười xung đột tiềm ẩn, bao gồm chuyển động tối thiểu, chuyển động của một camera, một cảnh, chuyển động của một camera, giới hạn cứng khoảng 10 giây cho danh sách mô hình, mô hình không chấp nhận đầu vào âm thanh, mặc định 9:16 và màn hình lớn của đám cưới 16:9, khôi phục câu chuyện có thật và tiểu thuyết nghệ thuật, điểm hài lòng về mặt thẩm mỹ của người dùng, Suno và thao tác chỉnh sửa tự động, quy tắc cốt lõi của module cố định, v.v., đã được thảo luận trong Phần 9, 13, 14 và 14 của Module Giám đốc Đám cưới. SKILL.md "Cộng tác theo module" nêu rõ các quy tắc xử lý: câu chuyện và cảm xúc được ưu tiên hơn kỹ thuật quay phim, tính xác thực của nhân vật được ưu tiên hơn kỹ thuật quay phim. Đạo diễn đám cưới chỉ điều phối và không sửa đổi file module cơ bản. Trong trường hợp có xung đột, các quy tắc cốt lõi của module cơ bản và Operating Rules toàn cầu sẽ được ưu tiên áp dụng.
+- Tính nhất quán của quy tắc chấp nhận: Đạt. Module đám cưới Phần 14, SKILL.md Workflow Phần 5, Output Contract, mẫu nhắc Các ràng buộc về quay đám cưới và storyboard phải nhất quán: Hệ thống 100 điểm dành riêng cho đám cưới (câu chuyện và cảm xúc 20, tính nhất quán của nhân vật 15, thẩm mỹ hình ảnh 20, tính liên tục của cảnh quay 15, âm nhạc và hình ảnh phù hợp 15, chuyển thể cảnh đám cưới 10, mức độ hài lòng về mặt thẩm mỹ của người dùng 5), điểm cuối cùng hoàn chỉnh sẽ không được đưa ra khi dự án động, khả năng thích ứng khi phát lại trực tiếp và điểm thẩm mỹ của người dùng không được xác nhận. Sự hài lòng về mặt thẩm mỹ của người dùng được người dùng chấm điểm. Từ chối thẩm mỹ da phải được kết hợp với chế độ chất da, đặc điểm nhận dạng ảnh tham khảo và yêu cầu rõ ràng của người dùng. Có phương án dự phòng không có nghĩa là vấn đề ban đầu đã được chấp nhận.
+- Quy tắc an toàn: Đã đạt. Bốn module đều tuân theo Operating Rules Điều 2, 3, 6, 7, 8, 10, 11 và 12 toàn cầu; Mục 16 của module đám cưới phù hợp với các quy định chung của thế giới; bản nâng cấp này không tạo ra hình ảnh, video hoặc nhạc, không gọi các dịch vụ bên ngoài và không kích hoạt các cảnh báo bảo mật.
+- Câu lệnh nhanh: Đã qua. "Bắt đầu giám đốc đám cưới" tiếp tục có hiệu lực, gọi module giám đốc đám cưới V1.0; "khởi động bậc thầy chân dung" tiếp tục hợp lệ, gọi module chân dung V1.2; "khởi động bậc thầy phong cảnh" tiếp tục hợp lệ, gọi module phong cảnh V1.1; "khởi động bậc thầy camera movement" tiếp tục hợp lệ, gọi module camera movement V1.0; không có sự trùng lặp trong bốn từ kích hoạt.
 
-### EXP-002 勘误（2026-12-02，V1.6-dev 升级时追加）
+### EXP-002 Errata (2026-12-02, được thêm khi nâng cấp V1.6-dev)
 
-- 此前 EXP-002 中 ChatGPT 声称的独立文件检测及 20 节点抽帧未实际执行，不应作为有效独立实验数据。
-- 具体勘误：此前归档的 EXP-002 第 10 节中“ChatGPT 本次实际通过 Python 读取上传的 MP4 文件，执行了 ffprobe 检测、MD5 及 SHA256 计算，并独立检查 20 个时间节点画面。文件参数及哈希值均与 Muse 报告一致。”及据此整理的 7 项独立视觉检查结论，未实际完成工具验证，不应作为有效独立实验数据。原始记录保留并标注勘误，见 EXP-002 案例文件第 10.1 节。
-- Muse 原始报告为准：Muse 原始抽帧初评 90/100、皮肤 23/25、文件参数（704×1248、24fps、5.000000 秒、120 帧、1,037,785 字节、MD5 be985e6f9128a26c37fe0f003106773f、SHA256 822308e6320e32be404a90647e4c8d9ad377de0a174d9bb00822ec3545bfe484）及 Muse 抽帧结论不变。
-- 人像大师 V1.2 阶段性冻结不受本次勘误影响：冻结依据为 Muse 自身的 EXP-001-A、EXP-001-B、EXP-002 实验与评分，不以 ChatGPT 独立验证为唯一依据。
+- Tính năng phát hiện file độc lập và trích xuất frame 20 nút mà ChatGPT yêu cầu trong EXP-002 không thực sự được triển khai và không được coi là dữ liệu thử nghiệm độc lập hợp lệ.
+- Lỗi cụ thể: "ChatGPT thực sự đã đọc file MP4 được tải lên thông qua Python lần này, thực hiện phát hiện ffprobe, tính toán MD5 và SHA256, đồng thời kiểm tra độc lập 20 màn hình nút thời gian. Các tham số file và giá trị băm nhất quán với báo cáo Muse." và 7 kết luận kiểm tra trực quan độc lập được biên soạn tương ứng. Việc xác minh công cụ chưa thực sự được hoàn thành và không được coi là dữ liệu thử nghiệm độc lập hợp lệ. Hồ sơ gốc được giữ lại và đánh dấu bằng lỗi in, xem Hồ sơ case EXP-002 Phần 10.1.
+- Muse Báo cáo gốc sẽ được ưu tiên áp dụng: Muse Đánh giá ban đầu trích xuất frame gốc 90/100, da 23/25, thông số file (704×1248, 24fps, 5.000000 giây, 120 khung hình, 1.037.785 byte, MD5 be985e6f9128a26c37fe0f003106773f, SHA256 822308e6320e32be404a90647e4c8d9ad377de0a174d9bb00822ec3545bfe484) và kết luận trích xuất frame Muse vẫn không thay đổi.
+- Việc đóng băng theo giai đoạn của Bậc thầy chân dung V1.2 không bị ảnh hưởng bởi lỗi này: cơ sở đóng băng là các thử nghiệm và xếp hạng EXP-001-A, EXP-001-B, EXP-002 của chính Muse và không dựa trên xác minh độc lập của ChatGPT.
 
 # CHANGELOG — cinematic-video-master
 
-## V1.2 — 阶段性冻结、可投入实际创作 — 2026-12-02
+## V1.2 — Đóng băng theo từng giai đoạn, sẵn sàng để tạo thực sự — 2026-12-02
 
-- 状态：人像模块 Ultra-Realistic Portrait Engine V1.2 标记为**阶段性冻结、可投入实际创作**。
-- 冻结范围：不修改现有核心生成规则；后续仅按用户明确授权使用现有 V1.2 规则进行创作，不擅自升级或改动模块。解冻须由用户明确授权。
-- 验收依据：Clean Skin EXP-001-A（参考图，带备注通过，静态皮肤 Muse 原始 17/19，正式确认为 EXP-001 人物母版）、EXP-001-B（10 秒视频，皮肤动态稳定性通过 23/25，Level 1 未通过，抽帧初步 Muse 原始 80/100）、EXP-002（原生 5 秒视频，皮肤动态稳定性通过 23/25，Level 1 抽帧初步通过，抽帧初步 Muse 原始 90/100）。EXP-002 勘误：此前声称的 ChatGPT 独立文件检测及 20 节点抽帧未实际执行，不应作为有效独立实验数据，见本文件 EXP-002 勘误及 EXP-002 案例文件第 10.1 节；Muse 原始 90/100 保留，连续动态平滑度及音频仍未完成验收。
-- 明确记录：
-  - Clean Skin 已完成初步实战验证。
-  - Natural Skin 及 Luxury Beauty 尚未实测。
-  - 5 秒视频生成单次成功，但时长仍不可保证。
-  - 5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定。
-  - 保留全部历史实验及勘误记录。
-  - 不修改现有核心生成规则。
-- 本次操作性质：仅更新验收状态及相关文档（`SKILL.md` 现状描述与模块协作、`references/ultra-realistic-portrait.md` 第 16-17 节、`CHANGELOG.md` 本节、`INSTALL-NOTES.md` 冻结提示），未修改人像模块第 1-15 节核心创作规则，未修改 `cases/` 中的实验记录，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Trạng thái: module chân dung Ultra-Realistic Portrait Engine V1.2 được đánh dấu là **đóng băng theo giai đoạn, sẵn sàng để tạo thực tế**.
+- Phạm vi đóng băng: Không sửa đổi các quy tắc tạo cốt lõi hiện có; những sáng tạo tiếp theo sẽ chỉ sử dụng các quy tắc V1.2 hiện có khi được người dùng ủy quyền rõ ràng và không được phép nâng cấp hoặc thay đổi trái phép đối với các module. Việc giải phóng phải được người dùng ủy quyền rõ ràng.
+- Cơ sở chấp nhận: Clean Skin EXP-001-A (ảnh tham khảo, thông qua nhận xét, giao diện tĩnh Muse bản gốc 17/19, được xác nhận chính thức là nhân vật chính EXP-001), EXP-001-B (video 10 giây, độ ổn định động của giao diện đã vượt qua 23/25, Level 1 không thành công, trích xuất frame sơ bộ Muse bản gốc 80/100), EXP-002 (video gốc 5 giây, độ ổn định động của da đã vượt qua 23/25, Level 1 vượt qua trích xuất frame sơ bộ, điểm trích xuất frame sơ bộ của Muse 90/100). EXP-002 Corrigendum: Tính năng phát hiện file độc lập ChatGPT và trích xuất frame 20 nút đã được tuyên bố trước đây chưa được triển khai trên thực tế và không được coi là dữ liệu thử nghiệm độc lập hợp lệ. Xem Bản sửa đổi EXP-002 và Hồ sơ case EXP-002 Phần 10.1 của tài liệu này; Muse 90/100 gốc được giữ lại, độ mượt và âm thanh động liên tục vẫn chưa được chấp nhận.
+- Ghi rõ:
+ - Clean Skin đã hoàn tất xác minh thực chiến sơ bộ.
+ - Natural Skin và Luxury Beauty chưa được thử nghiệm.
+ - Việc tạo video 5 giây thành công một lần nhưng thời lượng vẫn không được đảm bảo.
+ - Các cảnh quay ngắn 5 giây có thể được sử dụng làm chiến lược sản xuất ưu tiên và không được khẳng định là ổn định hơn 10 giây.
+ - Lưu giữ tất cả các thí nghiệm lịch sử và hồ sơ lỗi.
+ - Không sửa đổi các quy tắc sáng tạo cốt lõi hiện có.
+- Bản chất của thao tác này: Chỉ trạng thái chấp nhận và các tài liệu liên quan được cập nhật (`SKILL.md` Mô tả trạng thái hiện tại và cộng tác module, `references/ultra-realistic-portrait.md` Phần 16-17, `CHANGELOG.md` Phần này, `INSTALL-NOTES.md` Prompt đóng băng), module chân dung Các quy tắc tạo cốt lõi Phần 1-15 không được sửa đổi, các bản ghi thử nghiệm trong `cases/` không được sửa đổi, không có hình ảnh hoặc video nào được tạo, không tiêu tốn hạn mức và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.
 
 ## V1.5-dev — 2026-12-02
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次升级为纯文本升级，仅修改本技能目录下的纯文本文件，未修改风景模块 `references/cinematic-landscape.md` 与运镜模块 `references/cinematic-camera-storyboard.md`，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已完整备份 V1.4-dev，备份路径：（local backup, not included in this release）（技能自动发现范围之外，30 个文件，含 `cases/` 11 个文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V1.4-dev → V1.5-dev；人像模块 Ultra-Realistic Portrait Engine V1.1 → V1.2；风景模块 Cinematic Landscape Engine 保持 V1.1，暂时冻结；运镜模块 Cinematic Camera & Storyboard Engine 保持 V1.0。
-- 升级依据：用户 2026-12-02 的 V1.2 升级方案原则性通过、补充设计七项、正式授权实施；V1.1 历史评分不追溯修改。
-- V1.2 暂不冻结正式版本，待跨会话调用测试及实际生成实验后再由用户决定是否冻结。
+- Nâng cấp này là nâng cấp văn bản thuần túy. Chỉ các file văn bản thuần túy trong thư mục skill này mới được sửa đổi. module phong cảnh `references/cinematic-landscape.md` và module camera movement `references/cinematic-camera-storyboard.md` không được sửa đổi. Phiên bản gốc `muse-video-prompt-skill` không được sửa đổi. Không có tập lệnh của bên thứ ba nào được cài đặt, không có phần phụ thuộc bổ sung nào được cài đặt, không có API bên ngoài nào được gọi, không có hình ảnh hoặc video nào được tạo, không sử dụng hạn mức tạo video và không có cảnh báo bảo mật nào được kích hoạt.
+- V1.4-dev đã được sao lưu đầy đủ trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi skill khám phá tự động, 30 file, bao gồm `cases/` 11 file như hiện tại) và phiên bản khôi phục được giữ lại. Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu; file trường hợp chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm đã lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V1.4-dev → V1.5-dev; module chân dung Ultra-Realistic Portrait Engine V1.1 → V1.2; module phong cảnh Cinematic Landscape Engine vẫn là V1.1, tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine vẫn là V1.0.
+- Cơ sở nâng cấp: Kế hoạch nâng cấp V1.2 của người dùng ngày 2026-12-02 đã được phê duyệt về nguyên tắc, có bảy thiết kế bổ sung và đã được ủy quyền chính thức để thực hiện; Điểm lịch sử V1.1 sẽ không được sửa đổi hồi tố.
+- Hiện tại phiên bản chính thức của V1.2 vẫn chưa bị đóng băng. Người dùng sẽ quyết định có nên đóng băng nó hay không sau khi thử nghiệm chéo phiên và tạo thử nghiệm thực tế.
 
-### 1. Cinematic Clean Skin — 用户专属审美偏好模块（新增，人像模块第 12 节）
+### 1. Điện ảnh Clean Skin — Module sở thích thẩm mỹ dành riêng cho người dùng (mới, module chân dung Phần 12)
 
-- 修改文件：`references/ultra-realistic-portrait.md` 新增第 12 节；`SKILL.md` 人像模块执行要点第 3 条、Workflow 第 2 条；`references/prompt-template.md` 新增“人像肤质约束（V1.2）”。
-- 修改内容：用户明确不喜欢人物面部出现大量雀斑、色斑、痘印、粗大毛孔及不均匀肤色；默认标准为干净、白皙、细腻、通透、均匀，无明显雀斑、色斑、痘印及面部瑕疵，保留细微真实皮肤纹理，不刻意强化毛孔，自然水润光泽，清透裸妆与高级电影级面部质感。
-- 三种肤质模式：Clean Skin（默认）、Natural Skin、Luxury Beauty；同一部片子中途不换模式，模式须写进提示词和案例记录。
-- 提示词按参考图生成与视频生成分别设计，不机械堆砌限制词；参考图生成用静态皮肤描述，视频生成用动态稳定性描述（见人像模块第 12.4 节与提示词模板）。
+- File sửa đổi: `references/ultra-realistic-portrait.md` Đã thêm Mục 12; `SKILL.md` module chân dung Điểm triển khai Phần 3, Workflow Phần 2; `references/prompt-template.md` Đã thêm "Ràng buộc chất da chân dung (V1.2)".
+- Nội dung sửa đổi: Người dùng rõ ràng không thích số lượng lớn tàn nhang, vết bẩn, vết mụn, lỗ chân lông to và màu da không đồng đều trên khuôn mặt nhân vật; Tiêu chuẩn mặc định là sạch sẽ, trắng, tinh tế, trong veo và đều màu màu, không có tàn nhang, vết bẩn, vết mụn và khuyết điểm trên khuôn mặt rõ ràng, giữ lại chất da thật tinh tế, không cố tình làm săn chắc lỗ chân lông, độ ẩm và độ bóng tự nhiên, trang điểm màu da trong suốt và kết cấu khuôn mặt chuẩn điện ảnh cao cấp.
+- Ba loại chế độ chất da: Clean Skin (mặc định), Natural Skin, Luxury Beauty; cùng một bộ phim không được thay đổi chế độ giữa chừng và chế độ phải được viết bằng prompt và hồ sơ case.
+- Prompt được thiết kế riêng biệt theo image-to-video và tạo video, không xếp chồng các từ hạn chế một cách máy móc; tham chiếu image-to-video được mô tả bằng giao diện tĩnh và việc tạo video được mô tả với độ ổn định động (xem module chân dung Phần 12.4 và Mẫu Prompt).
 
-### 2. 不可突破的质量底线（新增，人像模块第 12.1 节）
+### 2. Điểm mấu chốt về chất lượng không thể phá vỡ (mới được thêm, module chân dung Mục 12.1)
 
-- 修改文件：`references/ultra-realistic-portrait.md` 第 3 节补充、第 12.1 节；`SKILL.md` 人像模块执行要点；`references/prompt-template.md` 人像摄影约束。
-- 修改内容：禁止塑料皮肤、蜡像感、过度磨皮和人工锐化，设为不可突破的质量底线，不得因 Clean Skin 优先级而失效。优先级为：全局安全与成本规则 > 质量底线 > 用户当次明确要求 > 真实参考图的身份特征 > Clean Skin 默认标准 > V1.1 通用真实感规则。底线判定：毛孔、细微绒毛、唇纹全部消失，或皮肤出现均匀蜡质反光，即触线。
+- File sửa đổi: `references/ultra-realistic-portrait.md` Bổ sung Mục 3, Mục 12.1; `SKILL.md` module chân dung Điểm thực hiện; `references/prompt-template.md` Những hạn chế khi quay chân dung.
+- Nội dung đã sửa đổi: Da nhựa, hiệu ứng tượng sáp, làm mịn da quá mức và sharpening nhân tạo đều bị cấm, được đặt làm điểm mấu chốt về chất lượng không thể phá vỡ và sẽ không bị vô hiệu do mức độ ưu tiên Clean Skin. Ưu tiên là: các quy tắc về chi phí và an toàn toàn cầu > điểm mấu chốt về chất lượng > yêu cầu rõ ràng của người dùng vào thời điểm đó > đặc điểm nhận dạng của ảnh tham khảo thực > tiêu chuẩn mặc định Clean Skin > các quy tắc về ảnh thực tế chung V1.1. Nhận định điểm mấu chốt: lỗ chân lông, lông nhung mịn và đường viền môi đều đã biến mất hoặc da có phản xạ đồng nhất như sáp, đó là ngưỡng kích hoạt.
 
-### 3. 参考图肤质前置验收（新增，人像模块第 13 节）
+### 3. Ảnh tham khảo chất da trước khi nghiệm thu (mới bổ sung, module chân dung Mục 13)
 
-- 修改文件：`references/ultra-realistic-portrait.md` 新增第 13 节、第 7 节第 7 步；`SKILL.md` 人像模块执行要点第 4 条、Workflow 第 2 条；`references/prompt-template.md` 人像肤质约束。
-- 修改内容：视频生成之前先单独验收参考图肤质，检查肤色均匀度、雀斑 / 色斑 / 痘印、毛孔自然度、肤色与本人一致性、光泽自然度、身份性特征；结果分通过、带备注通过、不通过三档；不通过不得直接进入视频生成，须先向用户申请修正，修正方式由用户选，修正版另存新文件，不覆盖原参考图，修正后重新验收。
+- Sửa file: `references/ultra-realistic-portrait.md` Đã thêm Mục 13, Mục 7, Bước 7; `SKILL.md` module chân dung Điểm triển khai 4, Phần 2 của workflow; Ràng buộc chất da chân dung trong `references/prompt-template.md`.
+- Nội dung đã sửa đổi: Trước khi tạo video, vui lòng kiểm tra riêng ảnh tham khảo chất da, kiểm tra độ đồng đều của tông màu da, tàn nhang/đốm/vết mụn, độ tự nhiên của lỗ chân lông, độ đồng đều của màu da với từng người, độ bóng tự nhiên và đặc điểm nhận dạng; kết quả chia làm ba loại: đạt, đạt có nhận xét và trượt; nếu không vượt qua sẽ không được trực tiếp vào tạo video. Trước tiên, bạn phải nộp đơn xin sửa lỗi cho người dùng. Phương pháp hiệu chỉnh do người dùng lựa chọn. Phiên bản đã sửa sẽ được lưu dưới dạng file mới mà không ghi đè lên ảnh tham khảo gốc. Chấp nhận lại sau khi sửa chữa.
 
-### 4. 真实人物参考图身份保护（新增，人像模块第 12.3 节）
+### 4. Bảo vệ danh tính đối với ảnh tham khảo của người thật (mới, module chân dung Mục 12.3)
 
-- 修改文件：`references/ultra-realistic-portrait.md` 第 12.3 节；`SKILL.md` 人像模块执行要点第 3 条；`references/prompt-template.md` 人像肤质约束。
-- 修改内容：真实人物参考图本身的雀斑、痣、疤痕、胎记、肤色等身份特征，未经用户明确授权不得改变或移除。Clean Skin 完整标准只适用于 AI 生成的人物和参考图；真实照片只做视频连续性依据，不做美化；如需干净版，须明确授权，另存修正版，原图保留，修正后重新走前置验收。
+- File sửa đổi: `references/ultra-realistic-portrait.md` Mục 12.3; `SKILL.md` module chân dung Điểm thực hiện 3; Ràng buộc chất da chân dung trong `references/prompt-template.md`.
+- Nội dung sửa đổi: Không được thay đổi hoặc xóa các vết tàn nhang, nốt ruồi, vết sẹo, vết bớt, màu da và các đặc điểm nhận dạng khác trong ảnh tham khảo của người thật nếu không có sự cho phép rõ ràng của người dùng. Clean Skin Tiêu chuẩn hoàn chỉnh chỉ áp dụng cho các nhân vật và ảnh tham khảo do AI tạo ra; ảnh thật chỉ dùng làm cơ sở để video liên tục và không được tô điểm; nếu cần phiên bản sạch thì cần có sự cho phép rõ ràng, phiên bản sửa đổi phải được lưu riêng, ảnh gốc sẽ được giữ lại và quá trình nghiệm thu trước sẽ được thực hiện lại sau khi chỉnh sửa.
 
-### 5. 100 分质量评分体系补充（新增，人像模块第 10.1、10.2 节与第 14 节）
+### 5. Bổ sung hệ thống chấm điểm chất lượng 100 điểm (mới bổ sung, module chân dung Mục 10.1, 10.2 và 14)
 
-- 修改文件：`references/ultra-realistic-portrait.md` 第 10 节、第 14 节；`SKILL.md` 人像模块执行要点第 8 条、Workflow 第 5 条。
-- 修改内容：皮肤 25 分拆为肤色均匀度 8、纹理真实感 7、动态稳定性 6、光泽与妆感自然度 4；各评分子项最低为 0 分；90-100 分通过，80 至不足 90 分带备注通过，低于 80 分不通过；同一问题不得无依据重复扣分；动态指标未完成验收时只报告已确认分数、适用分母及待验收项，不提前给出完整总分；历史 V1.1 评分保持原样，不追溯修改。
-- 扣分示例：轻微肤色不均扣 1-3 分；单帧小斑点扣 3-5 分，多帧持续非预期斑点扣 5-8 分；毛孔被磨平或塑料感扣 5-10 分；肤色漂移扣 5-8 分。抽帧节点 0、2、4、6、8、9.5 秒，表情变化处加抽。
+- Sửa đổi văn bản: `references/ultra-realistic-portrait.md` Mục 10, Mục 14; `SKILL.md` module chân dung Điểm triển khai Phần 8, Phần workflow 5.
+- Nội dung sửa đổi: Da 25 được chia thành độ đồng đều màu da 8, kết cấu chân thực 7, độ ổn định năng động 6, độ bóng và độ tự nhiên của lớp trang điểm 4; điểm tối thiểu cho mỗi tiểu mục là 0 điểm; 90-100 điểm đạt, 80 đến dưới 90 điểm đạt nếu nhận xét, và dưới 80 điểm trượt; cùng một câu hỏi không thể được suy luận nhiều lần mà không có căn cứ; khi chỉ báo động chưa hoàn thành Việc nghiệm thu, chỉ báo cáo điểm đã xác nhận, mẫu số áp dụng và các hạng mục được chấp nhận và tổng điểm hoàn chỉnh không được đưa ra trước; Xếp hạng lịch sử V1.1 vẫn giữ nguyên và sẽ không được sửa đổi trở về trước.
+- Ví dụ bị trừ: 1-3 điểm nếu da không đều màu nhẹ; 3-5 điểm cho các điểm nhỏ trong một khung hình, 5-8 điểm cho các điểm cố định ngoài ý muốn trong nhiều khung hình; 5-10 điểm cho lỗ chân lông được làm mịn hoặc texture da nhựa; 5-8 điểm cho làn da trôi tông. Các nút khung được vẽ ở 0, 2, 4, 6, 8 và 9,5 giây và các điểm mà biểu thức thay đổi sẽ được thêm vào.
 
-### 6. 独立的用户审美否决机制（新增，人像模块第 14.2 节）
+### 6. Cơ chế phủ quyết thẩm mỹ của người dùng độc lập (mới, module chân dung Mục 14.2)
 
-- 修改文件：`references/ultra-realistic-portrait.md` 第 14.2 节；`SKILL.md` 人像模块执行要点第 8 条、Workflow 第 5 条。
-- 修改内容：否决与分数分开算；触发审美否决或质量硬底线时，无论综合评分多少，均不得自动通过。否决条件：运动或表情变化中凭空出现明显雀斑、色斑、痘印；出现成片色块或肤色不均；皮肤变塑料或蜡像；肤色明显漂移；为去斑而把本人特征磨掉了。触发后记为“审美否决，不通过”，下一步由用户定，不自动重试。
+- Sửa đổi văn bản: `references/ultra-realistic-portrait.md` Mục 14.2; `SKILL.md` module chân dung Điểm thực hiện Điều 8, Workflow Điều 5.
+- Nội dung sửa đổi: từ chối và tính điểm được tính riêng; khi sự từ chối về mặt thẩm mỹ hoặc điểm mấu chốt về chất lượng được kích hoạt, bất kể điểm toàn diện là bao nhiêu, nó sẽ không tự động được thông qua. Tình trạng đào thải: Tàn nhang, đốm và vết mụn rõ ràng xuất hiện bất ngờ khi tập thể dục hoặc thay đổi biểu hiện; xuất hiện các mảng màu hoặc màu da không đồng đều; da trở nên dẻo hoặc như sáp; màu da drift đáng kể; các đặc điểm cá nhân được cọ xát để loại bỏ tàn nhang. Sau khi kích hoạt sẽ ghi là "thẩm mỹ từ chối, không qua". Bước tiếp theo do người dùng xác định và sẽ không được tự động thử lại.
 
-### 7. 中文快捷调用：肤质模式口令（新增，SKILL.md）
+### 7. Câu lệnh nhanh tiếng Việt: chế độ chất da câu lệnh (mới, SKILL.md)
 
-- 修改文件：`SKILL.md` 中文快捷调用口令新增肤质模式口令小节。
-- 修改内容：“启动人像大师”默认 Clean Skin；“启动人像大师，精致通透肤质”：Clean Skin；“启动人像大师，自然肤质”：Natural Skin；“启动人像大师，高级精致肤质”：Luxury Beauty。支持自然语言识别，不要求用户记忆固定英文指令；意图不明确时先向用户确认肤质模式。
+- Sửa file: `SKILL.md` lệnh gọi nhanh tiếng Việt Thêm phần câu lệnh chế độ chất da.
+- Nội dung được sửa đổi: "khởi động bậc thầy chân dung" mặc định là Clean Skin; "khởi động bậc thầy chân dung, tinh tế và trong suốt chất da": Clean Skin; "khởi động bậc thầy chân dung, tự nhiên chất da": Natural Skin; "khởi động bậc thầy chân dung, nâng cao và tinh chỉnh chất da": Luxury Beauty. Hỗ trợ nhận dạng ngôn ngữ tự nhiên và không yêu cầu người dùng phải ghi nhớ các hướng dẫn tiếng Anh cố định; trước tiên hãy xác nhận với người dùng khi ý định không rõ ràng chế độ chất da.
 
-### 8. Clean Skin EXP-001 对照实验方案（新增，人像模块第 15 节）
+### 8. Clean Skin Giao thức thử nghiệm có kiểm soát EXP-001 (Mới, module chân dung Mục 15)
 
-- 修改文件：`references/ultra-realistic-portrait.md` 新增第 15 节。
-- 修改内容：拆分为两个独立阶段。A 阶段：参考图肤质模式对照实验，同一人物、同一构图、同一光线，只换肤质模式，各生成一张参考图并走前置验收。B 阶段：使用同一张已验收参考图，控制其他变量不变，仅调整视频肤质提示词，比较动态稳定性。记录随机种子、模型版本及生成参数，无法获取的参数明确标记为未知；每次生成须经用户单独授权，不自动重试；不得将单样本结果推广为普遍规律。本实验尚未执行，以下为方案，不作性能结论。
+- File sửa đổi: `references/ultra-realistic-portrait.md` Đã thêm mục 15.
+- Nội dung sửa đổi: Chia thành 2 giai đoạn độc lập. Giai đoạn A: Thử nghiệm điều khiển ảnh tham khảo chế độ chất da, cùng một nhân vật, cùng bố cục, cùng ánh sáng, chỉ thay đổi chế độ chất da, mỗi ảnh tạo ra một ảnh tham khảo và thực hiện nghiệm thu trước. Giai đoạn B: Sử dụng cùng một ảnh tham khảo được chấp nhận, kiểm soát các biến khác không thay đổi và chỉ điều chỉnh các prompt video chất da để so sánh độ ổn định động. Ghi lại các tham số seed, phiên bản mô hình và lần tạo ngẫu nhiên, và các tham số không thể lấy được được đánh dấu rõ ràng là không xác định; mỗi lần tạo phải được người dùng ủy quyền riêng và không có việc thử lại tự động; kết quả của một mẫu không được coi là quy tắc chung. Thí nghiệm này vẫn chưa được thực hiện. Sau đây là một kế hoạch và không thể rút ra kết luận về hiệu năng.
 
-### 9. 版本管理与文件清单
+### 9. Quản lý phiên bản và danh sách file
 
-- 新增内容：人像模块第 12-16 节；`SKILL.md` 版本记录新增 V1.5-dev 条目。
-- 更新文件：`SKILL.md`（版本 V1.5-dev、前言、人像模块快捷口令新增肤质模式、人像模块 V1.2 与执行要点第 3-9 条、Workflow 第 2、5 条、模块协作、版本记录）、`references/ultra-realistic-portrait.md`（V1.2，新增第 12-16 节，更新第 3、7、10 节）、`references/prompt-template.md`（人像摄影约束更新为 V1.2，新增人像肤质约束）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V1.5-dev 说明）。
-- 未修改文件：`references/cinematic-landscape.md`（风景模块 V1.1，冻结），`references/cinematic-camera-storyboard.md`（运镜模块 V1.0），`cases/` 中的全部实验记录，原版 `muse-video-prompt-skill`。
-- 本节即为本次升级的完整修改记录，含修改内容、修改原因和待验证假设。
+- Nội dung mới: module chân dung Mục 12-16; `SKILL.md` Đã thêm mục nhập V1.5-dev vào bản ghi phiên bản.
+- Cập nhật file: `SKILL.md` (phiên bản V1.5-dev, lời nói đầu, module chân dung Câu lệnh nhanh mới chế độ chất da, module chân dung V1.2 và các điểm triển khai 3-9, Workflow 2, 5, cộng tác module, bản ghi phiên bản), `references/ultra-realistic-portrait.md` (V1.2, phần mới 12-16, cập nhật phần 3, 7, 10), `references/prompt-template.md` (hạn chế quay chân dung được cập nhật lên V1.2, chân dung mới chất da ràng buộc), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (tiêu đề và mô tả V1.5-dev).
+- File chưa sửa đổi: `references/cinematic-landscape.md` (module phong cảnh V1.1, bị đóng băng), `references/cinematic-camera-storyboard.md` (module camera movement V1.0), tất cả các bản ghi thử nghiệm trong `cases/`, gốc `muse-video-prompt-skill`.
+- Phần này là bản ghi sửa đổi đầy đủ của bản nâng cấp này, bao gồm nội dung sửa đổi, lý do sửa đổi và các giả định cần được xác minh.
 
-### V1.5-dev 冲突检查报告
+### Báo cáo kiểm tra xung đột V1.5-dev
 
-- 版本一致性：通过。SKILL.md、CHANGELOG.md、INSTALL-NOTES.md 均为 V1.5-dev；人像模块 Ultra-Realistic Portrait Engine 为 V1.2（暂不冻结）；风景模块 Cinematic Landscape Engine 为 V1.1（冻结）；运镜模块 Cinematic Camera & Storyboard Engine 为 V1.0。
-- 升级前 SHA256：人像模块 `b5d46661be2f865e67a6accc22b95667e7748a110fbdf578fcef36051ac0269b`，与 V1.1 冻结值一致，已在备份前核对；备份目录 SHA256 与升级前一致，已复核。
-- 风景模块冻结：通过。`references/cinematic-landscape.md` SHA256 升级前后一致，未改动，升级前后均为：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，已复核。
-- 运镜模块：通过。`references/cinematic-camera-storyboard.md` SHA256 升级前后一致，未改动，升级前后均为：`7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d`，已复核。
-- 实验记录保留：通过。`cases/` 中的全部实验记录未修改；备份目录中保存了 11 个案例文件 V1.4-dev 时原样，仅作备份，不覆盖 `cases/`。
-- 规则冲突：已解决，无未解决的规则冲突。Clean Skin 与 V1.1 真实感规则的三处张力已在人像模块第 12.1 节用优先级写明：质量底线高于 Clean Skin；“均匀干净”以保留细微真实纹理为界；“水润光泽”只写成光线带来的自然光泽；“白皙”不适用于擅自改变真实人物参考图肤色。真实人物身份特征优先级高于 Clean Skin 默认标准，未经授权不得改变或移除。
-- 验收规则一致性：通过。人像模块第 10、14 节、SKILL.md Workflow 第 5 条、提示词模板人像肤质约束均一致：皮肤 25 分拆分、通过线、同一问题不得无依据重复扣分、子项最低 0 分、动态待验收只报告已确认分数与适用分母、否决与底线触发时不得自动通过、历史 V1.1 评分不追溯修改。
-- 安全规则：通过。人像模块第 11、16 节与全局 Operating Rules 一致；本次升级未生成图片或视频、未调用外部服务、未安装脚本或依赖、未触发安全警告。
-- 快捷口令：通过。“启动人像大师”默认 Clean Skin；三个肤质模式口令与风景、运镜口令无重叠；自然语言触发以用户意图为准，意图不明确时先确认。
+- Tính nhất quán của phiên bản: Đạt. SKILL.md, CHANGELOG.md, INSTALL-NOTES.md đều là V1.5-dev; module chân dung Ultra-Realistic Portrait Engine là V1.2 (chưa bị đóng băng); module phong cảnh Cinematic Landscape Engine là V1.1 (đông lạnh); module camera movement Cinematic Camera & Storyboard Engine là V1.0.
+- SHA256 trước khi nâng cấp: module chân dung `b5d46661be2f865e67a6accc22b95667e7748a110fbdf578fcef36051ac0269b`, phù hợp với giá trị cố định V1.1 và đã được xác minh trước khi sao lưu; thư mục sao lưu SHA256 phù hợp với thư mục đó trước khi nâng cấp và đã được xem xét.
+- module phong cảnh Đóng băng: Đạt. `references/cinematic-landscape.md` SHA256 nhất quán trước và sau khi nâng cấp và không bị thay đổi. Đó là: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69` trước và sau khi nâng cấp, đã được xem xét lại.
+- module camera movement: Đạt. `references/cinematic-camera-storyboard.md` SHA256 nhất quán trước và sau khi nâng cấp và không bị thay đổi. Đó là: `7d28807d5d328b67f4398b6fe5fa31a38540b189623fccf474795f4be5bd401d` trước và sau khi nâng cấp, đã được xem xét lại.
+- Lưu giữ hồ sơ thí nghiệm: Đạt. Tất cả các bản ghi thử nghiệm trong `cases/` chưa được sửa đổi; 11 file trường hợp V1.4-dev được lưu trong thư mục sao lưu như cũ và chỉ được sử dụng để sao lưu mà không ghi đè `cases/`.
+- Xung đột quy tắc: Đã giải quyết, không có xung đột quy tắc nào chưa được giải quyết. Ba điểm căng thẳng giữa Clean Skin và quy tắc chủ nghĩa hiện thực V1.1 đã được nêu ở mức độ ưu tiên trong Phần 12.1 của module chân dung: điểm mấu chốt về chất lượng cao hơn Clean Skin; "đồng nhất và sạch sẽ" được định nghĩa là giữ lại các kết cấu thực tế tinh tế; "nước bóng" chỉ được viết là độ bóng tự nhiên do ánh sáng mang lại; "công bằng" không áp dụng cho những thay đổi trái phép đối với màu da của ảnh tham khảo của người thật. Đặc điểm nhận dạng của người thật có mức độ ưu tiên cao hơn tiêu chuẩn mặc định Clean Skin và không thể thay đổi hoặc xóa nếu không được phép.
+- Tính nhất quán của quy tắc chấp nhận: Đạt. module chân dung Phần 10, 14, SKILL.md Mục workflow 5, Chân dung mẫu prompt chất da Các ràng buộc nhất quán: da được chia thành 25 điểm, vượt qua, cùng một câu hỏi không thể bị trừ nhiều lần mà không có cơ sở, mục phụ tối thiểu là 0 điểm, chỉ có điểm được xác nhận và mẫu số áp dụng được báo cáo cho Việc nghiệm thu linh hoạt, từ chối và kích hoạt điểm mấu chốt không được phép tự động vượt qua và điểm V1.1 lịch sử không có hiệu lực hồi tố đã sửa đổi.
+- Quy tắc an toàn: Đã đạt. module chân dung Phần 11 và 16 nhất quán với Operating Rules toàn cầu; bản nâng cấp này không tạo ra hình ảnh hoặc video, gọi các dịch vụ bên ngoài, cài đặt tập lệnh hoặc phần phụ thuộc hay kích hoạt cảnh báo bảo mật.
+- Câu lệnh nhanh: Đã qua. "khởi động bậc thầy chân dung" mặc định là Clean Skin; ba câu lệnh chế độ chất da không trùng với câu lệnh khung cảnh và nhân bản; kích hoạt ngôn ngữ tự nhiên dựa trên ý định của người dùng. Nếu ý định không rõ ràng, hãy xác nhận trước.
 
-### 开发性质与范围
+### Tính chất và phạm vi phát triển
 
-- 本次开发为纯文本开发，仅新增一个专业模块文件并修改主技能调用入口与相关文档，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md` 与风景模块 `references/cinematic-landscape.md` 的核心模块文件，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份相关文件，备份路径：（local backup, not included in this release）（技能自动发现范围之外，内含 V1.3-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001、EXP-002 与人像 EXP-002 的案例文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/cinematic-camera-storyboard.md` 即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V1.3-dev → V1.4-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.1，仍为初步实战验收通过、暂时冻结状态；风景模块 Cinematic Landscape Engine 保持 V1.1，仍为阶段性可用、暂时冻结状态；新增运镜模块 Cinematic Camera & Storyboard Engine V1.0。
-- 开发依据：用户 2026-12-02 的 V1.4-dev 开发授权，十三项要求逐项落入新模块第 1-13 节，另增第 14 节实验经验（本模块尚未经过正式实战验证）。
-- 中文快捷口令新增“启动运镜大师”，调用运镜模块 V1.0；“启动人像大师”与“启动风景大师”继续有效，无重叠。
+- Sự phát triển này là sự phát triển văn bản thuần túy. Nó chỉ thêm một file module chuyên nghiệp và sửa đổi lối vào cuộc gọi skill chính và các tài liệu liên quan. Các file module lõi cố định của module chân dung `references/ultra-realistic-portrait.md` và module phong cảnh `references/cinematic-landscape.md` không được sửa đổi. `muse-video-prompt-skill` ban đầu không được sửa đổi. Không có tập lệnh của bên thứ ba nào được cài đặt. Không có phụ thuộc bổ sung được cài đặt. Không có API bên ngoài nào được gọi. Không có hình ảnh hoặc video được tạo ra. Không có hạn mức tạo video nào được sử dụng. Không có cảnh báo bảo mật nào được kích hoạt.
+- Các file liên quan đã được sao lưu trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi skill khám phá tự động, bao gồm phiên bản V1.3-dev `SKILL.md`, `CHANGELOG.md`, `INSTALL-NOTES.md`, `references/cinematic-landscape.md`, `references/prompt-template.md`, `references/ultra-realistic-portrait.md` và các file case EXP-001, EXP-002 và EXP-002 chân dung hiện có) và phiên bản khôi phục được giữ lại. Phương pháp khôi phục: ghi đè file tương ứng bằng file trong thư mục sao lưu và xóa `references/cinematic-camera-storyboard.md` mới được thêm vào; file trường hợp sẽ chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm được lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V1.3-dev → V1.4-dev; module chân dung Ultra-Realistic Portrait Engine vẫn là V1.1, vẫn vượt qua giai đoạn nghiệm thu chiến đấu sơ bộ và tạm thời bị đóng băng; module phong cảnh Cinematic Landscape Engine vẫn là V1.1, vẫn có sẵn theo từng giai đoạn và tạm thời bị đóng băng; module camera movement Cinematic Camera & Storyboard Engine V1.0 được thêm vào.
+- Cơ sở phát triển: Giấy phép phát triển V1.4-dev của người dùng ngày 2026-12-02. Mười ba yêu cầu lần lượt rơi vào Phần 1-13 của module mới và Phần 14 bổ sung được thêm vào để trải nghiệm thử nghiệm (module này vẫn chưa được xác minh chính thức trong thực chiến).
+- lệnh nhanh tiếng Việt thêm "khởi động bậc thầy camera movement" và gọi module camera movement V1.0; "khởi động bậc thầy chân dung" và "khởi động bậc thầy phong cảnh" tiếp tục hợp lệ mà không bị trùng lặp.
 
-### 1. 核心创作原则（新模块第 1 节）
+### 1. Nguyên tắc sáng tạo cốt lõi (Phần 1 module mới)
 
-- 修改文件：新增 `references/cinematic-camera-storyboard.md` 第 1 节；`SKILL.md` 运镜模块执行要点第 11 条、兼容性提醒。
-- 修改内容：镜头服务于叙事、情绪和视觉表达，而不是单纯炫技；优先保证主体稳定、画面真实、构图合理、运动自然和镜头连续性；复杂运镜不代表高级摄影；不得承诺底层视频模型能够精确执行所有运镜指令；运镜、景别、叙事、表演、环境是同一创作整体；本模块规则属于创作策略与初步工程建议，不代表已验证的模型性能规律。
+- Sửa file: Thêm `references/cinematic-camera-storyboard.md` Mục 1; `SKILL.md` module camera movement Điểm triển khai 11, Prompt về tính tương thích.
+- Nội dung được sửa đổi: Ống kính phục vụ việc thể hiện câu chuyện, cảm xúc và hình ảnh, thay vì chỉ thể hiện các skill; ưu tiên đảm bảo chủ thể ổn định, hình ảnh chân thực, bố cục hợp lý, chuyển động tự nhiên và tính liên tục của ống kính; chuyển động phức tạp của máy quay không thể hiện khả năng quay tiên tiến; không thể hứa hẹn mô hình video nền tảng sẽ thực hiện chính xác tất cả các hướng dẫn camera movement; camera movement, phong cảnh, tường thuật, diễn xuất và môi trường đều là một tổng thể sáng tạo giống nhau; các quy tắc của module này thuộc về các chiến lược sáng tạo và đề xuất kỹ thuật sơ bộ, đồng thời không đại diện cho các quy tắc hiệu năng mô hình đã được chứng minh.
 
-### 2. 专业景别体系（新模块第 2 节）
+### 2. Hệ thống cỡ cảnh chuyên nghiệp (Phần 2 của module mới)
 
-- 修改文件：新增模块第 2 节（2.1-2.7 及选用纪律）；`SKILL.md` 运镜模块执行要点第 3 条；`references/prompt-template.md` 运镜与分镜摄影约束。
-- 修改内容：建立七种景别知识库：大远景 Extreme Wide Shot、远景 Wide Shot、全景 Full Shot、中景 Medium Shot、中近景 Medium Close-up、特写 Close-up、极致特写 Extreme Close-up。每种景别包含定义、构图特点、叙事作用、情绪表达、适用场景、英文提示词表达和常见失败风险七项。单个 10 秒镜头默认只使用一种主要景别，景别变化须写明理由与时间点。
+- File đã sửa đổi: Module mới phần 2 (2.1-2.7 và quy tắc lựa chọn); `SKILL.md` module camera movement Điểm thực hiện 3; `references/prompt-template.md` Những hạn chế về camera movement và quay storyboard.
+- Nội dung sửa đổi: Thiết lập nền tảng kiến thức cho bảy loại cảnh: Chụp cực rộng, Chụp rộng, Chụp toàn cảnh, Chụp trung bình, Cận cảnh trung bình, Cận cảnh và Cận cảnh cực độ. Mỗi loại cảnh bao gồm bảy mục: định nghĩa, đặc điểm bố cục, chức năng tường thuật, biểu hiện cảm xúc, cảnh áp dụng, cách diễn đạt prompt bằng tiếng Anh và các rủi ro thất bại thường gặp. Theo mặc định, một cảnh quay dài 10 giây chỉ sử dụng một cỡ cảnh chính và phải nêu rõ lý do cũng như thời điểm thay đổi cảnh.
 
-### 3. 专业运镜体系（新模块第 3 节）
+### 3. Hệ thống camera movement chuyên nghiệp (Phần 3 của module mới)
 
-- 修改文件：新增模块第 3 节（3.1-3.13 及选用纪律）；`SKILL.md` 运镜模块执行要点第 4 条；`references/prompt-template.md` 运镜与分镜摄影约束。
-- 修改内容：建立十三类镜头运动知识库：固定机位 Static Shot、推镜头 Dolly In、拉镜头 Dolly Out、横向移动 Truck、跟拍 Tracking Shot、摇镜头 Pan、俯仰镜头 Tilt、升降镜头 Crane / Pedestal、环绕镜头 Orbit、光学变焦 Zoom、焦点转换 Rack Focus、第一人称视角 POV、无人机航拍 Aerial Shot。明确区分物理机位运动、光学变焦、焦点变化和拍摄视角，不得混为一谈。每种方式包含运动定义、视觉效果、情绪作用、适用场景、英文指令、模型执行风险及验收方法七项。单个 10 秒镜头默认只使用一种主要机位运动，复合运镜属于高风险。
+- File sửa đổi: Module mới phần 3 (3.1-3.13 và các môn tuyển chọn); `SKILL.md` module camera movement Điểm thực hiện 4; `references/prompt-template.md` Những hạn chế về camera movement và quay storyboard.
+- Nội dung sửa đổi: Thiết lập nền tảng kiến thức về mười ba loại camera movement: máy quay cố định Static Shot, push-in Dolly In, pull-out Dolly Out, lateral camera movement Truck, tracking shot Tracking Shot, pan Pan, tilt Tilt, crane movement Crane/Pedestal, orbit shot Orbit, optical zoom Zoom, rack focus Rack Focus, first-person POV POV, drone aerial shot Aerial shot. Phân biệt rõ ràng chuyển động vật lý của máy quay, optical zoom, rack focus và góc quay và không trộn lẫn chúng với nhau. Mỗi phương pháp bao gồm bảy mục: định nghĩa chuyển động, hiệu ứng hình ảnh, hiệu ứng cảm xúc, kịch bản áp dụng, hướng dẫn bằng tiếng Anh, rủi ro khi thực hiện mô hình và phương pháp chấp nhận. Theo mặc định, một cảnh quay dài 10 giây chỉ sử dụng một camera movement chính và chuyển động kết hợp có rủi ro cao.
 
-### 4. Camera Decision Engine（新模块第 4 节）
+### 4. Camera Decision Engine (Module mới Phần 4)
 
-- 修改文件：新增模块第 4 节；`SKILL.md` 运镜模块快捷口令、运镜模块执行要点第 2 条、Workflow 第 1、2 条。
-- 修改内容：生成提示词之前依次判断 12 项：1 创作目标与故事主题、2 单镜头或多镜头、3 主要主体及视觉重点、4 情绪、5 景别、6 拍摄角度、7 主要镜头运动、8 运镜风险等级、9 文生或图生、10 参考图与目标画幅是否一致、11 镜头时长与可执行性、12 验收标准及备用技术路线。不确定的信息优先根据上下文判断，只有影响创作结果的重要信息才询问用户。
+- File đã sửa đổi: Đã thêm phần module 4; `SKILL.md` module camera movement Câu lệnh nhanh, module camera movement Điểm thực hiện 2, Workflow 1 và 2.
+- Nội dung sửa đổi: Trước khi tạo prompt, hãy đánh giá 12 mục theo trình tự: 1. Mục tiêu sáng tạo và chủ đề câu chuyện, 2. Một cảnh hoặc nhiều cảnh, 3. Chủ đề chính và tiêu điểm hình ảnh, 4. Cảm xúc, 5. Phong cảnh, 6. Góc quay, 7. Camera movement chính, 8. Mức độ rủi ro khi vận hành máy quay, 9. text-to-video hoặc image-to-video, 10. Liệu ảnh tham khảo có phù hợp với tỷ lệ khung hình mục tiêu hay không, 11. Thời lượng chụp và khả năng thực thi, 12. Tiêu chí chấp nhận và các lộ trình kỹ thuật thay thế. Thông tin không chắc chắn trước tiên được đánh giá dựa trên ngữ cảnh và chỉ những thông tin quan trọng ảnh hưởng đến kết quả sáng tạo mới được yêu cầu người dùng.
 
-### 5. 电影叙事与构图（新模块第 5 节）
+### 5. Tường thuật và bố cục phim (Phần 5 module mới)
 
-- 修改文件：新增模块第 5 节；`SKILL.md` 运镜模块执行要点第 5 条。
-- 修改内容：建立镜头类型（建立镜头、主体镜头、情绪镜头、细节镜头、反应镜头、结束镜头）；构图原则（三分法、中心构图、对称构图、引导线、留白、前中后景）并说明适用条件，避免机械套用；拍摄角度（平视、仰视、俯视、过肩视角、主观视角）；180 度轴线原则、视线匹配、运动方向一致性、动作衔接、构图衔接、光线衔接和色彩连续性。
+- Chỉnh sửa file: Thêm module phần 5; `SKILL.md` module camera movement Điểm thực hiện Phần 5.
+- Nội dung sửa đổi: Thiết lập các loại cảnh quay (cảnh thiết lập, cỡ cảnh chính, cảnh cảm xúc, cảnh chi tiết, cảnh phản ứng, cảnh kết thúc); nguyên tắc bố cục (quy tắc một phần ba, bố cục trung tâm, bố cục đối xứng, đường dẫn, khoảng trống, cảnh trước, giữa và sau) và giải thích các điều kiện áp dụng để tránh áp dụng máy móc; góc quay (chính diện, hướng lên trên, trên cao, qua vai, góc nhìn chủ quan); Nguyên tắc trục 180 độ, khớp tầm nhìn, nhất quán hướng chuyển động, kết nối hành động, kết nối bố cục, kết nối ánh sáng và tính liên tục của màu sắc.
 
-### 6. 长视频自动分镜引擎（新模块第 6 节）
+### 6. Công cụ phân cảnh tự động video dài (module mới Phần 6)
 
-- 修改文件：新增模块第 6 节；`SKILL.md` Workflow 第 1、4 条、Output Contract、兼容性提醒；`references/prompt-template.md` 运镜与分镜摄影约束。
-- 修改内容：支持 30、60、90、180 秒及用户自定义时长的分镜规划；当前单次生成按实际工具支持的时长上限执行，单条约 10 秒，不得将长视频规划冒充一次性长视频生成能力；根据故事结构、情绪变化和镜头作用拆解，不机械地将所有镜头设置为相同长度；每个镜头输出 15 项字段（镜头编号、起止时间、镜头时长、叙事目的、景别与拍摄角度、画面内容、主体动作、运镜方式、光线与色彩、人物或环境一致性要求、参考图需求、独立英文视频提示词、前后镜头衔接方案、音乐或环境声音建议、风险等级及备用方案）；区分生成素材时长与最终剪辑使用时长；默认先完成完整分镜方案，经用户确认后再逐个生成，不自动批量消耗额度。
+- File sửa đổi: module mới phần 6; `SKILL.md` Mục workflow 1, 4, Output Contract, prompt về tính tương thích; `references/prompt-template.md` Các hạn chế về camera movement và quay storyboard.
+- Nội dung được sửa đổi: hỗ trợ lập kế hoạch storyboard 30, 60, 90, 180 giây và thời lượng do người dùng xác định; việc tạo đơn hiện tại được tạo theo giới hạn thời lượng tối đa mà công cụ thực tế hỗ trợ, tức là khoảng 10 giây. Không được sử dụng quy hoạch video dài làm khả năng tạo video dài một lần; việc tháo dỡ dựa trên cấu trúc câu chuyện, sự thay đổi cảm xúc và vai trò cảnh quay, đồng thời tất cả các cảnh quay không được thiết lập một cách máy móc theo cùng một độ dài; mỗi cảnh quay xuất ra 15 trường thông tin mục (số cảnh quay, thời gian bắt đầu và kết thúc, thời lượng cảnh quay, mục đích tường thuật, cỡ cảnh và góc quay chụp, nội dung hình ảnh, chuyển động của chủ thể, phương pháp camera movement, ánh sáng và màu sắc, yêu cầu về tính nhất quán của nhân vật hoặc môi trường, yêu cầu ảnh tham khảo, prompt video bằng tiếng Anh độc lập, kế hoạch ghép cảnh trước và sau, đề xuất âm nhạc hoặc âm thanh môi trường, mức độ rủi ro và kế hoạch dự phòng); phân biệt thời gian tạo tài liệu và thời gian chỉnh sửa cuối cùng; theo mặc định, kế hoạch storyboard hoàn chỉnh được hoàn thành trước tiên, sau đó được tạo lần lượt sau khi người dùng xác nhận và hạn mức không được tự động sử dụng theo đợt.
 
-### 7. 跨镜头一致性系统（新模块第 7 节）
+### 7. Hệ thống nhất quán xuyên suốt (module mới Phần 7)
 
-- 修改文件：新增模块第 7 节；`SKILL.md` 运镜模块执行要点第 7 条。
-- 修改内容：建立 Continuity Bible 连续性档案，记录人物面部特征、发型、服装、道具、环境、时间、天气、光线方向、色彩基调、空间方向及关键动作；优先复用经过确认的参考素材；如工具支持，可建议使用上一镜头尾帧作为下一镜头参考，但须说明身份漂移、画质衰减和误差累积风险；不得承诺人物或场景绝对一致。
+- Chỉnh sửa file: Thêm module mới phần 7; `SKILL.md` module camera movement Điểm thực hiện Phần 7.
+- Nội dung được sửa đổi: Tạo file liên tục Continuity Bible để ghi lại các đặc điểm khuôn mặt, kiểu tóc, quần áo, đạo cụ, môi trường, thời gian, thời tiết, hướng ánh sáng, tông màu, hướng không gian và các hành động chính; ưu tiên tái sử dụng các mẫu chuẩn đã được xác nhận; nếu công cụ hỗ trợ, bạn nên sử dụng khung hình cuối cùng của ảnh chụp trước làm tham chiếu cho ảnh chụp tiếp theo, nhưng phải giải thích rõ nguy cơ sai lệch danh tính, suy giảm chất lượng hình ảnh và tích lũy lỗi; các nhân vật hoặc cảnh không được hứa hẹn là nhất quán tuyệt đối.
 
-### 8. 音乐与剪辑协作（新模块第 8 节）
+### 8. Hợp tác âm nhạc và chỉnh sửa (Phần 8 module mới)
 
-- 修改文件：新增模块第 8 节；`SKILL.md` 运镜模块执行要点第 8 条、Output Contract；`references/prompt-template.md` 运镜与分镜摄影约束。
-- 修改内容：支持根据用户提供的音乐时长、歌词、段落结构、节拍信息设计分镜；只有工具实际支持音频分析并成功读取时，才能报告实测 BPM、节拍点和音乐时间节点，否则明确标注为人工提供或估算信息；输出适合剪映等后期工具使用的镜头排序、剪辑时间表、转场建议和音乐同步方案；不得声称已经自动操作剪映或完成实际剪辑，除非真实执行并验证。
+- Sửa đổi file: Đã thêm module phần 8; `SKILL.md` module camera movement Điểm thực hiện Mục 8, Output Contract; `references/prompt-template.md` Những hạn chế về camera movement và quay storyboard.
+- Chỉnh sửa nội dung: Hỗ trợ thiết kế storyboard dựa trên thời lượng nhạc, lời bài hát, cấu trúc đoạn văn, beat do người dùng cung cấp; chỉ khi công cụ thực sự hỗ trợ phân tích âm thanh và đọc thành công thì BPM, điểm nhịp và nút thời gian âm nhạc đã đo mới có thể được báo cáo, nếu không, nó sẽ được đánh dấu rõ ràng là thông tin được cung cấp theo cách thủ công hoặc ước tính; trình tự cảnh quay đầu ra, lịch chỉnh sửa, đề xuất chuyển tiếp và kế hoạch đồng bộ hóa âm nhạc phù hợp để các công cụ hậu kỳ như CapCut sử dụng; không tuyên bố đã tự động thao tác CapCut hoặc hoàn thành dựng thật, trừ khi nó thực sự được thực hiện và xác minh.
 
-### 9. 运镜风险与成本控制（新模块第 9 节）
+### 9. Kiểm soát rủi ro và chi phí hoạt động (module mới Phần 9)
 
-- 修改文件：新增模块第 9 节；`SKILL.md` 运镜模块执行要点第 9 条、兼容性提醒。
-- 修改内容：继承风景大师的低、中、高风险分级原则，风险等级属于初步工程建议，不代表全面实测结果；继承两次同类问题未改善即重新评估技术路线的成本控制规则；记录此前两次风景实验的运镜失败经验（EXP-001 要求推进观察为拉远/升高，EXP-002 优化提示词后仍未执行向前飞行），不修改原始案例，不将失败结果推广为所有场景的普遍规律。
+- File sửa đổi: module mới phần 9; `SKILL.md` module camera movement Điểm triển khai phần 9, nhắc nhở về tính tương thích.
+- Nội dung sửa đổi: Kế thừa nguyên tắc phân loại rủi ro thấp, trung bình và cao của Bậc thầy phong cảnh. Mức độ rủi ro là những đề xuất kỹ thuật sơ bộ và không thể hiện kết quả đo lường thực tế toàn diện; kế thừa quy tắc kiểm soát chi phí đánh giá lại lộ trình kỹ thuật nếu các vấn đề tương tự không được cải thiện hai lần; ghi lại trải nghiệm thất bại của hai thử nghiệm phong cảnh trước đó (EXP-001 yêu cầu thu nhỏ/nâng lên quan sát lực đẩy, EXP-002 vẫn không thực hiện chuyến bay về phía trước sau khi tối ưu hóa prompt). Trường hợp ban đầu sẽ không được sửa đổi và kết quả lỗi sẽ không được coi là quy tắc chung cho tất cả các tình huống.
 
-### 10. 质量验收体系（新模块第 10 节）
+### 10. Hệ thống nghiệm thu chất lượng (Module mới Phần 10)
 
-- 修改文件：新增模块第 10 节；`SKILL.md` 运镜模块执行要点第 10 条、模块协作、Workflow 第 5 条、Output Contract；`references/prompt-template.md` 运镜与分镜摄影约束。
-- 修改内容：建立独立 100 分评价体系：叙事与情绪表达 20、景别与构图准确性 15、运镜指令执行准确性 20、镜头运动自然程度 15、主体与场景稳定性 15、镜头连续性与衔接 15。单镜头任务不适用的项目标注 N/A，并报告实际适用满分；未确认的动态项目标注待验收，不计入已确认得分；视觉美感不能抵消核心指令执行失败。
+- Sửa đổi file: Đã thêm module phần 10; `SKILL.md` module camera movement Điểm triển khai phần 10, cộng tác module, Workflow phần 5, Output Contract; `references/prompt-template.md` Các hạn chế về camera movement và quay storyboard.
+- Nội dung sửa đổi: Thiết lập hệ thống đánh giá 100 điểm độc lập: Diễn đạt tường thuật và cảm xúc 20. Độ chính xác của khung cảnh và bố cục 15. Độ chính xác khi thực hiện hướng dẫn camera movement 20. Độ tự nhiên của camera movement 15. Tính ổn định của chủ thể và cảnh 15. Tính liên tục và kết nối của các cảnh quay 15. Các mục không áp dụng cho nhiệm vụ ống kính đơn được đánh dấu N/A và báo cáo điểm đầy đủ áp dụng thực tế; các mục động chưa được xác nhận sẽ được đánh dấu để nghiệm thu và không được tính vào điểm đã xác nhận; vẻ đẹp trực quan không thể bù đắp được sự thất bại trong việc thực hiện lệnh cốt lõi.
 
-### 11. 模块协作（新模块第 11 节）
+### 11. Cộng tác theo module (Module mới Phần 11)
 
-- 修改文件：新增模块第 11 节；`SKILL.md` 模块协作、Operating Rules 第 9 条。
-- 修改内容：人像大师负责人物真实性与表演，风景大师负责环境真实性与空间表现，运镜大师负责景别、镜头语言、叙事分镜及镜头衔接；多模块同时使用时，根据用户主要创作目标确定主模块，并明确镜头运动、人物表演、环境变化之间的优先级；不得擅自覆盖已冻结模块的核心规则。
+- Các file đã sửa đổi: Đã thêm phần module mới 11; `SKILL.md` Hợp tác module, Operating Rules Điều 9.
+- Nội dung được sửa đổi: Bậc thầy chân dung chịu trách nhiệm về tính xác thực của nhân vật và diễn xuất, Bậc thầy phong cảnh chịu trách nhiệm về tính xác thực của môi trường và biểu đạt không gian, còn Bậc thầy camera movement chịu trách nhiệm cỡ cảnh, Ngôn ngữ camera, phân tách tường thuật và ghép ống kính; khi nhiều module được sử dụng cùng lúc, module chính được xác định dựa trên mục tiêu sáng tạo chính của người dùng và mức độ ưu tiên giữa camera movement, diễn xuất nhân vật và những thay đổi về môi trường sẽ được làm rõ; các quy tắc cốt lõi của module cố định không được phép ghi đè khi chưa được phép.
 
-### 12. 中文快捷调用（新模块第 12 节）
+### 12. Câu lệnh nhanh tiếng Việt (mới module 12)
 
-- 修改文件：新增模块第 12 节；`SKILL.md` 中文快捷调用口令新增运镜模块小节、运镜模块调用规则；`SKILL.md` 前言 description。
-- 修改内容：主口令“启动运镜大师”；自然语言触发：帮我设计电影级运镜、帮我制作电影分镜、帮我规划一段30秒电影视频、帮我设计多个镜头的衔接方案；触发后先读取专业模块，再执行 Decision Engine；默认使用中文沟通，输出可执行的专业英文提示词；快捷口令不等于生成授权。
+- Chỉnh sửa file: thêm module phần 12; `SKILL.md` lệnh gọi nhanh tiếng Việt thêm phần module camera movement, quy tắc gọi module camera movement; `SKILL.md` mô tả lời nói đầu.
+- Nội dung sửa đổi: Câu lệnh chính "khởi động bậc thầy camera movement"; kích hoạt ngôn ngữ tự nhiên: giúp tôi thiết kế các camera movement ở chuẩn điện ảnh, giúp tôi tạo storyboard phim, giúp tôi lên kế hoạch cho một video phim dài 30 giây, giúp tôi thiết kế sơ đồ kết nối cho nhiều cảnh quay; sau khi kích hoạt, trước tiên hãy đọc module chuyên nghiệp rồi thực thi Decision Engine; sử dụng giao tiếp bằng tiếng Việt theo mặc định và xuất ra các prompt tiếng Anh chuyên nghiệp có thể thực thi được; Câu lệnh nhanh không có nghĩa là tạo ủy quyền.
 
-### 13. 版本与安全管理
+### 13. Quản lý phiên bản và bảo mật
 
-- 修改文件：新增模块第 13 节与第 14 节（实验经验）；`SKILL.md` 版本记录新增 V1.4-dev 条目；`INSTALL-NOTES.md` 标题同步为 V1.4-dev。
-- 修改内容：修改前备份相关文件，备份放在技能自动发现范围之外；更新 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md` 及必要的提示词模板；主技能版本升级至 V1.4-dev；保留全部历史实验和原始素材；本模块尚未经过正式实战验证，不得编造实验结论；本次仅授权纯文本开发，不生成图片或视频，不消耗额度，不安装脚本或依赖，不调用外部服务，遇到安全警告立即停止（本次开发未触发安全警告）。
+- File đã sửa đổi: Đã thêm phần module 13 và 14 (trải nghiệm thử nghiệm); `SKILL.md` đã thêm mục nhập V1.4-dev vào bản ghi phiên bản; `INSTALL-NOTES.md` đã đồng bộ hóa tiêu đề lên V1.4-dev.
+- Nội dung đã sửa đổi: Sao lưu các file liên quan trước khi sửa đổi và đặt bản sao lưu ngoài phạm vi skill tự động khám phá; cập nhật `SKILL.md`, `CHANGELOG.md`, `INSTALL-NOTES.md` và các mẫu văn bản gợi ý cần thiết; nâng cấp phiên bản skill chính lên V1.4-dev; tất cả các thí nghiệm lịch sử và tài liệu gốc được giữ lại; module này chưa được xác nhận chính thức trong thực chiến và không được phép đưa ra kết luận thử nghiệm; Lần này chỉ cho phép phát triển văn bản thuần túy, không có hình ảnh hoặc video nào được tạo, không tiêu thụ hạn mức, không cài đặt tập lệnh hoặc phần phụ thuộc, không có dịch vụ bên ngoài nào được gọi và module sẽ dừng ngay lập tức nếu gặp cảnh báo bảo mật (sự phát triển này không gây ra cảnh báo bảo mật).
 
-### 14. 版本管理与文件清单
+### 14. Quản lý phiên bản và danh sách file
 
-- 新增文件：`references/cinematic-camera-storyboard.md`（Cinematic Camera & Storyboard Engine V1.0，519 行，14 节）。
-- 更新文件：`SKILL.md`（版本 V1.4-dev、前言、中文快捷调用口令新增运镜模块小节、Professional Modules 新增运镜模块、模块协作改写为三模块、Workflow 第 1-6 条、Output Contract、Operating Rules 第 9 条、兼容性提醒、版本记录新增 V1.4-dev 条目）、`references/prompt-template.md`（新增运镜与分镜摄影约束）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V1.4-dev 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.1，冻结），`references/cinematic-landscape.md`（风景模块 V1.1，冻结），`cases/` 中的全部实验记录，原版 `muse-video-prompt-skill`。
-- 本节即为本次开发的完整修改记录，含修改内容、修改原因和待验证假设。
+- File mới: `references/cinematic-camera-storyboard.md` (Cinematic Camera & Storyboard Engine V1.0, 519 dòng, 14 phần).
+- Các file được cập nhật: `SKILL.md` (phiên bản V1.4-dev, lời nói đầu, lệnh gọi nhanh tiếng Việt thêm phần module camera movement, Professional Modules thêm module camera movement, cộng tác module được viết lại thành ba module, Mục workflow 1-6, Output Contract, Operating Rules Điều 9, prompt tương thích, bản ghi phiên bản đã thêm mục nhập V1.4-dev), `references/prompt-template.md` (ràng buộc camera movement mới và quay storyboard), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (tiêu đề và mô tả V1.4-dev).
+- File chưa sửa đổi: `references/ultra-realistic-portrait.md` (module chân dung V1.1, bị đóng băng), `references/cinematic-landscape.md` (module phong cảnh V1.1, bị đóng băng), tất cả các bản ghi thử nghiệm trong `cases/`, gốc `muse-video-prompt-skill`.
+- Phần này là hồ sơ sửa đổi đầy đủ về diễn biến này, bao gồm nội dung sửa đổi, lý do sửa đổi và các giả định cần được xác minh.
 
-### V1.4-dev 冲突检查报告
+### Báo cáo kiểm tra xung đột V1.4-dev
 
-- 版本一致性：通过。SKILL.md、CHANGELOG.md、INSTALL-NOTES.md 均为 V1.4-dev；人像模块 Ultra-Realistic Portrait Engine 为 V1.1（冻结）；风景模块 Cinematic Landscape Engine 为 V1.1（冻结）；运镜模块 Cinematic Camera & Storyboard Engine 为 V1.0（尚未经过正式实战验证）。
-- 人像模块冻结：通过。`references/ultra-realistic-portrait.md` SHA256 修改前后一致，未改动。修改前与修改后均为：`b5d46661be2f865e67a6accc22b95667e7748a110fbdf578fcef36051ac0269b`，已复核。
-- 风景模块冻结：通过。`references/cinematic-landscape.md` SHA256 修改前后一致，未改动。修改前与修改后均为：`29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`，已复核。
-- 实验记录保留：通过。`cases/` 中的全部实验记录未修改；备份目录中保存了 EXP-001、EXP-002 与人像 EXP-002 的案例文件 V1.3-dev 时原样，仅作备份，不覆盖 `cases/`。
-- 运镜规则冲突：通过。人像为固定机位、最小动作；风景为单轨迹运镜加风险分级；运镜为单景别、单轨迹运镜加分镜衔接。三者同时出现时以主模块为准，辅助模块不得冲突，已在 SKILL.md“模块协作”与运镜模块第 11 节中写明。运镜模块内部无冲突：景别体系、运镜体系、Decision Engine、叙事与构图、分镜引擎、Continuity Bible、音乐与剪辑协作、风险与成本控制、验收体系之间无互相覆盖，均服从全局 Operating Rules。运镜模块未覆盖已冻结模块的 Decision Engine、表演分级、运镜风险分级、参考图画幅一致性、验收体系或成本控制规则；运镜模块第 9 节明确继承风景大师的风险分级与成本控制，未另立冲突分级。
-- 验收规则一致性：通过。运镜模块第 10 节、SKILL.md Workflow 第 5 条、Output Contract、prompt-template 运镜与分镜摄影约束均一致：独立 100 分体系，单镜头不适用项目标注 N/A 并报告实际适用满分，动态待验收不计入已确认得分，视觉美感不能抵消核心指令执行失败。三个模块的验收体系不同，不得混用分数，已在 SKILL.md“模块协作”中写明。
-- 长视频与音乐规则一致性：通过。运镜模块第 6 节、SKILL.md Workflow 第 4 条、兼容性提醒均一致：单条约 10 秒硬上限，长视频规划不得冒充一次性长视频生成能力；运镜模块第 8 节、SKILL.md Output Contract、prompt-template 均一致：BPM 与节拍点只有实测时才报告实测值，不得声称已经自动操作剪映或完成实际剪辑。
-- 安全规则：通过。三个模块均服从全局 Operating Rules 第 2、3、6、7、8、10、11、12 条；运镜模块第 13 节与全局规则一致；本次开发未生成图片或视频、未调用外部服务、未触发安全警告。
-- 快捷口令：通过。“启动运镜大师”继续有效，调用运镜模块 V1.0；“启动人像大师”继续有效，调用人像模块 V1.1；“启动风景大师”继续有效，调用风景模块 V1.1；三者触发词无重叠。
+- Tính nhất quán của phiên bản: Đạt. SKILL.md, CHANGELOG.md, INSTALL-NOTES.md đều là V1.4-dev; module chân dung Ultra-Realistic Portrait Engine là V1.1 (đông lạnh); module phong cảnh Cinematic Landscape Engine là V1.1 (đông lạnh); module camera movement Cinematic Camera & Storyboard Engine là V1.0 (chưa được xác minh chính thức trong thực chiến).
+- module chân dung Đóng băng: Đạt. `references/ultra-realistic-portrait.md` SHA256 nhất quán và không thay đổi. Cả trước và sau khi sửa đổi đều là: `b5d46661be2f865e67a6accc22b95667e7748a110fbdf578fcef36051ac0269b`, đã được xem xét.
+- module phong cảnh Đóng băng: Đạt. `references/cinematic-landscape.md` SHA256 nhất quán và không thay đổi. Cả trước và sau khi sửa đổi đều là: `29eab1b653ad378a2fc90fca76c4bf923522328ddbc1ac8ff6ccd92f67373d69`, đã được xem xét.
+- Lưu giữ hồ sơ thí nghiệm: Đạt. Tất cả các bản ghi thử nghiệm trong `cases/` chưa được sửa đổi; các file case V1.3-dev của EXP-001, EXP-002 và chân dung EXP-002 được lưu trong thư mục sao lưu như trước đây và chỉ để sao lưu và sẽ không ghi đè lên `cases/`.
+- Xung đột quy tắc camera movement: Đạt. Chân dung là máy quay cố định, ít chuyển động; phong cảnh là các camera movement theo một đường cộng với việc phân loại rủi ro; camera movement là các camera movement theo một cảnh, một track cộng với kết nối storyboard. Khi cả ba xuất hiện cùng lúc, module chính sẽ chiếm ưu thế và module phụ sẽ không xung đột. Điều này đã được nêu trong SKILL.md "Cộng tác module" và module camera movement Phần 11. module camera movement Không có xung đột nội bộ: không có sự chồng chéo giữa hệ thống cỡ cảnh, hệ thống camera movement, Decision Engine, tường thuật và sáng tác, công cụ tạo storyboard, Continuity Bible, cộng tác âm nhạc và chỉnh sửa, kiểm soát rủi ro và chi phí cũng như hệ thống nghiệm thu và tất cả đều tuân theo tình hình chung Operating Rules. module camera movement Nó không bao gồm phân loại Decision Engine, diễn xuất, phân loại rủi ro máy quay, tính nhất quán của khung hình tham khảo, hệ thống nghiệm thu hoặc quy tắc kiểm soát chi phí của module bị đóng băng; module camera movement Phần 9 kế thừa rõ ràng cách phân loại rủi ro và kiểm soát chi phí của Bậc thầy phong cảnh và không thiết lập cách phân loại xung đột riêng biệt.
+- Tính nhất quán của quy tắc chấp nhận: Đạt. module camera movement Phần 10, SKILL.md Bài viết về workflow 5, Output Contract, mẫu nhắc nhở Các hạn chế trong thao tác máy quay và quay storyboard là nhất quán: hệ thống 100 điểm độc lập, các mục không thể áp dụng trong một cảnh quay được đánh dấu N/A và điểm đầy đủ áp dụng thực tế sẽ được báo cáo, Việc nghiệm thu động đang chờ xử lý sẽ không được tính vào điểm đã xác nhận và vẻ đẹp hình ảnh không thể bù đắp cho lỗi thực thi hướng dẫn cốt lõi. Hệ thống nghiệm thu của ba module là khác nhau và điểm số không được trộn lẫn. Điều này đã được nêu trong SKILL.md "Cộng tác module".
+- Tính nhất quán của quy tắc video và âm nhạc dài: Đã đạt. module camera movement Phần 6, SKILL.md Điều 4 của Workflow và Prompt về tính tương thích đều nhất quán: có giới hạn cố định trên là 10 giây cho mỗi đơn hàng và việc lập kế hoạch cho video dài không được coi là khả năng tạo video dài một lần; module camera movement Phần 8, SKILL.md Output Contract và mẫu nhắc nhở đều nhất quán: BPM và Beat Point sẽ chỉ báo cáo các giá trị đo được trong quá trình đo thực tế và không tuyên bố đã tự động thao tác CapCut hoặc hoàn thành dựng thật.
+- Quy tắc an toàn: Đã đạt. Cả ba module đều tuân theo Operating Rules Điều 2, 3, 6, 7, 8, 10, 11 và 12 toàn cầu; module camera movement Mục 13 phù hợp với các quy tắc chung; không có hình ảnh hoặc video nào được tạo ra, không có dịch vụ bên ngoài nào được gọi và không có cảnh báo bảo mật nào được kích hoạt trong quá trình phát triển này.
+- Câu lệnh nhanh: Đã qua. "khởi động bậc thầy camera movement" tiếp tục hợp lệ, gọi module camera movement V1.0; "khởi động bậc thầy chân dung" tiếp tục hợp lệ, gọi module chân dung V1.1; "khởi động bậc thầy phong cảnh" tiếp tục hợp lệ, gọi module phong cảnh V1.1; không có sự trùng lặp trong ba từ kích hoạt.
 
-## V1.1 — 阶段性可用、暂时冻结版本 — 2026-12-02
+## V1.1 — Có sẵn theo từng giai đoạn, phiên bản tạm thời bị đóng băng — 2026-12-02
 
-- 状态：Cinematic Landscape Engine V1.1 标记为**阶段性可用**，**暂时冻结版本**。
-- 人工验收：V1.3-dev 升级已于 2026-12-02 经用户人工验收通过；主技能保留 V1.3-dev。
-- 冻结范围：不再新增功能、不修改核心创作规则；后续仅按用户明确授权使用现有 V1.3-dev / V1.1 规则进行创作，不擅自升级或改动模块。解冻须由用户明确授权。
-- 验收依据：Landscape EXP-001 与 EXP-002 两个正式实验均已归档，见 实验记录（未包含在本发布包中） 与 实验记录（未包含在本发布包中）。
-- 明确保留结论：**精确运镜控制尚未通过实战验收**。EXP-001 主观评价 83 / 100，EXP-002 已确认得分 63 / 75（运镜与时序待验收，不计入），两次实验均未充分实现预期的固定航向向前推进及构图保持要求。后续通过不同场景和原生画幅参考图继续积累实验经验，经验须归档后才可作为升级依据，不得在实验前写入未经验证的性能结论。
-- 保留内容：全部实验记录、版本备份和中文快捷口令均保留。中文快捷口令继续使用“启动风景大师”，调用风景模块 V1.1；“启动人像大师”继续使用，调用人像模块 V1.1。
-- 人像模块：Ultra-Realistic Portrait Engine V1.1 同样为暂时冻结状态，未经用户明确授权，不再修改人像大师与风景大师的核心规则。
-- 本次操作性质：仅更新验收状态及 CHANGELOG，未修改 `references/ultra-realistic-portrait.md` 与 `references/cinematic-landscape.md` 第 1-14 节核心创作规则，未修改 `cases/` 中的实验记录，未修改原版 `muse-video-prompt-skill`，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Trạng thái: Cinematic Landscape Engine V1.1 được đánh dấu là **có sẵn theo từng giai đoạn**, **phiên bản tạm thời bị đóng băng**.
+- Chấp nhận thủ công: Bản nâng cấp V1.3-dev đã được người dùng chấp nhận thủ công vào ngày 2026-12-02; skill chính vẫn là V1.3-dev.
+- Phạm vi đóng băng: Sẽ không có tính năng mới nào được thêm vào và các quy tắc tạo cốt lõi sẽ không được sửa đổi; những sáng tạo tiếp theo sẽ chỉ được thực hiện bằng cách sử dụng các quy tắc V1.3-dev / V1.1 hiện có khi được người dùng ủy quyền rõ ràng và các module sẽ không được nâng cấp hoặc sửa đổi nếu không được phép. Việc giải phóng phải được người dùng ủy quyền rõ ràng.
+- Cơ sở chấp nhận: Hai thí nghiệm chính thức của Landscape EXP-001 và EXP-002 đã được lưu trữ, xem Bản ghi thử nghiệm (không có trong gói phát hành này) và Bản ghi thử nghiệm (không có trong gói phát hành này).
+- Kết luận được bảo lưu rõ ràng: **Điều khiển camera movement chính xác vẫn chưa được chấp nhận trong thực chiến**. EXP-001 được đánh giá chủ quan là 83/100 và EXP-002 có số điểm được xác nhận là 63/75 (camera movement và thời gian đang chờ nghiệm thu và sẽ không được tính). Cả hai thử nghiệm đều không đạt được đầy đủ các yêu cầu về tiến bộ về phía trước và duy trì thành phần theo lộ trình cố định dự kiến. Sau đó, chúng tôi sẽ tiếp tục tích lũy kinh nghiệm thử nghiệm thông qua các cảnh khác nhau và ảnh tham khảo khung gốc. Trải nghiệm phải được lưu trữ trước khi có thể sử dụng làm cơ sở cho việc nâng cấp. Không được viết kết luận về hiệu năng chưa được xác minh trước khi thử nghiệm.
+- Nội dung được giữ lại: Tất cả các bản ghi thử nghiệm, bản sao lưu phiên bản và lệnh nhanh tiếng Việt đều được giữ lại. lệnh nhanh tiếng Việt tiếp tục sử dụng "khởi động bậc thầy phong cảnh" và gọi module phong cảnh V1.1; "khởi động bậc thầy chân dung" tiếp tục sử dụng và gọi module chân dung V1.1.
+- module chân dung: Ultra-Realistic Portrait Engine V1.1 cũng tạm thời bị đóng băng. Các quy tắc cốt lõi của Bậc thầy chân dung và Bậc thầy phong cảnh sẽ không còn được sửa đổi nếu không có sự cho phép rõ ràng của người dùng.
+- Bản chất của thao tác này: chỉ trạng thái chấp nhận và CHANGELOG mới được cập nhật, các quy tắc tạo cốt lõi của Mục 1-14 của `references/ultra-realistic-portrait.md` và `references/cinematic-landscape.md` không được sửa đổi, các bản ghi thử nghiệm trong `cases/` không được sửa đổi, phiên bản gốc `muse-video-prompt-skill` không được sửa đổi, không có hình ảnh hoặc video nào được tạo, không tiêu tốn hạn mức và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.
 
 ## V1.3-dev — 2026-12-02
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次升级为纯文本升级，仅修改本技能目录下的纯文本文件，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md`，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份相关文件，备份路径：（local backup, not included in this release）（技能自动发现范围之外，内含 V1.2-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/cinematic-landscape.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`，以及 EXP-001 与 EXP-002 的案例文件原样），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可；案例文件在备份目录中仅作原样保存，回滚时不覆盖 `cases/` 中已归档的实验记录。
-- 版本更新：技能版本 V1.2-dev → V1.3-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.1，仍为初步实战验收通过、暂时冻结状态；风景模块 Cinematic Landscape Engine V1.0 → V1.1。
-- 升级依据：Landscape EXP-001 与 EXP-002 的实验结果，两次实验的原始记录保留在 实验记录（未包含在本发布包中） 与 实验记录（未包含在本发布包中），本次升级未修改上述两份案例文件。
-- 中文快捷口令继续使用“启动风景大师”，未改动。
+- Nâng cấp này là nâng cấp văn bản thuần túy. Chỉ các file văn bản thuần túy trong thư mục skill này mới được sửa đổi. module chân dung `references/ultra-realistic-portrait.md` bị đóng băng không được sửa đổi, `muse-video-prompt-skill` ban đầu không được sửa đổi, không có tập lệnh của bên thứ ba nào được cài đặt, không có phần phụ thuộc bổ sung nào được cài đặt, không có API bên ngoài nào được gọi, không có hình ảnh hoặc video nào được tạo, không sử dụng hạn mức tạo video và không có cảnh báo bảo mật nào được kích hoạt.
+- Các file liên quan đã được sao lưu trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi khám phá tự động skill, bao gồm các phiên bản V1.2-dev `SKILL.md`, `CHANGELOG.md`, `INSTALL-NOTES.md`, `references/cinematic-landscape.md`, `references/prompt-template.md`, `references/ultra-realistic-portrait.md` và các file case của EXP-001 và EXP-002 nguyên trạng) và phiên bản khôi phục được giữ lại. Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu; file trường hợp chỉ được lưu trong thư mục sao lưu và các bản ghi thử nghiệm được lưu trữ trong `cases/` sẽ không bị ghi đè trong quá trình khôi phục.
+- Cập nhật phiên bản: Phiên bản skill V1.2-dev → V1.3-dev; module chân dung Ultra-Realistic Portrait Engine vẫn là V1.1, vẫn vượt qua giai đoạn nghiệm thu chiến đấu sơ bộ và tạm thời bị đóng băng; module phong cảnh Cinematic Landscape Engine V1.0 → V1.1.
+- Cơ sở nâng cấp: Kết quả thử nghiệm của Landscape EXP-001 và EXP-002. Các bản ghi gốc của hai thử nghiệm được lưu giữ trong Bản ghi thử nghiệm (không có trong gói phát hành này) và Bản ghi thử nghiệm (không có trong gói phát hành này). Bản nâng cấp này không sửa đổi hai hồ sơ case trên.
+- lệnh nhanh tiếng Việt tiếp tục sử dụng "khởi động bậc thầy phong cảnh" không thay đổi.
 
-### 1. 运镜风险控制机制（新增，风景模块第 9 节）
+### 1. Cơ chế kiểm soát rủi ro camera movement (mới, module phong cảnh Mục 9)
 
-- 修改文件：`references/cinematic-landscape.md` 第 2.6 节、第 3 节第 6 步、第 4 节 Level 2、新增第 9 节；`SKILL.md` Professional Modules 风景执行要点第 4 条、Workflow 第 2 条、Operating Rules 第 9 条；`references/prompt-template.md` 风景摄影约束。
-- 修改内容：建立低、中、高三级运镜风险分级。固定机位与自然环境微动为低风险建议；缓慢推进、横向滑行、拉远、升高揭示为中风险建议；环绕飞行和复合运镜为高风险建议。Decision Engine 第 6 步须评估风险分级并在方案中写明分级与理由；高风险运镜须明确说明真实性和稳定性风险，不得以“保证”承诺结果。
-- 明确说明：以上分级属于初步工程经验，来自 EXP-001 与 EXP-002 的有限观察，并非经过全面实测的模型性能结论。不得把分级表述为“中风险运镜一定失败”或“低风险运镜一定成功”之类的性能结论。
+- File sửa đổi: `references/cinematic-landscape.md` Mục 2.6, Mục 3, Bước 6, Mục 4 Level 2, Mục 9 mới; `SKILL.md` Professional Modules Điểm thực thi cảnh quan 4, Phần 2 workflow, Operating Rules Phần 9; `references/prompt-template.md` Những hạn chế khi quay phong cảnh.
+- Nội dung sửa đổi: Thiết lập phân loại rủi ro hoạt động nhân bản ba cấp độ thấp, trung bình và cao. máy quay cố định Các chuyển động vi mô với môi trường tự nhiên là những khuyến nghị có rủi ro thấp; tiến chậm, trượt sang một bên, thu nhỏ và hiển thị tăng lên là những khuyến nghị có rủi ro trung bình; chuyến bay quay quanh quỹ đạo và chuyển động phức hợp là những khuyến nghị có rủi ro cao. Decision Engine Bước 6 phải đánh giá việc phân loại rủi ro và ghi lại việc phân loại và lý do vào kế hoạch; các hoạt động có rủi ro cao phải nêu rõ rủi ro về tính xác thực, tính ổn định và kết quả không được "đảm bảo".
+- Làm rõ: Việc phân loại trên là kinh nghiệm kỹ thuật sơ bộ, xuất phát từ những quan sát hạn chế của EXP-001 và EXP-002, chứ không phải là kết luận về hiệu năng của mô hình sau khi thử nghiệm thực tế toàn diện. Việc phân loại không nên được thể hiện dưới dạng kết luận về hiệu quả hoạt động chẳng hạn như "các hoạt động có rủi ro trung bình chắc chắn sẽ thất bại" hoặc "các hoạt động có rủi ro thấp chắc chắn sẽ thành công".
 
-### 2. 参考图画幅一致性（新增，风景模块第 2.8 节与第 10 节）
+### 2. Tính nhất quán của tỷ lệ khung hình của ảnh tham khảo (mới được thêm, module phong cảnh Phần 2.8 và Phần 10)
 
-- 修改文件：`references/cinematic-landscape.md` 新增第 2.8 节、第 3 节第 8 步、第 10 节；`SKILL.md` Workflow 第 2、3 条、Operating Rules 第 5、11 条；`references/prompt-template.md` 风景摄影约束。
-- 修改内容：优先使用与目标视频画幅一致的参考图。9:16 视频优先使用 9:16 参考图，16:9 视频优先使用 16:9 参考图。画幅不一致时，优先建议预先裁切并确认构图，不将裁切过程完全交给视频模型；预先裁切须另存新文件，不得覆盖原始参考图。用户不接受预先裁切时，仍按图生路线执行，并在方案中注明画幅不一致的风险。
-- 说明：EXP-001 与 EXP-002 均使用 1320×743 横幅参考图生成 9:16 竖屏视频，未预先裁切，该限制已记录在两个案例文件中，本次升级不再追补裁切，但后续实验须按本节执行。
+- File đã sửa đổi: `references/cinematic-landscape.md` Đã thêm Mục 2.8, Mục 3, Bước 8 và Mục 10; `SKILL.md` Điều 2 và 3 của Workflow, Operating Rules Điều 5 và 11; `references/prompt-template.md` Những hạn chế khi quay phong cảnh.
+- Nội dung chỉnh sửa: Ưu tiên sử dụng ảnh tham khảo phù hợp với khung hình video mục tiêu. Đối với video 9:16, ảnh tham khảo 9:16 được sử dụng trước tiên và đối với video 16:9, ảnh tham khảo 16:9 được sử dụng trước tiên. Khi các tỷ lệ khung hình không khớp, trước tiên bạn nên crop trước và xác nhận bố cục, đồng thời không để hoàn toàn quá trình cắt cho mô hình video; phần crop trước phải được lưu dưới dạng file mới và ảnh tham khảo gốc không được ghi đè. Khi người dùng không chấp nhận crop trước, tuyến đường image-to-video vẫn phải được tuân theo và nguy cơ không nhất quán về khung cần được lưu ý trong kế hoạch.
+- Lưu ý: Cả EXP-001 và EXP-002 đều sử dụng tham chiếu biểu ngữ 1320×743 image-to-video để tạo video khung hình dọc 9:16 mà không cần crop trước. Hạn chế này đã được ghi vào hai hồ sơ case. Bản nâng cấp này sẽ không còn yêu cầu crop bổ sung nữa nhưng các thử nghiệm tiếp theo phải được thực hiện theo phần này.
 
-### 3. 运镜提示词优化（新增，风景模块第 11 节）
+### 3. Tối ưu hóa prompt của camera (mới thêm, module phong cảnh Mục 11)
 
-- 修改文件：`references/cinematic-landscape.md` 第 3 节第 9 步、新增第 11 节；`SKILL.md` Workflow 第 2 条；`references/prompt-template.md` 风景摄影约束。
-- 修改内容：优先采用简洁、明确、无冲突的物理运动描述；避免重复堆叠同一动作，时间轴改为 0-10 秒单一段落时，运镜本身只在镜头语言一节出现一次；避免冲突指令，例如不得同时要求“跟随湖岸弯曲改变航向”和“固定航向”；补充稳定性约束时使用明确表述，例如 `Smooth and stable gimbal-stabilized camera movement. No camera shake or jitter.`。
-- 明确说明：不得宣称精简提示词一定能够改善运镜。精简提示词属于创作策略，EXP-002 的单样本观察到新指令未纠正拉远/升高趋势，不能据此得出精简提示词普遍有效或无效的结论。
+- Sửa file: `references/cinematic-landscape.md` Mục 3, Bước 9 thêm Mục 11; `SKILL.md` Điều 2 của Workflow; `references/prompt-template.md` Những hạn chế khi quay phong cảnh.
+- Nội dung sửa đổi: Ưu tiên sử dụng các mô tả ngắn gọn, rõ ràng, không xung đột về các chuyển động cơ thể; tránh xếp chồng cùng một hành động nhiều lần. Khi dòng thời gian được thay đổi thành một đoạn duy nhất từ 0-10 giây, camera movement chỉ xuất hiện một lần trong phần Ngôn ngữ camera; tránh các hướng dẫn mâu thuẫn nhau, chẳng hạn như không yêu cầu "đi theo đường cong của bờ hồ để đổi hướng" và "sửa hướng" cùng một lúc; sử dụng các câu lệnh rõ ràng khi bổ sung các ràng buộc về độ ổn định, chẳng hạn như `Smooth and stable gimbal-stabilized camera movement. No camera shake or jitter.`.
+- Làm rõ: Đừng cho rằng việc đơn giản hóa các prompt chắc chắn sẽ cải thiện camera movement. Hợp lý hóa các prompt là một chiến lược sáng tạo. Mẫu EXP-002 duy nhất nhận thấy rằng các hướng dẫn mới không điều chỉnh xu hướng khoảng cách/tăng dần. Vì vậy, không thể kết luận rằng những prompt được sắp xếp hợp lý nói chung là có hiệu quả hay không.
 
-### 4. 模型能力边界（新增，风景模块第 12 节）
+### 4. Ranh giới khả năng của mô hình (mới, module phong cảnh Mục 12)
 
-- 修改文件：`references/cinematic-landscape.md` 新增第 12 节、第 8 节实验经验；`SKILL.md` Professional Modules 风景执行要点第 9 条、模块协作、Workflow 第 3、5 条、Operating Rules 第 7 条、兼容性提醒。
-- 修改内容：记录两次实验均未充分实现预期的固定航向向前推进及构图保持要求（EXP-001 要求缓慢推进，观察为缓慢拉远/升高；EXP-002 要求恒定高度、固定航向、直线向前推进、无上升/后退/拉远，观察仍为缓慢拉远/升高）。明确实验限制：随机种子不可控（视频生成工具未暴露随机种子、温度、帧率、分辨率、码率等参数）、参考图画幅不一致、单样本单次生成。不得仅凭二维抽帧断言实际三维飞行轨迹，抽帧推断须写明依据是逐点位置变化，并交用户看片终验。不得宣称本技能能保证精确运镜。
+- File đã sửa đổi: `references/cinematic-landscape.md` Đã thêm Kinh nghiệm thử nghiệm Phần 12 và Phần 8; `SKILL.md` Professional Modules Điểm thực thi cảnh Điều 9, Cộng tác module, Bài viết 3 và 5 trong Workflow, Operating Rules Điều 7, Prompt về tính tương thích.
+- Nội dung sửa đổi: Ghi nhận rằng cả hai thí nghiệm đều không đạt được hoàn toàn mức độ tiến về phía trước như mong đợi trên một lộ trình cố định và yêu cầu duy trì thành phần (EXP-001 yêu cầu tiến chậm và quan sát thu nhỏ/nâng lên từ từ; EXP-002 yêu cầu độ cao không đổi, hướng cố định, tiến thẳng về phía trước, không tăng dần/rút lui/thu nhỏ và quan sát vẫn đang thu nhỏ/nâng lên từ từ). Các hạn chế thử nghiệm rõ ràng: các hạt ngẫu nhiên không thể kiểm soát được (công cụ tạo video không hiển thị các hạt ngẫu nhiên, nhiệt độ, tốc độ khung hình, độ phân giải, tốc độ bit và các thông số khác), các khung hình tham khảo không nhất quán và một mẫu duy nhất được tạo trong một lần. Quỹ đạo chuyến bay ba chiều thực tế không thể được xác định chỉ dựa trên việc frame trích xuất hai chiều. Suy luận trích xuất frame phải được nêu rõ ràng dựa trên sự thay đổi vị trí theo từng điểm và gửi cho người dùng để xác minh lần cuối sau khi xem phim. Không được phép khẳng định rằng skill này có thể đảm bảo chuyển động chính xác của máy quay.
 
-### 5. 质量验收（补充，风景模块第 5 节与第 13 节）
+### 5. Nghiệm thu chất lượng (Bổ sung, module phong cảnh Mục 5 và Mục 13)
 
-- 修改文件：`references/cinematic-landscape.md` 第 5 节、新增第 13 节；`SKILL.md` Professional Modules 风景执行要点第 8 条、模块协作、Workflow 第 5 条、Output Contract；`references/prompt-template.md` 风景摄影约束。
-- 修改内容：将视觉美感与指令执行准确性分别评价；无法确认的动态项目必须标注为待验收，不得编造评分，不得计入已确认得分，已确认得分只计可从静态抽帧确认的分项，并须写明已确认满分，不得将已确认得分直接换算为 100 分总分；AI 生成的艺术化地理场景不得作为真实地理还原证据；正式对照实验的验收结论须同时记录已确认得分、待验收项和对照基线。
-- 说明：EXP-002 已按该规则执行（已确认 63 / 75，运镜 15 分与时序 10 分待验收，不计入），EXP-001 的 83 / 100 包含了运镜与时序的主观估计，两者总分不可直接比较，该说明已写入 EXP-002 案例文件。
+- File sửa đổi: `references/cinematic-landscape.md` Mục 5, Mục 13 mới; `SKILL.md` Professional Modules Điểm thực thi cảnh quan Điều 8, Cộng tác module, Workflow Điều 5, Output Contract; `references/prompt-template.md` Những hạn chế khi quay phong cảnh.
+- Nội dung sửa đổi: Vẻ đẹp hình ảnh và độ chính xác thực hiện hướng dẫn sẽ được đánh giá riêng; các mục động không thể xác nhận được phải được đánh dấu là đang chờ nghiệm thu, điểm không được bịa đặt và không được tính vào điểm đã xác nhận. Điểm xác nhận chỉ tính các hạng mục phụ có thể xác nhận từ khung tĩnh, phải ghi đầy đủ điểm xác nhận, không được quy đổi trực tiếp thành tổng điểm 100; AI Các cảnh địa lý nghệ thuật được tạo ra sẽ không được sử dụng làm bằng chứng cho sự phục hồi địa lý thực sự; kết luận nghiệm thu của thí nghiệm đối chứng chính thức còn phải ghi lại điểm đã được xác nhận, các hạng mục được chấp nhận và đường cơ sở đối chứng.
+- Lưu ý: EXP-002 đã được thực hiện theo quy định này (63/75 đã được xác nhận, 15 điểm cho thao tác camera và 10 điểm cho thời gian đang chờ nghiệm thu và sẽ không được tính). 83/100 của EXP-001 bao gồm các ước tính chủ quan về hoạt động và thời gian của máy quay. Tổng điểm của cả hai không thể so sánh trực tiếp. Lời giải thích này đã được ghi vào hồ sơ case EXP-002.
 
-### 6. 成本控制（新增，风景模块第 7 节与第 14 节）
+### 6. Kiểm soát chi phí (Mới, module phong cảnh Mục 7 và Mục 14)
 
-- 修改文件：`references/cinematic-landscape.md` 第 7 节、新增第 14 节；`SKILL.md` Professional Modules 风景执行要点第 10 条、Operating Rules 新增第 12 条。
-- 修改内容：同一问题连续两次实验未改善时，优先重新评估技术路线，不盲目重复生成。重新评估包括但不限于：更换运镜轨迹、改用固定机位、改用地面摄影、预先裁切参考图、调整创作等级、暂停该方向并请用户决定下一步。重复生成须经用户明确确认，并说明前两次未改善的事实。
-- 触发事实：EXP-001 与 EXP-002 连续两次未改善固定航向向前推进问题，本次升级后如再做同方向实验，须先按本节重新评估技术路线。
+- Sửa văn bản: `references/cinematic-landscape.md` Mục 7, thêm Mục 14; `SKILL.md` Professional Modules Điểm triển khai cảnh quan Phần 10, Operating Rules Thêm Phần 12.
+- Nội dung sửa đổi: Khi cùng một vấn đề không được cải thiện trong hai thử nghiệm liên tiếp, lộ trình kỹ thuật sẽ được đánh giá lại trước và không lặp lại một cách mù quáng. Đánh giá lại bao gồm nhưng không giới hạn ở: thay đổi quỹ đạo của máy quay, chuyển sang máy quay cố định, chuyển sang quay mặt đất, crop trước ảnh tham khảo, điều chỉnh mức độ sáng tạo, tạm dừng hướng và yêu cầu người dùng quyết định bước tiếp theo. Việc tạo lặp lại phải được người dùng xác nhận rõ ràng và giải thích thực tế là hai lần trước không cải thiện.
+- Thực tế khởi phát: EXP-001 và EXP-002 đã không thể cải thiện vấn đề cố định hướng về phía trước hai lần liên tiếp. Nếu bạn tiến hành thử nghiệm theo hướng tương tự sau lần nâng cấp này, trước tiên bạn phải đánh giá lại lộ trình kỹ thuật theo phần này.
 
-### 7. 版本管理
+### 7. Quản lý phiên bản
 
-- 更新技能版本为 V1.3-dev，风景模块版本同步为 V1.1；`INSTALL-NOTES.md` 标题同步更新为 V1.3-dev。
-- 更新文件：`SKILL.md`（版本、风景模块调用规则与执行要点、模块协作、Workflow、Output Contract、Operating Rules、兼容性提醒、版本记录）、`references/cinematic-landscape.md`（V1.1，新增第 9-14 节，更新第 2、3、4、5、7、8 节）、`references/prompt-template.md`（风景摄影约束更新为 V1.3-dev）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V1.3-dev 说明）。
-- 未修改文件：`references/ultra-realistic-portrait.md`（人像模块 V1.1，冻结），实验记录（未包含在本发布包中），实验记录（未包含在本发布包中），原版 `muse-video-prompt-skill`。
-- 本节即为本次升级的完整修改记录，含修改内容、修改原因和待验证假设。
+- Phiên bản skill được cập nhật lên V1.3-dev, phiên bản module phong cảnh được đồng bộ hóa lên V1.1; tiêu đề `INSTALL-NOTES.md` được đồng bộ hóa với V1.3-dev.
+- Các file được cập nhật: `SKILL.md` (phiên bản, module phong cảnh quy tắc gọi và điểm thực thi, cộng tác module, Workflow, Output Contract, Operating Rules, prompt tương thích, bản ghi phiên bản), `references/cinematic-landscape.md` (V1.1, phần mới 9-14, cập nhật phần 2, 3, 4, 5, 7, 8), `references/prompt-template.md` (các ràng buộc quay phong cảnh được cập nhật lên V1.3-dev), `CHANGELOG.md` (phần này), `INSTALL-NOTES.md` (tiêu đề và Mô tả V1.3-dev).
+- File chưa sửa đổi: `references/ultra-realistic-portrait.md` (module chân dung V1.1, bị đóng băng), bản ghi thử nghiệm (không có trong gói phát hành này), bản ghi thử nghiệm (không có trong gói phát hành này), phiên bản gốc `muse-video-prompt-skill`.
+- Phần này là bản ghi sửa đổi đầy đủ của bản nâng cấp này, bao gồm nội dung sửa đổi, lý do sửa đổi và các giả định cần được xác minh.
 
-### V1.3-dev 冲突检查报告
+### Báo cáo kiểm tra xung đột V1.3-dev
 
-- 版本一致性：通过。SKILL.md、CHANGELOG.md、INSTALL-NOTES.md 均为 V1.3-dev；人像模块 Ultra-Realistic Portrait Engine 为 V1.1（冻结）；风景模块 Cinematic Landscape Engine 为 V1.1。
-- 人像模块冻结：通过。`references/ultra-realistic-portrait.md` SHA256 修改前后一致，未改动。修改前与修改后均为：`b5d46661be2f865e67a6accc22b95667e7748a110fbdf578fcef36051ac0269b`，已复核。
-- 实验记录保留：通过。EXP-001 与 EXP-002 的案例文件未修改；备份目录中保存了两份案例文件的 V1.2-dev 时原样，仅作备份，不覆盖 `cases/`。
-- 运镜规则冲突：通过。人像为固定机位、最小动作；风景为单轨迹运镜加风险分级；同时出现时以主模块为准，辅助模块不得冲突，已在 SKILL.md“模块协作”中写明。风景模块内部无冲突：风险分级、画幅一致性、提示词优化、能力边界、验收补充、成本控制六项规则之间无互相覆盖，均服从全局 Operating Rules。
-- 验收规则一致性：通过。风景模块第 5 节、第 13 节、SKILL.md Workflow 第 5 条、Output Contract、prompt-template 风景摄影约束均一致：视觉美感与指令执行准确性分别评价，动态待验收不计入已确认得分，艺术化地理场景不得作为真实地理还原证据。
-- 安全规则：通过。两模块均服从全局 Operating Rules 第 2、3、6、7、8、10、11、12 条；风景模块第 7 节与全局规则一致；本次开发未生成图片或视频、未调用外部服务、未触发安全警告。
-- 快捷口令：通过。“启动风景大师”继续有效，调用风景模块 V1.1；“启动人像大师”继续有效，调用人像模块 V1.1；两者触发词无重叠。
+- Tính nhất quán của phiên bản: Đạt. SKILL.md, CHANGELOG.md, INSTALL-NOTES.md đều là V1.3-dev; module chân dung Ultra-Realistic Portrait Engine là V1.1 (đông lạnh); module phong cảnh Cinematic Landscape Engine là V1.1.
+- module chân dung Đóng băng: Đạt. `references/ultra-realistic-portrait.md` SHA256 nhất quán và không thay đổi. Cả trước và sau khi sửa đổi đều là: `b5d46661be2f865e67a6accc22b95667e7748a110fbdf578fcef36051ac0269b`, đã được xem xét.
+- Lưu giữ hồ sơ thí nghiệm: Đạt. Hồ sơ case EXP-001 và EXP-002 chưa được sửa đổi; V1.2-dev của hai file case được lưu trong thư mục sao lưu nguyên trạng và chỉ được sử dụng để sao lưu mà không ghi đè `cases/`.
+- Xung đột quy tắc camera movement: Đạt. Chân dung là máy quay cố định, với chuyển động tối thiểu; phong cảnh là camera movement theo một đường và phân loại rủi ro; khi chúng xuất hiện cùng lúc, module chính sẽ chiếm ưu thế và các module phụ sẽ không xung đột, điều này đã được nêu trong SKILL.md "Cộng tác module". module phong cảnh Không có xung đột nội bộ: sáu quy tắc phân loại rủi ro, tính nhất quán của khung, tối ưu hóa prompt, ranh giới khả năng, bổ sung chấp nhận và kiểm soát chi phí không trùng lặp với nhau và tất cả đều tuân theo tình hình chung Operating Rules.
+- Tính nhất quán của quy tắc chấp nhận: Đạt. module phong cảnh Phần 5, Phần 13, SKILL.md Mục workflow 5, Output Contract, mẫu nhắc nhở Các ràng buộc về quay phong cảnh đều giống nhau: vẻ đẹp hình ảnh và độ chính xác thực hiện hướng dẫn được đánh giá riêng biệt, tính năng động đang chờ nghiệm thu sẽ không được đưa vào điểm đã xác nhận và cảnh địa lý mang tính nghệ thuật sẽ không được sử dụng làm bằng chứng cho sự phục hồi địa lý thực sự.
+- Quy tắc an toàn: Đã đạt. Cả hai module đều tuân theo Operating Rules các Điều 2, 3, 6, 7, 8, 10, 11 và 12 toàn cầu; module phong cảnh Mục 7 phù hợp với các quy tắc chung; không có hình ảnh hoặc video nào được tạo ra, không có dịch vụ bên ngoài nào được gọi và không có cảnh báo bảo mật nào được kích hoạt trong quá trình phát triển này.
+- Câu lệnh nhanh: Đã qua. "khởi động bậc thầy phong cảnh" tiếp tục hợp lệ và gọi module phong cảnh V1.1; "khởi động bậc thầy chân dung" tiếp tục hợp lệ và gọi module chân dung V1.1; không có sự trùng lặp trong các từ kích hoạt giữa hai từ này.
 
 ## V1.2-dev — 2026-12-02
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次升级为纯文本升级，仅新增风景模块文件并修改主技能调用入口与相关文档，未修改已冻结的人像模块 `references/ultra-realistic-portrait.md`，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份相关文件，备份路径：（local backup, not included in this release）（技能自动发现范围之外，内含 V1.1-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/prompt-template.md`、`references/ultra-realistic-portrait.md`），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件，并删除新增的 `references/cinematic-landscape.md` 即可。
-- 版本更新：技能版本 V1.1-dev → V1.2-dev；人像模块 Ultra-Realistic Portrait Engine 保持 V1.1，仍为初步实战验收通过、暂时冻结状态；新增风景模块 Cinematic Landscape Engine V1.0。
+- Nâng cấp này là nâng cấp văn bản thuần túy. Nó chỉ thêm các file module phong cảnh và sửa đổi lối vào cuộc gọi skill chính và các tài liệu liên quan. module chân dung `references/ultra-realistic-portrait.md` bị đóng băng không được sửa đổi, `muse-video-prompt-skill` ban đầu không được sửa đổi, không có tập lệnh của bên thứ ba nào được cài đặt, không có phần phụ thuộc bổ sung nào được cài đặt, không có API bên ngoài nào được gọi, không có hình ảnh hoặc video nào được tạo, không sử dụng hạn mức tạo video và không có cảnh báo bảo mật nào được kích hoạt.
+- Các file liên quan đã được sao lưu trước khi sửa đổi, đường dẫn sao lưu: (sao lưu cục bộ, không có trong bản phát hành này) (nằm ngoài phạm vi skill khám phá tự động, bao gồm các phiên bản V1.1-dev `SKILL.md`, `CHANGELOG.md`, `INSTALL-NOTES.md`, `references/prompt-template.md`, `references/ultra-realistic-portrait.md`) và phiên bản rollback được giữ lại. Phương pháp khôi phục: Ghi đè các file tương ứng bằng các file trong thư mục sao lưu và xóa `references/cinematic-landscape.md` mới được thêm vào.
+- Cập nhật phiên bản: Phiên bản skill V1.1-dev → V1.2-dev; module chân dung Ultra-Realistic Portrait Engine vẫn là V1.1, vẫn vượt qua giai đoạn nghiệm thu chiến đấu sơ bộ và tạm thời bị đóng băng; module phong cảnh Cinematic Landscape Engine V1.0 được thêm vào.
 
-### 1. 新增第二个专业模块 — Cinematic Landscape Engine V1.0
+### 1. Đã thêm module chuyên nghiệp thứ hai — Cinematic Landscape Engine V1.0
 
-- 新增文件：`references/cinematic-landscape.md`，完整写入以下规范：
-  - 1. 核心审美标准：极致真实、极致细腻、极致空间纵深和电影级视觉震撼力；拒绝游戏画面感、塑料质感、过度饱和、过度锐化、虚假 HDR 及廉价特效。
-  - 2. 专业知识体系：地理真实性、环境纹理、自然物理、光影科学、空间构图、航拍镜头库、时序稳定性，共 7 项。
-  - 3. Decision Engine：先判断真实地点还原或艺术化虚构、文生或图生、地面或航拍、主要视觉主体、时间天气和光线、主要镜头运动轨迹、创作等级；真实地点还原要求较高时优先建议可靠参考照片；单个 10 秒镜头默认一种主要运镜轨迹。
-  - 4. 三级创作模式：Level 1 真实纪录、Level 2 电影美学（默认）、Level 3 视觉史诗；分级属于创作策略，不代表已验证的模型性能规律。
-  - 5. 质量验收：100 分体系，地貌与环境真实性 25、环境纹理细节 20、光影与色彩真实性 15、构图与空间层次 15、运镜自然程度 15、时序稳定性与物理合理性 10；静态抽帧不能确认的动态项目必须标注为待验收，不得编造评分；正式实验必须归档。
-  - 6. 中文快捷调用：主口令“启动风景大师”，自然语言触发包括“帮我制作一段电影级风景视频”“帮我制作一段超写实航拍视频”“帮我用这张风景照片制作视频”“制作一段自然风光大片”；默认 10 秒、9:16 竖屏、Level 2，允许用户调整；快捷口令不是生成授权。
-  - 7. 安全与成本控制：未经确认不生成、不自动重新生成、不覆盖或删除原始素材、不编造检测结果、不编造未经核实的地理事实。
-  - 8. 实验经验：截至 2026-12-02 尚未完成正式对照实验，尚无实测案例，首次实验归档后补充，不得在实验前写入未经验证的性能结论。
-- 检查结果：开发前检查确认 `references/cinematic-landscape.md` 不存在，无重复创建；人像模块文件未改动。
+- Thêm file mới: `references/cinematic-landscape.md`, ghi đầy đủ thông số sau:
+ - 1. Tiêu chuẩn thẩm mỹ cốt lõi: cực kỳ chân thực, cực kỳ tinh tế, cực kỳ sâu sắc về không gian và gây sốc thị giác ở chuẩn điện ảnh; từ chối đồ họa giống trò chơi, kết cấu nhựa, độ bão hòa quá mức, sharpening quá mức, HDR sai và các hiệu ứng đặc biệt rẻ tiền.
+ - 2. Hệ thống kiến thức chuyên môn: tính xác thực về địa lý, kết cấu môi trường, vật lý tự nhiên, khoa học ánh sáng và bóng tối, bố cục không gian, thư viện cảnh quay flycam và độ ổn định thời gian, tổng cộng có 7 mục.
+ - 3. Decision Engine: Trước tiên hãy xác định việc tái hiện địa điểm thật hoặc tiểu thuyết nghệ thuật, text-to-video hoặc image-to-video, quay mặt đất hoặc trên không, chủ thể hình ảnh chính, thời gian, thời tiết và ánh sáng, quỹ đạo camera movement chính và mức độ sáng tạo; khi yêu cầu tái hiện địa điểm thật cao, ảnh tham khảo đáng tin cậy được ưu tiên; một cảnh quay 10 giây mặc định theo một quỹ đạo camera movement chính.
+ - 4. Chế độ tạo ba cấp độ: Level 1 Bản ghi thực, Level 2 Thẩm mỹ điện ảnh (mặc định), Level 3 Sử thi trực quan; chấm điểm là một chiến lược sáng tạo và không đại diện cho các quy tắc hiệu năng của mô hình đã được xác minh.
+ - 5. Nghiệm thu chất lượng: hệ thống 100 điểm, tính xác thực của địa hình và môi trường 25. Chi tiết kết cấu môi trường 20. Tính xác thực của ánh sáng, bóng tối và màu sắc 15. Bố cục và phân cấp không gian 15. Mức độ chuyển động tự nhiên của camera 15. Độ ổn định về thời gian và tính hợp lý vật lý 10; các dự án động không thể được xác nhận bằng cách frame tĩnh trích xuất phải được đánh dấu là đang chờ nghiệm thu và không được phép tạo điểm số; thí nghiệm chính thức phải được lưu trữ.
+ - 6. Câu lệnh nhanh tiếng Việt: câu lệnh chính "khởi động bậc thầy phong cảnh", kích hoạt ngôn ngữ tự nhiên bao gồm "Giúp tôi tạo video phong cảnh chuẩn điện ảnh", "Giúp tôi tạo video flycam siêu thực", "Giúp tôi tạo video bằng ảnh phong cảnh này", "Tạo video thiên nhiên chuẩn điện ảnh"; mặc định là 10 giây, khung hình dọc 9:16, Level 2, cho phép người dùng điều chỉnh; câu lệnh nhanh không phải là ủy quyền được tạo.
+ - 7. Kiểm soát an toàn và chi phí: Không tạo ra mà không có xác nhận, không tự động tạo lại, không ghi đè hoặc xóa tài liệu gốc, không bịa đặt kết quả thử nghiệm và không bịa đặt sự kiện địa lý chưa được xác minh.
+ - 8. Trải nghiệm thực nghiệm: Tính đến ngày 2026-12-02, thí nghiệm đối chứng chính thức vẫn chưa hoàn thành và chưa có trường hợp đo lường thực tế nào. Nó sẽ được thêm vào sau khi thử nghiệm đầu tiên được lưu trữ. Không được phép viết kết luận về hiệu năng chưa được xác minh trước khi thử nghiệm.
+- Kiểm tra kết quả: Kiểm tra trước khi phát triển xác nhận rằng `references/cinematic-landscape.md` không tồn tại và không trùng lặp; file module chân dung chưa bị thay đổi.
 
-### 2. 主技能调用入口更新
+### 2. Cập nhật lối vào gọi skill chính
 
-- 修改文件：`SKILL.md`。
-- 修改内容：(a) 版本 V1.1-dev → V1.2-dev，description 增加风景模块与“启动风景大师”；(b) “中文快捷调用口令”新增风景模块快捷口令小节；(c) Professional Modules 新增 Cinematic Landscape Engine V1.0 调用规则与执行要点，新增“模块协作”小节；(d) Workflow 第 2、3、5、6 条同步风景任务的 Decision Engine、创作等级、验收与归档要求；(e) Output Contract 增加风景验收交付项；(f) Operating Rules 第 9 条增加风景运镜与时序稳定性约束与模块协作要求；(g) 兼容性提醒增加风景摄影约束；(h) 版本记录新增 V1.2-dev 条目。
-- 修改文件：`references/prompt-template.md`，新增“风景摄影约束（V1.2-dev）”一节，风景提示词中“人物”一段改为“主体”一段，其余六段式结构不变。
+- Sửa file: `SKILL.md`.
+- Nội dung sửa đổi: (a) Phiên bản V1.1-dev → V1.2-dev, mô tả thêm module phong cảnh và "khởi động bậc thầy phong cảnh"; (b) "lệnh gọi nhanh tiếng Việt" thêm phần Câu lệnh nhanh module phong cảnh; (c) Professional Modules thêm các quy tắc gọi và điểm thực thi Cinematic Landscape Engine V1.0, đồng thời thêm phần "Cộng tác module"; (d) Workflow Điều 2, 3, 5 và 6 của các nhiệm vụ cảnh quan được đồng bộ hóa Decision Engine, mức độ tạo, các yêu cầu chấp nhận và lưu trữ; (e) Output Contract bổ sung các sản phẩm chấp nhận theo bối cảnh; (f) Operating Rules Điều 9 bổ sung các ràng buộc về chuyển động cảnh quan và độ ổn định thời gian cũng như các yêu cầu cộng tác module; (g) Prompt về khả năng tương thích bổ sung các hạn chế về quay phong cảnh; (h) Thêm mục nhập V1.2-dev vào bản ghi phiên bản.
+- Sửa đổi file: `references/prompt-template.md`, thêm phần mới "Ràng buộc quay phong cảnh (V1.2-dev)", thay đổi phần "nhân vật" trong prompt phong cảnh thành phần "chủ đề", và cấu trúc sáu phần còn lại không thay đổi.
 
-### 3. 模块协作与冲突检查
+### 3. Hợp tác và kiểm tra xung đột module
 
-- 人像与风景同时出现时，根据主要创作目标选择主模块，必要时读取辅助模块；不允许两个模块的运镜规则直接冲突，以主模块为准，冲突时在方案中说明。
-- 两个模块验收体系不同，不得混用分数，分别验收、分别记录。
-- 人像模块 V1.1 冻结状态保留，内容未修改；风景模块 V1.0 尚未完成正式对照实验，其分级与待验证假设不得表述为已验证结论。
-- 冲突检查结果见本文件末尾“V1.2-dev 冲突检查报告”。
+- Khi chân dung và phong cảnh xuất hiện cùng lúc, hãy chọn module chính theo mục tiêu sáng tạo chính và đọc module phụ khi cần thiết; Không được phép xung đột trực tiếp giữa các quy tắc camera movement của hai module và module chính sẽ được ưu tiên áp dụng. Nếu có mâu thuẫn thì phải nêu trong kế hoạch.
+- Hệ thống nghiệm thu của hai module là khác nhau và điểm số không được trộn lẫn. Chúng phải được chấp nhận và ghi lại riêng biệt.
+- module chân dung V1.1 vẫn ở trạng thái cố định và nội dung chưa được sửa đổi; module phong cảnh V1.0 chưa hoàn thành các thử nghiệm được kiểm soát chính thức và các giả thuyết phân loại cũng như cần xác minh của nó không được thể hiện dưới dạng kết luận đã được xác minh.
+- Để biết kết quả kiểm tra xung đột, hãy xem "Báo cáo kiểm tra xung đột V1.2-dev" ở cuối tài liệu này.
 
-### 4. 版本管理
+### 4. Quản lý phiên bản
 
-- 更新技能版本为 V1.2-dev，`INSTALL-NOTES.md` 标题同步更新为 V1.2-dev。
-- 本节即为本次升级的完整修改记录，含修改内容、修改原因和待验证假设。
+- Phiên bản skill được cập nhật lên V1.2-dev và tiêu đề `INSTALL-NOTES.md` được cập nhật đồng thời lên V1.2-dev.
+- Phần này là bản ghi sửa đổi đầy đủ của bản nâng cấp này, bao gồm nội dung sửa đổi, lý do sửa đổi và các giả định cần được xác minh.
 
-### V1.2-dev 冲突检查报告
+### Báo cáo kiểm tra xung đột V1.2-dev
 
-- 版本一致性：通过。SKILL.md、CHANGELOG.md、INSTALL-NOTES.md 均为 V1.2-dev；人像模块 Ultra-Realistic Portrait Engine 为 V1.1（冻结）；风景模块 Cinematic Landscape Engine 为 V1.0（新建）。
-- 模块调用冲突：通过。人像触发词（启动人像大师、超写实人像、人像特写）与风景触发词（启动风景大师、电影级风景、超写实航拍、自然风光大片）无重叠；“帮我用这张照片制作视频”与“帮我用这张风景照片制作视频”以照片内容和用户意图区分，意图不明确时先向用户确认再进入模块流程。
-- 运镜规则冲突：通过。人像为固定机位、最小动作；风景为单轨迹运镜；同时出现时以主模块为准，辅助模块不得冲突，已在 SKILL.md“模块协作”中写明。
-- 安全规则：通过。两模块均服从全局 Operating Rules 第 2、3、6、7、8、10、11 条；风景模块第 7 节与全局规则一致；本次开发未生成视频、未调用外部服务、未触发安全警告。
-- 人像模块冻结：通过。`references/ultra-realistic-portrait.md` SHA256 修改前后一致，未改动。
+- Tính nhất quán của phiên bản: Đạt. SKILL.md, CHANGELOG.md, INSTALL-NOTES.md đều là V1.2-dev; module chân dung Ultra-Realistic Portrait Engine là V1.1 (đông lạnh); module phong cảnh Cinematic Landscape Engine là V1.0 (mới).
+- Xung đột cuộc gọi module: Đã qua. Không có sự trùng lặp giữa các từ kích hoạt chân dung (khởi động bậc thầy chân dung, chân dung siêu thực, cận cảnh chân dung) và các từ kích hoạt phong cảnh (khởi động bậc thầy phong cảnh, phong cảnh ở chuẩn điện ảnh, quay flycam siêu thực, thước phim phong cảnh thiên nhiên); "Giúp tôi tạo video bằng ảnh này" và "Giúp tôi tạo video bằng ảnh phong cảnh này" được phân biệt bởi nội dung của ảnh và ý định của người dùng. Nếu ý định không rõ ràng, trước tiên hãy xác nhận với người dùng trước khi bước vào quy trình module.
+- Xung đột quy tắc camera movement: Đạt. Chân dung là máy quay cố định với chuyển động tối thiểu; phong cảnh là những camera movement theo một đường đơn; khi chúng xuất hiện cùng lúc, module chính sẽ chiếm ưu thế và các module phụ sẽ không xung đột, điều này đã được nêu trong SKILL.md "Cộng tác module".
+- Quy tắc an toàn: Đã đạt. Cả hai module đều tuân theo Operating Rules toàn cầu Điều 2, 3, 6, 7, 8, 10 và 11; module phong cảnh Mục 7 phù hợp với các quy tắc chung; sự phát triển này không tạo video, gọi các dịch vụ bên ngoài hoặc kích hoạt cảnh báo bảo mật.
+- module chân dung Đóng băng: Đạt. `references/ultra-realistic-portrait.md` SHA256 nhất quán và không thay đổi.
 
-## 中文快捷调用口令 — 2026-12-02
+## lệnh gọi nhanh tiếng Việt — 2026-12-02
 
-- 修改范围：仅修改主技能 `SKILL.md` 的调用入口，未修改已冻结的人像模块核心规则，未修改 `references/ultra-realistic-portrait.md`。
-- 修改内容：新增“中文快捷调用口令”一节。主口令“启动人像大师”自动调用 Ultra-Realistic Portrait Engine V1.1，默认追求极致真实、极致细腻的摄影质感，触发后先读模块文件、按 Decision Engine 和表演分级执行，并用中文了解创作需求；同时支持“帮我制作一段超写实人像视频”等自然语言触发，用户不需要记忆英文技能名称、版本号或复杂提示词。`SKILL.md` 的 description 和人像模块调用规则中同步加入口令引用。
-- 未来模块规则：新增专业模块时也应设置简单易记的中文快捷口令，格式为“启动 + 模块中文简称”，并列出 2-4 条等效自然语言触发说法；口令只改变调用入口，不改变模块核心规则，不得绕过确认后生成等已有规则。
-- 备份与验证：修改前已备份 `SKILL.md` 至 `backups/pre-shortcut-2026-12-02/`，可回滚；人像模块文件 SHA256 修改前后一致，未改动。
-- 本次操作性质：纯文本修改，未生成图片或视频，未消耗额度，未安装脚本或依赖，未触发安全警告。
+- Phạm vi sửa đổi: chỉ sửa đổi lối vào gọi của skill chính `SKILL.md`, không sửa đổi các quy tắc cốt lõi cố định của module chân dung và không sửa đổi `references/ultra-realistic-portrait.md`.
+- Nội dung sửa đổi: Đã thêm phần "lệnh gọi nhanh tiếng Việt". Theo mặc định, câu lệnh chính "khởi động bậc thầy chân dung" tự động gọi Ultra-Realistic Portrait Engine V1.1, theo đuổi chủ nghĩa hiện thực tối thượng và kết cấu ảnh cực kỳ tinh tế. Sau khi kích hoạt, trước tiên hãy đọc file module, thực hiện từng bước theo Decision Engine và diễn xuất, đồng thời sử dụng tiếng Việt để hiểu nhu cầu sáng tạo; nó cũng hỗ trợ các trình kích hoạt ngôn ngữ tự nhiên như "Giúp tôi tạo video chân dung siêu thực" và người dùng không cần phải nhớ tên skill tiếng Anh, số phiên bản hoặc các prompt phức tạp. Tham chiếu câu lệnh được thêm đồng thời vào mô tả của `SKILL.md` và quy tắc gọi của module chân dung.
+- Quy tắc module trong tương lai: Khi thêm module chuyên nghiệp, cũng nên đặt lệnh nhanh tiếng Việt đơn giản và dễ nhớ, ở định dạng "bắt đầu + module tiếng Việt viết tắt" và liệt kê 2-4 câu lệnh kích hoạt ngôn ngữ tự nhiên tương đương; câu lệnh chỉ thay đổi mục nhập cuộc gọi chứ không phải các quy tắc cốt lõi của module và không thể bỏ qua các quy tắc hiện có như tạo sau khi xác nhận.
+- Sao lưu và xác minh: `SKILL.md` đến `backups/pre-shortcut-2026-12-02/` đã được sao lưu trước khi sửa đổi và có thể khôi phục; SHA256 của file module chân dung nhất quán trước và sau khi sửa đổi và không bị thay đổi.
+- Bản chất của hoạt động này: sửa đổi văn bản thuần túy, không tạo ra hình ảnh hoặc video, không tiêu tốn hạn mức, không cài đặt tập lệnh hoặc phần phụ thuộc, không kích hoạt cảnh báo bảo mật.
 
-## V1.1 — 初步实战验收通过，暂时冻结功能开发 — 2026-12-02
+## V1.1 — Đã được nghiệm thu thực chiến sơ bộ, phát triển chức năng tạm thời bị đóng băng — 2026-12-02
 
-- 状态：超写实人像模块 Ultra-Realistic Portrait Engine V1.1 标记为**初步实战验收通过**，**暂时冻结功能开发**。
-- 冻结范围：不再新增功能、不修改核心创作规则；后续仅按用户明确授权使用现有 V1.1-dev 规则进行创作，不擅自升级或改动模块。解冻须由用户明确授权。
-- 验收依据：实验001与实验002两个正式对照实验均已归档，见 实验记录（未包含在本发布包中） 与 实验记录（未包含在本发布包中）。
-- 实验002独立审查已追加至实验002案例文件：ChatGPT 独立抽帧审查，统一权重下实验001 85/100、实验002 91/100，实验002分项 28、23、13、13、9、5；Muse 评价为 84/100，分项 27、21、11、11、9、5。两项评价均为基于抽帧的主观评价，不是客观画质测量。
-- 文件版本区分：Muse 工作区原始文件实测为 704×1248、24fps、10.00 秒、3,113,668 字节；ChatGPT 收到的副本实测为 512×906、30fps、10 秒、约 5.01MB。两个版本分别记录，不混淆。
-- 保留结论：尚不能证明 Level 1 普遍优于 Level 2；音频及完整动态连贯性尚未完成独立验收。
-- 本次操作性质：仅为追加审查记录与状态标记，未修改 `references/ultra-realistic-portrait.md` 第 1-11 节核心创作规则，未修改 `SKILL.md` 核心规则，未生成图片或视频，未消耗额度，未安装脚本或依赖。
+- Trạng thái: Siêu thực module chân dung Ultra-Realistic Portrait Engine V1.1 được đánh dấu là **Đã nghiệm thu thực chiến sơ bộ**, **Phát triển chức năng tạm thời bị đóng băng**.
+- Phạm vi đóng băng: Sẽ không có tính năng mới nào được thêm vào và các quy tắc tạo cốt lõi sẽ không được sửa đổi; những sáng tạo tiếp theo sẽ chỉ được thực hiện bằng cách sử dụng các quy tắc V1.1-dev hiện có khi được người dùng ủy quyền rõ ràng và các module sẽ không được nâng cấp hoặc sửa đổi nếu không được phép. Việc giải phóng phải được người dùng ủy quyền rõ ràng.
+- Cơ sở chấp nhận: Cả hai thí nghiệm đối chứng chính thức Thí nghiệm 001 và Thí nghiệm 002 đều đã được lưu trữ, xem Bản ghi thí nghiệm (không có trong gói phát hành này) và Hồ sơ thí nghiệm (không có trong gói phát hành này).
+- Đã thêm vào hồ sơ case Thí nghiệm 002: Xem xét khung độc lập ChatGPT, theo trọng số thống nhất, Thí nghiệm 001 85/100, Thí nghiệm 002 91/100, Thí nghiệm 002 tiểu mục 28, 23, 13, 13, 9, 5; Đánh giá Muse là 84/100, mục con 27, 21, 11, 11, 9, 5. Cả hai đánh giá đều là đánh giá chủ quan dựa trên việc trích xuất frame chứ không phải đo lường chất lượng hình ảnh khách quan.
+- Phân biệt phiên bản file: File gốc trong không gian làm việc Muse được đo là 704×1248, 24fps, 10,00 giây và 3.113.668 byte; bản sao mà ChatGPT nhận được đo được là 512×906, 30 khung hình/giây, 10 giây và khoảng 5,01 MB. Hai phiên bản được ghi riêng biệt nên không có sự nhầm lẫn.
+- Bảo lưu kết luận: Chưa chứng minh được rằng Level 1 nhìn chung ưu việt hơn Level 2; Việc nghiệm thu độc lập âm thanh và sự kết hợp động đầy đủ vẫn chưa được hoàn thành.
+- Bản chất của thao tác này: chỉ là thêm bản ghi đánh giá và dấu trạng thái, các quy tắc tạo cốt lõi của `references/ultra-realistic-portrait.md` Phần 1-11 chưa được sửa đổi, các quy tắc cốt lõi của `SKILL.md` chưa được sửa đổi, không có hình ảnh hoặc video nào được tạo, không tiêu tốn hạn mức và không có tập lệnh hoặc phần phụ thuộc nào được cài đặt.
 
 ## V1.1-dev — 2026-12-02
 
-### 升级性质与范围
+### Bản chất và phạm vi nâng cấp
 
-- 本次升级为纯文本升级，仅修改 `cinematic-video-master` 目录下的纯文本文件，未修改原版 `muse-video-prompt-skill`，未安装第三方脚本，未安装额外依赖，未调用外部 API，未生成图片或视频，未消耗视频生成额度，未触发安全警告。
-- 修改前已备份需要修改的文件，备份路径：`backups/v1.0-dev-2026-12-02/`（内含 V1.0-dev 版 `SKILL.md`、`CHANGELOG.md`、`INSTALL-NOTES.md`、`references/ultra-realistic-portrait.md`、`references/prompt-template.md`、`references/model-notes.md`、`references/stitch-workflow.md`），保留可回滚版本。回滚方式：用备份目录中的文件覆盖对应文件即可。
-- 版本更新：技能版本 V1.0-dev → V1.1-dev；人像模块 Ultra-Realistic Portrait Engine V1.0 → V1.1。
+- Bản nâng cấp này là bản nâng cấp văn bản đơn giản. Chỉ các file văn bản thuần túy trong thư mục `cinematic-video-master` mới được sửa đổi. `muse-video-prompt-skill` ban đầu không được sửa đổi. Không có tập lệnh của bên thứ ba nào được cài đặt, không có phần phụ thuộc bổ sung nào được cài đặt, không có API bên ngoài nào được gọi, không có hình ảnh hoặc video nào được tạo, không sử dụng hạn mức tạo video và không có cảnh báo bảo mật nào được kích hoạt.
+- Các file cần chỉnh sửa đã được sao lưu trước khi chỉnh sửa. Đường dẫn sao lưu là: `backups/v1.0-dev-2026-12-02/` (bao gồm các phiên bản V1.0-dev `SKILL.md`, `CHANGELOG.md`, `INSTALL-NOTES.md`, `references/ultra-realistic-portrait.md`, `references/prompt-template.md`, `references/model-notes.md`, `references/stitch-workflow.md`) và phiên bản rollback được giữ lại. Phương pháp khôi phục: Chỉ cần ghi đè file tương ứng bằng file trong thư mục sao lưu.
+- Cập nhật phiên bản: Phiên bản skill V1.0-dev → V1.1-dev; module chân dung Ultra-Realistic Portrait Engine V1.0 → V1.1.
 
-### 1. 创作决策机制 — 新增 Decision Engine
+### 1. Cơ chế ra quyết định sáng tạo - Đã thêm Decision Engine
 
-- 修改文件：`references/ultra-realistic-portrait.md` 第 7 节、`SKILL.md` Professional Modules 执行要点第 2 条与 Workflow 第 2、3 条。
-- 修改内容：新增第 7.1 节 Decision Engine（创作决策引擎），决策顺序为：(1) 先判断文生视频与图生视频哪种路线更适合；(2) 对人物审美、一致性和微观纹理要求较高的任务，默认优先建议图生视频；(3) 有参考图时，先检查并分析参考图（文件存在、ASCII 文件名、非临时目录，分析五官、肤色、发型、服装、光线、构图、背景）；(4) 没有参考图时，先建议设计高质量参考图；(5) 技术路线确认后，再编写对应的视频提示词；(6) 用户明确要求文生视频时，尊重用户选择。
-- 修改原因：V1.0 的“图生视频优先策略”只说了优先建议，未规定决策顺序，实际执行中容易跳过路线判断直接写提示词；且此前一次纯文生方案（2026-12-02 午后窗边方案）未先做路线决策。Decision Engine 把“先决策、再写提示词”写成强制顺序。
-- 待验证假设：图生路线在人物一致性和微观纹理上优于文生路线，来自 2026-12-02 有限样本的观察，尚未完成正式对照验证，不得表述为普遍规律。
+- Sửa đổi tài liệu: `references/ultra-realistic-portrait.md` Phần 7, `SKILL.md` Professional Modules Điểm thực hiện 2 và Phần 2 và 3 của workflow.
+- Nội dung sửa đổi: Đã thêm phần 7.1 Decision Engine (Decision Engine), trình tự ra quyết định là: (1) Đầu tiên xác định tuyến đường nào text-to-video hoặc image-to-video phù hợp hơn; (2) Đối với các tác vụ yêu cầu tính thẩm mỹ, tính nhất quán và kết cấu vi mô của nhân vật cao hơn, theo mặc định, nên sử dụng image-to-video; (3) Khi có ảnh tham khảo, trước tiên hãy kiểm tra và phân tích ảnh tham khảo (file tồn tại, ASCII Tên file, thư mục không tạm thời, phân tích đặc điểm khuôn mặt, màu da, kiểu tóc, quần áo, ánh sáng, bố cục, phông nền); (4) Khi không có ảnh tham khảo, trước tiên nên thiết kế ảnh tham khảo chất lượng cao; (5) Sau khi xác nhận lộ trình kỹ thuật, hãy viết các prompt video tương ứng; (6) Khi người dùng yêu cầu rõ ràng text-to-video, hãy tôn trọng lựa chọn của người dùng.
+- Lý do sửa đổi: "Chiến lược ưu tiên image-to-video" của V1.0 chỉ đề cập đến các đề xuất ưu tiên và không chỉ định trình tự ra quyết định. Trong thực tế triển khai, rất dễ bỏ qua việc phán đoán lộ trình và trực tiếp viết prompt; và kế hoạch text-to-video thuần túy trước đó (Kế hoạch cửa sổ buổi chiều 02-12-2026) đã không đưa ra quyết định về tuyến đường trước tiên. Decision Engine Viết "quyết định trước, sau đó viết prompt" là một chuỗi bắt buộc.
+- Giả thuyết cần được kiểm chứng: Tuyến image-to-video tốt hơn tuyến text-to-video về tính nhất quán nhân vật và kết cấu vi mô. Nó xuất phát từ việc quan sát một mẫu giới hạn vào ngày 2026-12-02. Việc xác minh so sánh chính thức vẫn chưa được hoàn thành và không thể được thể hiện như một quy tắc phổ quát.
 
-### 2. 人像摄影规范升级
+### 2. Nâng cấp thông số kỹ thuật quay chân dung
 
-- 修改文件：`references/ultra-realistic-portrait.md` 第 6 节新增 6.1、`SKILL.md` 兼容性提醒与 Professional Modules 执行要点第 4 条、`references/prompt-template.md` 新增“人像摄影约束”一节。
-- 修改内容：(a) 不使用 720p、4K、8K 等分辨率描述作为真实感保证，分辨率描述仅属于视觉引导；(b) 超写实人像默认不添加电影颗粒、人工光晕和过度锐化，需要时须由用户明确要求；(c) 根据构图选择合理景深，优先保证重要五官清晰，不机械地使用 f/1.8；(d) 皮肤真实感优先于滤镜效果。
-- 修改原因：V1.0 模板与此前方案中曾出现“720p cinematic look”“subtle film grain”“f/1.8”作为默认写法，容易把分辨率、颗粒、固定光圈误当成真实感保证；V1.1 把这些默认值收紧为显式约束。
-- 待验证假设：去掉默认颗粒与固定 f/1.8 是否提升皮肤真实感，尚未做对照验证；本条是创作规范，不是性能结论。
+- Sửa đổi file: `references/ultra-realistic-portrait.md` Đã thêm 6.1 trong Phần 6, `SKILL.md` Nhắc nhở về tính tương thích và Professional Modules Điểm triển khai 4, `references/prompt-template.md` Đã thêm phần "Ràng buộc quay chân dung".
+- Nội dung đã sửa đổi: (a) Không sử dụng các mô tả về độ phân giải như 720p, 4K, 8K, v.v. để đảm bảo tính chân thực. Mô tả độ phân giải chỉ mang tính hướng dẫn trực quan; (b) Theo mặc định, ảnh chân dung siêu thực không thêm film grain, lens flare nhân tạo và sharpening quá mức và phải được người dùng yêu cầu rõ ràng khi cần thiết; (c) Chọn độ sâu trường ảnh hợp lý dựa trên bố cục, ưu tiên đảm bảo các đặc điểm quan trọng trên khuôn mặt được rõ ràng và không sử dụng f/1.8 một cách máy móc; (d) Tính chân thực của làn da được ưu tiên hơn các hiệu ứng bộ lọc.
+- Lý do sửa đổi: "Giao diện điện ảnh 720p", "film grain tinh tế" và "f/1.8" xuất hiện dưới dạng phương thức viết mặc định trong mẫu V1.0 và các giải pháp trước đó. Rất dễ nhầm lẫn độ phân giải, độ hạt và khẩu độ cố định là sự đảm bảo cho tính chân thực; V1.1 thắt chặt các giá trị mặc định này thành các ràng buộc rõ ràng.
+- Giả thuyết cần được kiểm chứng: Việc loại bỏ hạt mặc định và sửa f/1.8 có cải thiện độ chân thực của da hay không vẫn chưa được kiểm chứng; bài viết này là một đặc điểm kỹ thuật sáng tạo, không phải là một kết luận về hiệu năng.
 
-### 3. 表演控制分级 — Level 1–3
+### 3. phân cấp kiểm soát diễn xuất — Level 1–3
 
-- 修改文件：`references/ultra-realistic-portrait.md` 第 8 节新增 8.1、`SKILL.md` Professional Modules 执行要点第 3 条。
-- 修改内容：新增三个等级。Level 1 极致真实感模式：固定机位，保持原始表情和姿态，仅允许自然眨眼、轻微呼吸及极少量发丝运动；Level 2 自然微表情模式：允许轻微眼神变化、闭唇微笑和小幅头部动作；Level 3 电影叙事模式：根据剧情设计更丰富的表演与运镜，同时说明人物一致性风险。当用户明确追求极致真实感时，默认建议 Level 1。
-- 修改原因：V1.0 只有“最小动作原则”，未分级，Level 2/3 的动作容易在 Level 1 任务中混入；此前图生实验后段因笑容与头部动作增加出现细节下降及非预期露齿，分级有助于在方案阶段就锁定动作幅度。
-- 待验证假设：分级属于创作策略，不代表已经验证的模型性能规律；“Level 1 一致性优于 Level 2/3”尚未完成对照验证，不得表述为性能结论。
+- Sửa đổi tài liệu: `references/ultra-realistic-portrait.md` Thêm 8.1 vào Mục 8, `SKILL.md` Professional Modules Điểm thực hiện 3.
+- Nội dung sửa đổi: Thêm ba cấp độ mới. Level 1 Chế độ cực kỳ chân thực: máy quay cố định, duy trì biểu cảm và tư thế ban đầu, chỉ cho phép chớp mắt tự nhiên, thở nhẹ và cử động tóc ở mức tối thiểu; Level 2 Chế độ biểu cảm vi mô tự nhiên: cho phép thay đổi ánh mắt nhẹ, mỉm cười mím môi và cử động đầu nhỏ; Level 3 Chế độ tường thuật phim: thiết kế phong phú hơn diễn xuất và camera movement dựa trên cốt truyện, đồng thời giải thích nguy cơ về tính nhất quán của nhân vật. Khi người dùng theo đuổi chủ nghĩa hiện thực tối cao một cách rõ ràng, đề xuất mặc định là Level 1.
+- Lý do sửa đổi: V1.0 chỉ có "nguyên tắc chuyển động tối thiểu" và không chấm điểm. Các chuyển động Level 2/3 dễ dàng được trộn lẫn vào tác vụ Level 1; trước đây, trong phần sau của thí nghiệm image-to-video, do nụ cười và cử động đầu tăng lên nên các chi tiết bị giảm và những chiếc răng bất ngờ lộ ra. Việc phân cấp giúp khóa phạm vi chuyển động trong giai đoạn lập kế hoạch.
+- Giả thuyết cần kiểm chứng: Cho điểm là một chiến lược sáng tạo và không đại diện cho các quy tắc thực hiện mô hình đã được kiểm chứng; "Level 1 nhất quán hơn Level 2/3" chưa hoàn tất quá trình xác minh so sánh và không được thể hiện dưới dạng kết luận về hiệu năng.
 
-### 4. 全局规则修复
+### 4. Sửa chữa quy tắc chung
 
-- 修改文件：`SKILL.md` Operating Rules、Workflow、`references/model-notes.md`、`references/prompt-template.md`、`references/stitch-workflow.md`。
-- 修改内容：
-  - (a) 将“禁止自动重新生成”与“禁止覆盖或删除原始素材”从模块第 11 节提升至全局 Operating Rules 第 10、11 条；模块第 11 节保留重申，以全局规则为准；Operating Rules 第 9 条的不可覆盖清单同步更新为第 2、3、6、7、8、10、11 条。
-  - (b) 长片流程中的“保证人物场景连贯”修改为“尽可能保持人物场景连贯”，并在 `SKILL.md` Workflow 第 4 条、`references/prompt-template.md` 多段长片用语、`references/stitch-workflow.md`、`references/model-notes.md` 一致性一节同步注明：不承诺跨段不换脸、不承诺场景不断裂。
-  - (c) 消除通用流程纯文本优先与专业人像参考图优先之间的歧义：在 `SKILL.md` Workflow 第 3 条与 `references/model-notes.md` 新增“输入路线”说明——通用任务以纯文本为默认输入，人像任务按 Decision Engine 决定路线，以模块规则为准，两者适用范围不同，不存在冲突。
-  - (d) 正式对照实验必须归档，普通创作可选择归档：`SKILL.md` Workflow 第 6 条由“沉淀（可选）”改为该规则；未归档的普通创作不强制补写案例。
-  - (e) 保留全部安全与授权规则：未经用户确认不生成视频、不调用付费 API、不消耗额度、不承诺锁脸、不编造检测结果、不读取或传输账号密码、不调用本技能以外的第三方服务，均未改动。
-- 修改原因：(a)(b) 原先的禁止项只写在模块内，全局任务容易漏执行；“保证连贯”超出了模型能力边界；(c) V1.0 的“纯文本优先”与“参考图优先”在字面上冲突，执行时需人工判断；(d) V1.0 的案例归档为全可选，正式对照实验缺乏强制归档要求，不利于复核。
+- Các file được sửa đổi: `SKILL.md` Operating Rules, Workflow, `references/model-notes.md`, `references/prompt-template.md`, `references/stitch-workflow.md`.
+- Nội dung sửa đổi:
+- (a) Quảng bá "Cấm tái tạo tự động" và "Cấm ghi đè hoặc xóa tài liệu gốc" từ module phần 11 lên toàn cầu Operating Rules Điều 10 và 11; Module Phần 11 giữ lại phần trình bày lại, tuân theo các quy tắc chung; Operating Rules Danh sách không thể ghi đè của Điều 9 được cập nhật đồng thời vào Điều 2, 3, 6, 7, 8, 10 và 11.
+ - (b) Trong quá trình làm video dài, "Đảm bảo tính liên tục của các nhân vật và cảnh quay" được thay đổi thành "Giữ các nhân vật và cảnh quay mạch lạc nhất có thể", đồng thời được ghi chú trong `SKILL.md` Điều 4 Workflow, `references/prompt-template.md` Thuật ngữ video dài nhiều phân đoạn, `references/stitch-workflow.md`, `references/model-notes.md` Tính nhất quán: Không hứa sẽ không thay đổi khuôn mặt giữa các phân đoạn, không hứa sẽ không ngắt cảnh.
+ - (c) Loại bỏ sự mơ hồ giữa mức độ ưu tiên của văn bản thuần túy của quy trình chung và mức độ ưu tiên của ảnh tham khảo chân dung chuyên nghiệp: Thêm mô tả "tuyến đầu vào" trong `SKILL.md` Mục workflow 3 và `references/model-notes.md` - các tác vụ chung sử dụng văn bản thuần túy làm đầu vào mặc định và các tác vụ chân dung xác định lộ trình theo Decision Engine, tuân theo các quy tắc module. Cả hai có phạm vi ứng dụng khác nhau và không có xung đột.
+ - (d) Các thí nghiệm được kiểm soát chính thức phải được lưu trữ và các sáng tạo thông thường có thể chọn lưu trữ: `SKILL.md` Workflow Điều 6 được thay đổi từ "Lưu trữ (tùy chọn)" sang quy tắc này; những sáng tạo thông thường không được lưu trữ không bị buộc phải viết trường hợp.
+ - (e) Tất cả các quy tắc bảo mật và ủy quyền được giữ lại: không tạo video mà không có xác nhận của người dùng, không gọi thanh toán API, không tiêu tốn hạn mức, không hứa khóa khuôn mặt, không giả mạo kết quả kiểm tra, không đọc hoặc truyền câu lệnh tài khoản và không gọi các dịch vụ của bên thứ ba ngoài skill này, tất cả đều không thay đổi.
+- Lý do sửa đổi: (a) (b) Những mục cấm ban đầu chỉ được ghi trong module, dễ bỏ qua các nhiệm vụ chung. "Đảm bảo tính gắn kết" vượt quá giới hạn năng lực của mô hình; (c) Xung đột về mặt nghĩa đen giữa "ưu tiên văn bản thuần túy" và "ưu tiên ảnh tham khảo" của V1.0 và cần phải đánh giá thủ công trong quá trình thực hiện; (d) Việc lưu trữ trường hợp của V1.0 là hoàn toàn tùy chọn và các thử nghiệm kiểm soát chính thức thiếu các yêu cầu lưu trữ bắt buộc, điều này không có lợi cho việc xem xét.
 
-### 5. 版本管理
+### 5. Quản lý phiên bản
 
-- 更新技能版本为 V1.1-dev，模块版本同步为 V1.1；`SKILL.md` 版本记录新增 V1.1-dev 条目，`INSTALL-NOTES.md` 标题同步更新为 V1.1-dev。
-- 本节即为本次升级的完整修改记录，含修改内容、修改原因和待验证假设。
+- Phiên bản skill được cập nhật lên V1.1-dev và phiên bản module được đồng bộ hóa lên V1.1; một mục nhập V1.1-dev mới được thêm vào bản ghi phiên bản `SKILL.md` và tiêu đề `INSTALL-NOTES.md` được đồng bộ hóa với V1.1-dev.
+- Phần này là bản ghi sửa đổi đầy đủ của bản nâng cấp này, bao gồm nội dung sửa đổi, lý do sửa đổi và các giả định cần được xác minh.
 
 ## V1.0-dev — 2026-12-02
 
-### 建立独立技能
+### Xây dựng skill độc lập
 
-- 技能名称：cinematic-video-master，中文名称：电影级视频创作大师，版本：V1.0-dev。
-- 安装路径：(local path, not included in this release)
-- 以已经安装并审查过的纯文本技能 `muse-video-prompt-skill` 为底本，复制其纯文本文件建立独立目录。
-- 复制的文件：`SKILL.md`、`LICENSE`、`INSTALL-NOTES.md`、`references/consistency.md`、`references/model-notes.md`、`references/prompt-template.md`、`references/stitch-workflow.md`。复制时未安装任何第三方脚本，未安装额外依赖，未调用外部 API，未生成视频。
-- 修改新技能 `SKILL.md` 中的 `name`、`description` 和技能定位，由 Muse Video Studio 工作流改为电影级视频创作大师，并新增专业模块体系。
-- 原版 `muse-video-prompt-skill` 完整保留，未修改、未删除、未覆盖。复制前后原版文件的 SHA256 均已核对，见第四阶段验收。
+- Tên skill: cinematic-video-master, tên tiếng Việt: Bậc thầy tạo video chuẩn điện ảnh, phiên bản: V1.0-dev.
+- Đường dẫn cài đặt: (đường dẫn cục bộ, không có trong bản phát hành này)
+- Sử dụng skill văn bản thuần túy đã cài đặt và xem xét `muse-video-prompt-skill` làm cơ sở, sao chép các file văn bản thuần túy của nó để tạo một thư mục độc lập.
+- Các file được sao chép: `SKILL.md`, `LICENSE`, `INSTALL-NOTES.md`, `references/consistency.md`, `references/model-notes.md`, `references/prompt-template.md`, `references/stitch-workflow.md`. Không có tập lệnh của bên thứ ba nào được cài đặt trong quá trình sao chép, không có phần phụ thuộc bổ sung nào được cài đặt, không có API bên ngoài nào được gọi và không có video nào được tạo.
+- Sửa đổi `name`, `description` và định vị skill trong skill mới `SKILL.md`, thay đổi từ workflow của Muse Video Studio thành bậc thầy tạo video ở chuẩn điện ảnh và thêm hệ thống module chuyên nghiệp mới.
+- `muse-video-prompt-skill` gốc được giữ nguyên, không sửa đổi, không xóa, không ghi đè. SHA256 của file gốc trước và sau khi sao chép đã được xác minh, hãy xem giai đoạn chấp nhận thứ tư.
 
-### 开发超写实人像模块
+### Phát triển siêu thực tế module chân dung
 
-- 新增模块：Ultra-Realistic Portrait Engine，中文名称：极致超写实人像创作引擎，模块版本：V1.0。
-- 新增文件：`references/ultra-realistic-portrait.md`，完整写入 11 项专业知识与执行规范：
-  1. 核心创作理念
-  2. 人物美学
-  3. 皮肤微观纹理
-  4. 眼部细节
-  5. 发丝与物理真实性
-  6. 光影与摄影
-  7. 图生视频优先策略
-  8. 最小动作原则
-  9. 实验经验（2026-12-02）
-  10. 质量验收（100 分主观评价体系）
-  11. 安全与成本控制
-- 在新技能 `SKILL.md` 中增加 Professional Modules 一节，明确人像任务的触发条件、必读文件 `references/ultra-realistic-portrait.md`、结合 `references/prompt-template.md` 执行的要求，以及模块约束与 Operating Rules 的优先级关系。
+- Các module mới: Ultra-Realistic Portrait Engine, tên tiếng Việt: công cụ tạo chân dung siêu thực tối ưu, phiên bản module: V1.0.
+- File mới thêm: `references/ultra-realistic-portrait.md`, đầy đủ 11 mục kiến thức chuyên môn và thông số triển khai:
+ 1. Khái niệm sáng tạo cốt lõi
+ 2. Thẩm mỹ nhân vật
+ 3. Cấu trúc vi mô của da
+ 4. Chi tiết mắt
+ 5. Tóc và thực tế thể chất
+ 6. Ánh sáng, bóng tối và nhiếp ảnh
+ 7. Chiến lược ưu tiên image-to-video
+ 8. Nguyên tắc tác động tối thiểu
+ 9. Trải nghiệm thực nghiệm (2026-12-02)
+ 10. Nghiệm thu chất lượng (hệ thống đánh giá chủ quan 100 điểm)
+ 11. Kiểm soát an toàn và chi phí
+- Thêm phần Professional Modules vào skill mới `SKILL.md` để làm rõ các điều kiện kích hoạt cho tác vụ chân dung, tài liệu đọc bắt buộc `references/ultra-realistic-portrait.md`, các yêu cầu thực thi kết hợp với `references/prompt-template.md` và mối quan hệ ưu tiên giữa các ràng buộc module và Operating Rules.
 
-### 建立版本与案例管理
+### Thiết lập phiên bản và quản lý trường hợp
 
-- 新增 `cases/` 目录，整理 2026-12-02 的实验经验为案例记录。
-- 新增案例文件：
-  - 实验记录（未包含在本发布包中）（文生视频：雨后清晨窗边特写）
-  - 实验记录（未包含在本发布包中）（图生视频：参考图人像）
-  - 实验记录（未包含在本发布包中）（案例说明，区分实际观察、主观评价和待验证假设）
-- 案例中只记录本次对话中经 ffprobe 实测和抽帧检查确认的数据；未实测的项标注为未验证，不编造数据。
+- Thêm thư mục `cases/` để sắp xếp trải nghiệm thử nghiệm ngày 2026-12-02 vào hồ sơ vụ việc.
+- Bổ sung hồ sơ case:
+ - Hồ sơ thử nghiệm (không có trong gói phát hành này) (text-to-video: Cận cảnh cửa sổ vào buổi sáng sau cơn mưa)
+ - Hồ sơ thử nghiệm (không có trong gói phát hành này) (image-to-video: ảnh chân dung tham khảo)
+ - Hồ sơ thí nghiệm (không có trong gói phát hành này) (mô tả trường hợp, phân biệt giữa quan sát thực tế, đánh giá chủ quan và giả thuyết cần được xác minh)
+- Trong trường hợp, chỉ dữ liệu được xác nhận bằng phép đo thực tế và kiểm tra khung của ffprobe trong cuộc trò chuyện này mới được ghi lại; các mục chưa được đo lường sẽ được đánh dấu là chưa được xác minh và không có dữ liệu nào bịa đặt.
 
-### 保留与说明
+### Đặt chỗ và giải thích
 
-- 保留原作者署名：Mason Mosen，来源仓库 masonmosen/muse-video-prompt-skill。
-- 保留 MIT 许可证：`LICENSE` 文件与原版一致，未修改。
-- 本次开发仅为纯文本 Skill 开发，不安装第三方脚本，不安装额外依赖，不调用外部 API，不生成视频，不消耗视频生成额度。
-- 遇到安全警告立即停止的规则已写入模块第 11 节和技能 Operating Rules；本次开发中未触发安全警告。
+- Giữ lại chữ ký của tác giả gốc: Mason Mosen, kho nguồn masonmosen/muse-video-prompt-skill.
+- Giữ lại giấy phép MIT: file `LICENSE` giống hệt file gốc, chưa chỉnh sửa.
+- Sự phát triển này chỉ dành cho việc phát triển Skill văn bản thuần túy. Không có tập lệnh của bên thứ ba nào được cài đặt, không có phần phụ thuộc bổ sung nào được cài đặt, không có API bên ngoài nào được gọi, không có video nào được tạo và không có hạn mức tạo video nào được sử dụng.
+- Quy tắc dừng ngay lập tức khi gặp cảnh báo bảo mật đã được ghi vào Mục 11 của module và skill Operating Rules; không có cảnh báo bảo mật nào được kích hoạt trong quá trình phát triển này.

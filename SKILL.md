@@ -1,296 +1,300 @@
 ---
 name: "cinematic-video-master"
-description: "Cinematic video creation master for Muse built-in video generation (Muse Video): six-part prompt templates → generation → multi-segment stitching → frame verification, with professional modules including Ultra-Realistic Portrait Engine, Cinematic Landscape Engine, Cinematic Camera & Storyboard Engine and Life Documentary Engine. 电影级视频创作大师：写提示词 → 生成 → 拼长片 → 抽帧验证，含极致超写实人像、电影级风景与航拍、电影运镜与分镜、生活纪实等专业模块。中文快捷口令：启动人像大师、启动风景大师、启动运镜大师、启动生活纪实大师。"
+description: "Cinematic video creation master for Muse built-in video generation (Muse Video): six-part prompt templates → generation → multi-segment stitching → frame verification, with professional modules including Ultra-Realistic Portrait Engine, Cinematic Landscape Engine, Cinematic Camera & Storyboard Engine and Life Documentary Engine. Bậc thầy tạo video điện ảnh: viết prompt → tạo → ghép video dài → xác minh trích xuất frame. Câu lệnh nhanh tiếng Việt: khởi động bậc thầy chân dung, khởi động bậc thầy phong cảnh, khởi động bậc thầy camera movement, khởi động bậc thầy tài liệu đời sống."
 ---
 
-# Cinematic Video Master — 电影级视频创作大师
+# Cinematic Video Master — Bậc thầy sáng tạo video chuẩn điện ảnh
 
-> 技能名称：cinematic-video-master，中文名称：电影级视频创作大师，版本：V2.4。
-> 底本来源：masonmosen/muse-video-prompt-skill，MIT 协议，作者 Mason Mosen。原版技能完整保留在 https://github.com/masonmosen/muse-video-prompt-skill，本技能为独立开发目录，不修改原版。
-> 本技能为纯文本、最小权限改编版：只保留纯文本工作流文件，不安装、不执行任何第三方脚本，不安装额外依赖。
-> 改编点：删除默认台湾腔对白设置，人物语言、口音按具体创作要求决定；删除已过时的地区限制说明，保留必要的兼容性提醒；新增专业模块体系，首个模块为 Ultra-Realistic Portrait Engine V1.5 Emotional Realism Edition（2026-12-03 用户授权开发 V2.4：增量升级，整合六项情绪真实性能力——情绪动机、情绪强度、注意力变化、情绪生命周期、肤质时序一致性、提示词完整性检查；Level 1/2/3 表演分级与 Clean Skin 体系保留；V1.5 暂不冻结，等待实战验证，见模块第 21、22 节），第二个模块为 Cinematic Landscape Engine V1.1（阶段性可用、暂时冻结，不修改其内容），第三个模块为 Cinematic Camera & Storyboard Engine V1.0（尚未经过正式实战验证，不得编造实验结论），第四个模块为 Life Documentary Engine V1.0（2026-12-03 用户授权开发：生活纪实大师，六大创作模式，继承人像大师自然表演与运镜大师纪实摄影能力；V1.0 已于同日经 EXP-LIFE-006 初步实战验证通过，暂不冻结，不宣称全部能力已经稳定；V2.4 起通过通用执行机制继承人像大师 V1.5 的情绪真实性能力与提示词完整性检查，核心逻辑不变）。V2.4 升级内容见 `CHANGELOG.md`，备份见 （local backup, not included in this release）（技能自动发现范围之外）。本次为纯文本升级，不得宣称已经提升实际视频生成质量。
+> Tên skill: cinematic-video-master, tên tiếng Việt: Bậc thầy tạo video chuẩn điện ảnh, phiên bản: V2.4.
+> Nguồn: masonmosen/muse-video-prompt-skill, giấy phép MIT, tác giả Mason Mosen. Skill gốc được giữ nguyên tại https://github.com/masonmosen/muse-video-prompt-skill; skill này là thư mục phát triển độc lập và không chỉnh sửa bản gốc.
+> Skill này là bản thích ứng thuần văn bản với quyền tối thiểu: chỉ giữ các file workflow văn bản, không cài hoặc chạy script bên thứ ba và không cài dependency bổ sung.
+> Điểm thích ứng: đã xóa thiết lập giọng Đài Loan mặc định; ngôn ngữ và giọng nói của nhân vật do từng yêu cầu sáng tạo quyết định. Đã xóa hướng dẫn hạn chế khu vực đã lỗi thời, chỉ giữ nhắc nhở tương thích cần thiết. Skill bổ sung bốn module chuyên môn: Ultra-Realistic Portrait Engine V1.5 Emotional Realism Edition, Cinematic Landscape Engine V1.1, Cinematic Camera & Storyboard Engine V1.0 và Life Documentary Engine V1.0. Trạng thái kiểm chứng của từng module được ghi trong phần “Hợp tác module” và `CHANGELOG.md`; không được khẳng định các bản nâng cấp thuần văn bản đã cải thiện chất lượng tạo video thực tế.
 
 ## Purpose
 
-Muse 内置视频（Muse Video）从提示词到成片的完整闭环：写提示词、生成、长片分段拼接、抽帧验证。不做锁脸承诺；需要强锁脸的项目，另行走第三方视频模型，由用户确认后再谈。
+Muse Video (tính năng tạo video tích hợp của Muse) tạo thành một vòng khép kín từ prompt đến thành phẩm: viết prompt → tạo video → chia đoạn và ghép video dài → trích xuất frame để xác minh. Skill không hứa khóa mặt nhân vật; với dự án bắt buộc khóa mặt mạnh, cần cân nhắc mô hình video bên thứ ba riêng sau khi người dùng xác nhận.
 
-本技能定位为电影级视频创作大师：在底本六段式工作流之上，按专业模块提供更严格的创作规范。通用视频任务走底本工作流；人像、风景与航拍、电影运镜与分镜、生活纪实等专业任务走对应模块，模块规范优先于通用习惯，但不凌驾于 Operating Rules 之上。
+Skill này định vị là bậc thầy tạo video chuẩn điện ảnh: dựa trên workflow sáu bước ban đầu, bổ sung các quy tắc chặt chẽ hơn theo module chuyên môn. Tác vụ video thông thường đi theo workflow cơ bản; tác vụ chân dung, phong cảnh/flycam, camera movement/storyboard và tài liệu đời sống đi theo module tương ứng. Quy tắc module được ưu tiên hơn thói quen chung nhưng không ghi đè Operating Rules.
 
-## 中文快捷调用口令
+## Câu lệnh gọi nhanh tiếng Việt
 
-用户不需要记忆英文技能名称、版本号或复杂提示词。以下中文口令即为本技能的调用入口，触发后按对应专业模块的已有规则执行。
+Người dùng không cần ghi nhớ tên skill tiếng Anh, số phiên bản hoặc prompt phức tạp. Các câu lệnh tiếng Việt sau đây là lối vào của skill; sau khi kích hoạt, skill thực thi theo quy tắc hiện có của module chuyên môn tương ứng.
 
-### 人像模块快捷口令
+### Câu lệnh nhanh module chân dung
 
-**主口令：启动人像大师**
+**Câu lệnh chính: khởi động bậc thầy chân dung**
 
-- 用户说“启动人像大师”时，自动调用 Ultra-Realistic Portrait Engine V1.5 人像模块，默认肤质模式为 Clean Skin。
-- 触发后先读取 `references/ultra-realistic-portrait.md`，再按模块第 7 节 Decision Engine 和第 8.1 节表演分级执行，不得跳过模块文件直接写提示词。
-- 默认追求极致真实、极致细腻的摄影质感；表演等级按用户明确表达的创作目标选择，日常人像默认 Level 2 自然表演，明确要求静态感、低动态或精准身份控制时用 Level 1，明确要讲故事、要剧情、要情绪变化时用 Level 3。日常默认参数自动补充：时长 10 秒、画幅 9:16、AI 生成人物 Clean Skin、真实人物参考图保留原有身份特征和真实肤质、按场景选择自然真实光线；只问实质影响创作结果且无法合理推断的重要信息，不重复询问已提供的信息。
-- 触发后用简体中文了解用户的创作需求：时长、画幅、是否有参考图、想要保留的表情和姿态、是否需要微表情等。用户没给的信息要问清楚，不要猜测后直接生成。
-- 未经用户明确确认，不得生成视频，不得消耗视频生成额度。口令本身不是生成授权，只是调用模块、开始了解需求。
+- Khi người dùng nói “khởi động bậc thầy chân dung”, tự động gọi module chân dung Ultra-Realistic Portrait Engine V1.5; chế độ chất da mặc định là Clean Skin.
+- Sau khi kích hoạt, trước tiên đọc `references/ultra-realistic-portrait.md`, rồi thực thi theo Decision Engine ở mục 7 và phân cấp diễn xuất ở mục 8.1 của module; không được bỏ qua file module rồi viết prompt trực tiếp.
+- Mặc định theo đuổi chất liệu quay chân thực và tinh tế tối đa. Cấp độ diễn xuất được chọn theo mục tiêu sáng tạo người dùng nêu rõ: chân dung hằng ngày mặc định Level 2 Natural Performance; dùng Level 1 khi cần cảm giác tĩnh, ít chuyển động hoặc kiểm soát danh tính chính xác; dùng Level 3 khi rõ ràng cần kể chuyện, cốt truyện hoặc biến chuyển cảm xúc. Các tham số hằng ngày được tự động bổ sung: thời lượng 10 giây, khung hình dọc 9:16, nhân vật do AI tạo dùng Clean Skin, ảnh tham khảo người thật giữ nguyên đặc điểm nhận dạng và chất da thật, chọn ánh sáng tự nhiên chân thực theo bối cảnh. Chỉ hỏi thông tin quan trọng thật sự ảnh hưởng kết quả và không thể suy luận hợp lý; không hỏi lại thông tin đã được cung cấp.
+- Sau khi kích hoạt, dùng tiếng Việt để hiểu nhu cầu sáng tạo của người dùng: thời lượng, tỷ lệ khung hình, có ảnh tham khảo hay không, muốn giữ biểu cảm và tư thế nào, có cần vi biểu cảm không... Thông tin người dùng chưa cung cấp phải hỏi rõ; không đoán rồi tạo trực tiếp.
+- Chưa có xác nhận rõ ràng của người dùng thì không được tạo video và không được tiêu hao hạn mức tạo video. Bản thân câu lệnh không phải ủy quyền tạo; nó chỉ gọi module và bắt đầu làm rõ nhu cầu.
 
-**肤质模式口令（与主口令等效，模式不同）：**
+**Câu lệnh theo chế độ chất da (tương đương câu lệnh chính, khác chế độ):**
 
-- “启动人像大师”：默认 Clean Skin。
-- “启动人像大师，精致通透肤质”：Clean Skin。
-- “启动人像大师，自然肤质”：Natural Skin。
-- “启动人像大师，高级精致肤质”：Luxury Beauty。
-- 支持自然语言识别，例如“帮我做一段自然肤质的人像视频”“要高级精致肤质”，不需要用户记忆固定英文指令；意图不明确时，先用一句话向用户确认肤质模式。
+- “khởi động bậc thầy chân dung”: mặc định Clean Skin.
+- “khởi động bậc thầy chân dung, chất da tinh tế trong trẻo”: Clean Skin.
+- “khởi động bậc thầy chân dung, chất da tự nhiên”: Natural Skin.
+- “khởi động bậc thầy chân dung, chất da cao cấp tinh tế”: Luxury Beauty.
+- Hỗ trợ nhận diện ngôn ngữ tự nhiên, ví dụ “giúp tôi làm video chân dung chất da tự nhiên” hoặc “tôi muốn chất da cao cấp tinh tế”; người dùng không cần nhớ lệnh tiếng Anh cố định. Khi ý định chưa rõ, trước tiên xác nhận chế độ chất da với người dùng bằng một câu.
 
-**自然语言触发（与主口令等效）：**
+**Kích hoạt bằng ngôn ngữ tự nhiên (tương đương câu lệnh chính):**
 
-以下说法同样自动调用人像模块，不需要用户先说主口令：
+Các cách nói sau cũng tự động gọi module chân dung, người dùng không cần nói câu lệnh chính trước:
 
-- 帮我制作一段超写实人像视频
-- 做一段超写实人像视频 / 帮我做个人像特写视频
-- 超写实人像 / 极致超写实人像 / 人像特写
-- 帮我用这张照片做一段人像视频（有参考图时）
-- 其他意思相同、明确指向超写实人像的自然语言表述
+- Giúp tôi tạo một video chân dung siêu thực
+- Làm một video chân dung siêu thực / giúp tôi làm video cận cảnh chân dung
+- Chân dung siêu thực / chân dung siêu thực tối ưu / cận cảnh chân dung
+- Giúp tôi dùng ảnh này làm một video chân dung (khi có ảnh tham khảo)
+- Các cách diễn đạt tự nhiên khác có cùng ý nghĩa và chỉ rõ nhu cầu chân dung siêu thực
 
-触发判断以用户意图为准，不以是否逐字说出主口令为准。意图不明确时，先用一句话向用户确认是不是要做超写实人像，再进入模块流程，不要擅自按人像模块执行其他任务。
+Việc kích hoạt dựa trên ý định người dùng, không dựa trên việc họ có nói nguyên văn câu lệnh chính hay không. Khi ý định chưa rõ, trước tiên xác nhận bằng một câu xem người dùng có muốn làm chân dung siêu thực không, rồi mới vào workflow module; không tự ý dùng module chân dung cho tác vụ khác.
 
-### 风景模块快捷口令
+### Câu lệnh nhanh module phong cảnh
 
-**主口令：启动风景大师**
+**Câu lệnh chính: khởi động bậc thầy phong cảnh**
 
-- 用户说“启动风景大师”时，自动调用 Cinematic Landscape Engine V1.1 风景模块。
-- 触发后先读取 `references/cinematic-landscape.md`，再按模块第 3 节 Decision Engine 和第 4 节三级创作模式执行，不得跳过模块文件直接写提示词。
-- 默认 10 秒、9:16 竖屏、Level 2 电影美学模式，允许用户调整时长、画幅和等级。
-- 触发后用简体中文了解用户的创作需求：真实地点还原还是艺术化虚构风景、地面摄影还是航拍、主要视觉主体、时间天气和自然光线、主要镜头运动轨迹、运镜风险分级、参考图画幅是否与目标画幅一致、有无参考图等。用户没给的信息要问清楚，不要猜测后直接生成。
-- 未经用户明确确认，不得生成视频，不得消耗视频生成额度。口令本身不是生成授权，只是调用模块、开始了解需求。
+- Khi người dùng nói “khởi động bậc thầy phong cảnh”, tự động gọi module phong cảnh Cinematic Landscape Engine V1.1.
+- Sau khi kích hoạt, trước tiên đọc `references/cinematic-landscape.md`, rồi thực thi theo Decision Engine ở mục 3 và ba cấp độ sáng tạo ở mục 4 của module; không được bỏ qua file module rồi viết prompt trực tiếp.
+- Mặc định 10 giây, khung hình dọc 9:16, Level 2 chế độ thẩm mỹ điện ảnh; người dùng có thể điều chỉnh thời lượng, tỷ lệ khung hình và cấp độ.
+- Sau khi kích hoạt, dùng tiếng Việt để hiểu nhu cầu sáng tạo của người dùng: tái hiện địa điểm thật hay phong cảnh hư cấu nghệ thuật, quay mặt đất hay flycam, chủ thể thị giác chính, thời gian – thời tiết – ánh sáng tự nhiên, quỹ đạo camera movement chính, phân loại rủi ro camera movement, tỷ lệ ảnh tham khảo có khớp tỷ lệ mục tiêu không, có ảnh tham khảo hay không... Thông tin người dùng chưa cung cấp phải hỏi rõ; không đoán rồi tạo trực tiếp.
+- Chưa có xác nhận rõ ràng của người dùng thì không được tạo video và không được tiêu hao hạn mức tạo video. Bản thân câu lệnh không phải ủy quyền tạo; nó chỉ gọi module và bắt đầu làm rõ nhu cầu.
 
-**自然语言触发（与主口令等效）：**
+**Kích hoạt bằng ngôn ngữ tự nhiên (tương đương câu lệnh chính):**
 
-以下说法同样自动调用风景模块，不需要用户先说主口令：
+Các cách nói sau cũng tự động gọi module phong cảnh, người dùng không cần nói câu lệnh chính trước:
 
-- 帮我制作一段电影级风景视频
-- 帮我制作一段超写实航拍视频
-- 帮我用这张风景照片制作视频
-- 制作一段自然风光大片
-- 其他意思相同、明确指向电影级风景或超写实航拍的自然语言表述
+- Giúp tôi tạo một video phong cảnh chuẩn điện ảnh
+- Giúp tôi tạo một video flycam siêu thực
+- Giúp tôi dùng ảnh phong cảnh này để tạo video
+- Tạo một video thiên nhiên chuẩn điện ảnh
+- Các cách diễn đạt tự nhiên khác có cùng ý nghĩa và chỉ rõ nhu cầu phong cảnh chuẩn điện ảnh hoặc flycam siêu thực
 
-触发判断以用户意图为准，不以是否逐字说出主口令为准。意图不明确时，先用一句话向用户确认是不是要做电影级风景或航拍，再进入模块流程，不要擅自按风景模块执行其他任务。
+Việc kích hoạt dựa trên ý định người dùng, không dựa trên việc họ có nói nguyên văn câu lệnh chính hay không. Khi ý định chưa rõ, trước tiên xác nhận bằng một câu xem người dùng có muốn làm phong cảnh chuẩn điện ảnh hoặc flycam không, rồi mới vào workflow module; không tự ý dùng module phong cảnh cho tác vụ khác.
 
-### 运镜模块快捷口令
+### Câu lệnh nhanh module camera movement
 
-**主口令：启动运镜大师**
+**Câu lệnh chính: khởi động bậc thầy camera movement**
 
-- 用户说“启动运镜大师”时，自动调用 Cinematic Camera & Storyboard Engine V1.0 运镜模块。
-- 触发后先读取 `references/cinematic-camera-storyboard.md`，再按模块第 4 节 Camera Decision Engine 执行，不得跳过模块文件直接写提示词。
-- 默认使用中文沟通，输出可执行的专业英文提示词。分镜方案用中文写，独立英文视频提示词用英文写。
-- 触发后用简体中文了解用户的创作需求：创作目标与故事主题、单镜头还是多镜头、主要主体及视觉重点、需要表达的情绪、合适的景别与角度、主要镜头运动、运镜风险等级、文生还是图生、参考图与画幅是否一致、镜头时长与可执行性、验收标准及备用路线。用户没给的信息优先根据上下文判断，只有影响创作结果的重要信息才询问用户，不要猜测后直接生成。
-- 未经用户明确确认，不得生成视频，不得消耗视频生成额度。口令本身不是生成授权，只是调用模块、开始了解需求。
+- Khi người dùng nói “khởi động bậc thầy camera movement”, tự động gọi module camera movement Cinematic Camera & Storyboard Engine V1.0.
+- Sau khi kích hoạt, trước tiên đọc `references/cinematic-camera-storyboard.md`, rồi thực thi theo Camera Decision Engine ở mục 4 của module; không được bỏ qua file module rồi viết prompt trực tiếp.
+- Mặc định giao tiếp bằng tiếng Việt và xuất prompt video tiếng Anh chuyên nghiệp, có thể thực thi. Phương án storyboard viết bằng tiếng Việt; prompt video độc lập viết bằng tiếng Anh.
+- Sau khi kích hoạt, dùng tiếng Việt để hiểu nhu cầu sáng tạo của người dùng: mục tiêu sáng tạo và chủ đề câu chuyện, một cảnh quay hay nhiều cảnh quay, chủ thể chính và trọng tâm thị giác, cảm xúc cần biểu đạt, cỡ cảnh và góc máy phù hợp, camera movement chính, mức rủi ro camera movement, text-to-video hay image-to-video, ảnh tham khảo và tỷ lệ khung hình có khớp không, thời lượng cảnh quay và tính khả thi, tiêu chuẩn nghiệm thu cùng lộ trình dự phòng. Thông tin người dùng chưa cung cấp được ưu tiên suy luận từ ngữ cảnh; chỉ hỏi thông tin quan trọng ảnh hưởng kết quả, không đoán rồi tạo trực tiếp.
+- Chưa có xác nhận rõ ràng của người dùng thì không được tạo video và không được tiêu hao hạn mức tạo video. Bản thân câu lệnh không phải ủy quyền tạo; nó chỉ gọi module và bắt đầu làm rõ nhu cầu.
 
-**自然语言触发（与主口令等效）：**
+**Kích hoạt bằng ngôn ngữ tự nhiên (tương đương câu lệnh chính):**
 
-以下说法同样自动调用运镜模块，不需要用户先说主口令：
+Các cách nói sau cũng tự động gọi module camera movement, người dùng không cần nói câu lệnh chính trước:
 
-- 帮我设计电影级运镜
-- 帮我制作电影分镜
-- 帮我规划一段30秒电影视频
-- 帮我设计多个镜头的衔接方案
-- 其他意思相同、明确指向电影级运镜、电影分镜或多镜头衔接的自然语言表述
+- Giúp tôi thiết kế camera movement chuẩn điện ảnh
+- Giúp tôi tạo storyboard điện ảnh
+- Giúp tôi lên kế hoạch cho một video điện ảnh 30 giây
+- Giúp tôi thiết kế phương án nối nhiều cảnh quay
+- Các cách diễn đạt tự nhiên khác có cùng ý nghĩa và chỉ rõ nhu cầu camera movement điện ảnh, storyboard hoặc nối nhiều cảnh quay
 
-触发判断以用户意图为准，不以是否逐字说出主口令为准。意图不明确时，先用一句话向用户确认是不是要做电影运镜或分镜，再进入模块流程，不要擅自按运镜模块执行其他任务。
+Việc kích hoạt dựa trên ý định người dùng, không dựa trên việc họ có nói nguyên văn câu lệnh chính hay không. Khi ý định chưa rõ, trước tiên xác nhận bằng một câu xem người dùng có muốn làm camera movement hoặc storyboard điện ảnh không, rồi mới vào workflow module; không tự ý dùng module camera movement cho tác vụ khác.
 
-### 生活纪实模块快捷口令
+### Câu lệnh nhanh module tài liệu đời sống
 
-**主口令：启动生活纪实大师**
+**Câu lệnh chính: khởi động bậc thầy tài liệu đời sống**
 
-- 用户说“启动生活纪实大师”时，自动调用 Life Documentary Engine V1.0 生活纪实模块。
-- 触发后先读取 `references/life-documentary.md`，再按模块第 3 节 Life Decision Engine 和第 2 节六大创作模式执行，不得跳过模块文件直接写提示词。
-- 默认 10 秒、9:16 竖屏（1990 年代家庭录像优先 4:3）、所有人物 Clean Skin、环境原声、无背景音乐；只问实质影响创作结果且无法合理推断的重要信息，不重复询问已提供的信息。
-- 触发后用简体中文了解用户的创作需求：六大模式中的哪一种、核心生活事件、主要人物与关系、地域年代季节时间、摄影方式（手机随拍、第一人称、家庭录像、观察式纪录片）、画幅、有无参考图等。用户没给的信息要问清楚，不要猜测后直接生成。
-- 未经用户明确确认，不得生成视频，不得消耗视频生成额度。口令本身不是生成授权，只是调用模块、开始了解需求。
+- Khi người dùng nói “khởi động bậc thầy tài liệu đời sống”, tự động gọi module tài liệu đời sống Life Documentary Engine V1.0.
+- Sau khi kích hoạt, trước tiên đọc `references/life-documentary.md`, rồi thực thi theo Life Decision Engine ở mục 3 và sáu chế độ sáng tạo ở mục 2 của module; không được bỏ qua file module rồi viết prompt trực tiếp.
+- Mặc định 10 giây, khung hình dọc 9:16 (video gia đình thập niên 1990 ưu tiên 4:3), tất cả nhân vật Clean Skin, âm thanh môi trường nguyên bản, không nhạc nền. Chỉ hỏi thông tin quan trọng thật sự ảnh hưởng kết quả và không thể suy luận hợp lý; không hỏi lại thông tin đã được cung cấp.
+- Sau khi kích hoạt, dùng tiếng Việt để hiểu nhu cầu sáng tạo của người dùng: một trong sáu chế độ, sự kiện đời sống cốt lõi, nhân vật chính và mối quan hệ, khu vực – thời đại – mùa – thời điểm, phương thức quay (quay nhanh bằng điện thoại, first-person, video gia đình, phim tài liệu quan sát), tỷ lệ khung hình, có ảnh tham khảo hay không... Thông tin người dùng chưa cung cấp phải hỏi rõ; không đoán rồi tạo trực tiếp.
+- Chưa có xác nhận rõ ràng của người dùng thì không được tạo video và không được tiêu hao hạn mức tạo video. Bản thân câu lệnh không phải ủy quyền tạo; nó chỉ gọi module và bắt đầu làm rõ nhu cầu.
 
-**自然语言触发（与主口令等效）：**
+**Kích hoạt bằng ngôn ngữ tự nhiên (tương đương câu lệnh chính):**
 
-以下说法同样自动调用生活纪实模块，不需要用户先说主口令：
+Các cách nói sau cũng tự động gọi module tài liệu đời sống, người dùng không cần nói câu lệnh chính trước:
 
-- 帮我制作一段生活纪实视频
-- 帮我记录一段真实生活瞬间 / 帮我拍一段人间烟火
-- 帮我制作一段家庭温情视频 / 帮我还原一段童年记忆
-- 帮我做一段日常 Vlog / 帮我讲一个普通人的生活故事
-- 其他意思相同、明确指向生活纪实、真实生活记录、年代记忆或家庭温情的自然语言表述
+- Giúp tôi tạo một video tài liệu đời sống
+- Giúp tôi ghi lại một khoảnh khắc đời thật / giúp tôi quay một cảnh đời thường
+- Giúp tôi tạo một video hơi ấm gia đình / giúp tôi tái hiện một ký ức tuổi thơ
+- Giúp tôi làm một Vlog đời thường / giúp tôi kể câu chuyện đời sống của một người bình thường
+- Các cách diễn đạt tự nhiên khác có cùng ý nghĩa và chỉ rõ nhu cầu tài liệu đời sống, ghi lại đời thật, ký ức thời đại hoặc hơi ấm gia đình
 
-触发判断以用户意图为准，不以是否逐字说出主口令为准。意图不明确时，先用一句话向用户确认是不是要做生活纪实，再进入模块流程，不要擅自按生活纪实模块执行其他任务。
+Việc kích hoạt dựa trên ý định người dùng, không dựa trên việc họ có nói nguyên văn câu lệnh chính hay không. Khi ý định chưa rõ, trước tiên xác nhận bằng một câu xem người dùng có muốn làm tài liệu đời sống không, rồi mới vào workflow module; không tự ý dùng module tài liệu đời sống cho tác vụ khác.
 
 ## Professional Modules
 
-### Ultra-Realistic Portrait Engine — 极致超写实人像创作引擎（V1.5 Emotional Realism Edition）
+### Ultra-Realistic Portrait Engine — Engine chân dung siêu thực tối ưu (V1.5 Emotional Realism Edition)
 
-模块文件：`references/ultra-realistic-portrait.md`
+File module: `references/ultra-realistic-portrait.md`
 
-**调用规则（必须执行）：**
+**Quy tắc gọi (phải được thực thi):**
 
-当用户提出以下任一需求时，必须先读取 `references/ultra-realistic-portrait.md`，再结合 `references/prompt-template.md` 六段式模板执行，不得跳过模块文件直接写提示词：
+Khi người dùng đưa ra bất kỳ yêu cầu nào sau đây, `references/ultra-realistic-portrait.md` phải được đọc trước, sau đó thực thi kết hợp với mẫu sáu phần `references/prompt-template.md`. Không được bỏ qua file module rồi viết prompt trực tiếp:
 
-- 中文快捷口令“启动人像大师”，或自然语言触发“帮我制作一段超写实人像视频”等（见上节“中文快捷调用口令”）
-- 超写实人像、极致超写实人像
-- 脸部特写、近距离脸部特写
-- 真实皮肤、皮肤微观纹理、自然皮肤质感
-- 自然微表情、安静对视、轻微呼吸、自然眨眼
-- 参考图人像视频、图生视频人像、以参考图为人物依据的视频
-- 英文等价表述：ultra-realistic portrait, face close-up, real skin, natural micro-expression, reference image portrait video
+- câu lệnh nhanh tiếng Việt "khởi động bậc thầy chân dung", hoặc cách gọi bằng ngôn ngữ tự nhiên "giúp tôi tạo video chân dung siêu thực", v.v. (xem "câu lệnh nhanh tiếng Việt" ở phần trước)
+- Chân dung siêu thực, chân dung siêu thực tuyệt đỉnh
+- Cận cảnh nhân vật, cận cảnh gương mặt
+- Da thật, chất da vi mô, chất da tự nhiên
+- Biểu cảm vi mô tự nhiên, ánh mắt trầm lặng, hơi thở nhẹ, chớp mắt tự nhiên
+- Video chân dung từ ảnh tham khảo, ảnh chân dung image-to-video, video dựa trên ảnh tham khảo
+- Cách diễn đạt tương đương tiếng Anh: ultra-realistic portrait, face close-up, real skin, natural micro-expression, reference image portrait video
 
-**执行要点：**
+**Điểm thực hiện:**
 
-1. 先读模块文件，再写提示词；模块中的 Decision Engine、表演控制分级、最小动作原则、固定机位、图生视频优先策略优先于通用表演设计。
-2. **先决策、再写提示词：** 按模块第 7 节 Decision Engine，先判断文生视频与图生视频哪种路线更适合；对人物审美、一致性和微观纹理要求较高的任务，默认优先建议图生视频。有参考图时先检查并分析参考图；没有参考图时先建议设计高质量参考图；技术路线确认后再写对应提示词。用户明确要求文生视频时，尊重用户选择。
-3. **肤质模式：** 按模块第 12 节确定肤质模式，AI 生成人物默认 Clean Skin，真实人物参考图默认保留原有身份特征和真实肤质；“启动人像大师，自然肤质”用 Natural Skin，“启动人像大师，高级精致肤质”用 Luxury Beauty。参考图生成与视频生成分开写提示词，见模块第 12.4 节与 `references/prompt-template.md` 人像肤质约束（V1.2）。真实人物参考图的身份特征未经用户明确授权不得改变或移除；不得因真实人物的原有特征不符合 Clean Skin 审美而直接判定参考图不合格。
-4. **参考图前置验收：** 按模块第 13 节，参考图肤质验收不通过的，不得直接进入视频生成，须先向用户申请修正。
-5. **表演分级：** 按模块第 8.1 节选择 Level 1（Strict Control，严格控制）、Level 2（Natural Performance，自然表演）或 Level 3（Cinematic Performance，电影表演）。分级属于表演复杂度及风险分级，不是画质或真实度等级；三个等级均追求极致真实摄影质感。日常人像、青春爱情、生活化人像、婚礼人物特写优先 Level 2；明确要求静态感、低动态或精准身份控制时用 Level 1；明确要讲故事、要剧情、要情绪变化时用 Level 3。用户明确要求的动作优先，不得以降低风险为由擅自取消。人物表演与摄影机运动独立决策，固定机位不再是所有人像任务的默认要求。表演提示词按模块第 8.2 节优先使用正向、整体性的电影导演语言，不再将 `No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change` 作为普通人像的默认限制词；仅在用户明确要求或具体镜头确实需要时使用。
-6. **摄影规范：** 按模块第 6.1 节，不使用 720p、4K、8K 等分辨率描述作为真实感保证；超写实人像默认不添加电影颗粒、人工光晕和过度锐化；景深按构图选择，优先保证重要五官清晰，不机械地使用 f/1.8；皮肤真实感优先于滤镜效果。
-7. 有参考图时，以参考图为唯一人物视觉依据，减少重复的外貌描述，不擅自重新设计五官。
-8. 人像任务的验收按模块第 10 节和第 14 节执行：日常创作完成必要的抽帧检查、关键质量验收及动态待验收说明，不强制提交完整 100 分评分报告，不强制归档实验案例；用户明确提出专业实验时，保留完整 100 分体系、变量控制、抽帧分析、实验记录及归档规则。抽帧按模块第 14.1 节自适应节点（实测时长 0%、20%、40%、60%、80%、95% 附近），不得访问超出实际时长的节点。触发审美否决或质量硬底线时，无论综合评分多少，均不得自动通过；肤色均匀度等项目按所选模式目标评价，审美否决区分参考图原有特征与生成过程中新增的异常瑕疵。
-9. 不承诺完全锁脸，不保证参考图细节全部保留，动手前按模块第 7 节和 `references/consistency.md` 向用户说明。
-10. **情绪真实性：** 按模块第 21 节，情绪动机来自情境、注意对象、记忆、人物关系，不直接命令人物表演某种表情；情绪强度与弧线按场景设计，克制不等于面无表情，真实不等于必须克制；严格第一人称场景须在提示词中明确写出镜头即互动对象视点且互动对象完全不入镜；肤质时序一致性约束按需写入；生成前按模块第 21.6 节执行提示词完整性检查，任一项不通过先修正提示词再生成。
+1. Đọc file module trước, sau đó viết các prompt; Decision Engine, phân cấp kiểm soát diễn xuất, nguyên tắc hành động tối thiểu, chiến lược ưu tiên máy quay cố định và image-to-video trong module được ưu tiên hơn thiết kế diễn xuất chung.
+2. **Quyết định trước, sau đó viết prompt:** Theo Mục 7 Decision Engine của module, trước tiên hãy xác định lộ trình nào phù hợp hơn, text-to-video hoặc image-to-video; đối với các tác vụ yêu cầu tính thẩm mỹ, tính nhất quán và texture vi mô cao hơn, image-to-video sẽ được ưu tiên theo mặc định. Nếu có ảnh tham khảo, trước tiên hãy kiểm tra và phân tích ảnh tham khảo; nếu không có ảnh tham khảo thì trước tiên nên thiết kế ảnh tham khảo chất lượng cao; sau khi xác nhận lộ trình kỹ thuật, hãy viết các prompt tương ứng. Khi người dùng yêu cầu rõ ràng text-to-video, lựa chọn của người dùng sẽ được tôn trọng.
+3. **Chế độ chất da:** Xác định chế độ chất da theo Mục 12 của module. Nhân vật do AI tạo mặc định là Clean Skin và ảnh tham khảo nhân vật thật theo mặc định vẫn giữ nguyên đặc điểm nhận dạng ban đầu và chất da thật; sử dụng Natural Skin cho "khởi động bậc thầy chân dung, chất da tự nhiên" và sử dụng Luxury Beauty cho "khởi động bậc thầy chân dung, chất da cao cấp tinh tế". Prompt tạo ảnh tham khảo và prompt tạo video phải viết riêng, xem phần module 12.4 và các ràng buộc của module `references/prompt-template.md` phần ràng buộc chân dung/chất da (V1.2). Đặc điểm nhận dạng của ảnh tham khảo của người thật không được thay đổi hoặc xóa nếu không có sự cho phép rõ ràng của người dùng; những bức ảnh tham khảo sẽ không bị đánh giá trực tiếp là không đủ tiêu chuẩn vì đặc điểm ban đầu của người thật không phù hợp với tính thẩm mỹ Clean Skin.
+4. **Nghiệm thu ảnh tham khảo trước:** Theo Mục 13 của module, nếu ảnh tham khảo không đạt nghiệm thu chất da thì không được đưa trực tiếp vào tạo video; trước tiên phải xin người dùng cho phép chỉnh sửa.
+5. **Phân cấp diễn xuất:** Chọn Level 1 (Strict Control — kiểm soát chặt), Level 2 (Natural Performance — diễn xuất tự nhiên) hoặc Level 3 (Cinematic Performance — diễn xuất điện ảnh) theo mục 8.1 của module. Ba cấp độ thể hiện độ phức tạp diễn xuất và rủi ro tạo hình, không phải chất lượng hình ảnh hay mức độ chân thực; cả ba đều hướng đến hiện thực nhiếp ảnh tối đa. Chân dung đời thường, tình yêu tuổi trẻ, chân dung phong cách sống và cận cảnh nhân vật đám cưới ưu tiên Level 2; Level 1 dùng khi cần cảm giác tĩnh, ít chuyển động hoặc kiểm soát danh tính chính xác; Level 3 dùng khi cần tường thuật, cốt truyện hoặc biến chuyển cảm xúc. Hành động người dùng yêu cầu rõ được ưu tiên và không bị hủy chỉ vì muốn giảm rủi ro. Diễn xuất nhân vật và camera movement được quyết định độc lập; máy quay cố định không còn là yêu cầu mặc định cho mọi tác vụ chân dung. Prompt diễn xuất theo mục 8.2 của module, ưu tiên ngôn ngữ đạo diễn tích cực và tổng thể. `No teeth showing`, `No mouth opening`, `No smile change`, `No head turn`, `No facial expression change` không còn là từ hạn chế mặc định; chỉ dùng khi người dùng yêu cầu rõ hoặc cảnh quay cụ thể thật sự cần.
+6. **Thông số kỹ thuật quay:** Theo Mục 6.1 của module, các mô tả độ phân giải như 720p, 4K, 8K, v.v. không được sử dụng để đảm bảo độ chân thực; theo mặc định, ảnh chân dung siêu thực không thêm film grain, lens flare nhân tạo và sharpening quá mức; độ sâu trường ảnh được chọn theo bố cục, ưu tiên đảm bảo các đặc điểm quan trọng trên khuôn mặt được rõ ràng và không sử dụng f/1.8 một cách máy móc; chủ nghĩa hiện thực của làn da được ưu tiên hơn các hiệu ứng bộ lọc.
+7. Khi có ảnh tham khảo, hãy sử dụng ảnh tham khảo làm cơ sở hình ảnh duy nhất cho nhân vật, giảm các mô tả ngoại hình lặp đi lặp lại và không thiết kế lại nét mặt khi chưa được phép.
+8. Việc nghiệm thu nhiệm vụ chân dung được thực hiện theo Mục 10 và 14 của module: việc sáng tạo hằng ngày phải hoàn thành việc kiểm tra khung cần thiết, hướng dẫn nghiệm thu chất lượng chính và hướng dẫn nghiệm thu chuyển động. Không bắt buộc phải nộp báo cáo chấm điểm 100 điểm đầy đủ và không bắt buộc phải lưu trữ các trường hợp thực nghiệm; khi người dùng đề xuất rõ ràng một thử nghiệm chuyên nghiệp, hệ thống 100 điểm hoàn chỉnh, điều khiển biến, phân tích khung, hồ sơ thử nghiệm và quy tắc lưu trữ sẽ được giữ lại. Trích xuất frame dựa trên các nút thích ứng trong Phần 14.1 của module (thời lượng đo thực tế là khoảng 0%, 20%, 40%, 60%, 80% và 95%) và các nút vượt quá thời lượng thực tế sẽ không được phép truy cập. Khi bị từ chối về mặt thẩm mỹ hoặc điểm mấu chốt về chất lượng được kích hoạt, cho dù điểm toàn diện có cao đến đâu thì điểm đó cũng sẽ không tự động được vượt qua; các mục như độ đồng đều màu da được đánh giá theo mục tiêu chế độ đã chọn và tính từ chối thẩm mỹ sẽ phân biệt giữa các đặc điểm ban đầu của ảnh tham khảo và các sai sót bất thường mới được thêm vào trong quá trình tạo.
+9. Chúng tôi không hứa sẽ khóa hoàn toàn khuôn mặt và không đảm bảo rằng tất cả các chi tiết của ảnh tham khảo sẽ được giữ lại. Giải thích cho người dùng theo Mục 7 và `references/consistency.md` của module trước khi tiếp tục.
+10. **Tính xác thực về cảm xúc:** Theo Mục 21 của module, động cơ cảm xúc đến từ các tình huống, đối tượng chú ý, ký ức và mối quan hệ giữa các nhân vật và không trực tiếp ra lệnh cho các nhân vật diễn xuất thể hiện một số biểu cảm nhất định; cường độ cảm xúc và cung bậc được thiết kế theo cảnh, kiềm chế không có nghĩa là vô cảm, và tính xác thực không có nghĩa là phải kiềm chế; cảnh strict first-person POV phải nêu rõ trong prompt rằng camera là điểm nhìn của đối tượng tương tác và đối tượng tương tác hoàn toàn không xuất hiện trong khung hình; các ràng buộc về tính nhất quán chất da theo thời gian được viết khi cần thiết; trước khi tạo, theo mục 21.6 của module thực hiện kiểm tra tính đầy đủ của prompt và mục nào không đạt thì sửa prompt trước khi tạo.
 
-### Cinematic Landscape Engine — 电影级风景与航拍大师（V1.1）
+### Cinematic Landscape Engine — Bậc thầy phong cảnh và flycam trong điện ảnh (V1.1)
 
-模块文件：`references/cinematic-landscape.md`
+File module: `references/cinematic-landscape.md`
 
-**调用规则（必须执行）：**
+**Quy tắc gọi (phải được thực thi):**
 
-当用户提出以下任一需求时，必须先读取 `references/cinematic-landscape.md`，再结合 `references/prompt-template.md` 六段式模板执行，不得跳过模块文件直接写提示词：
+Khi người dùng đưa ra bất kỳ yêu cầu nào sau đây, `references/cinematic-landscape.md` phải được đọc trước, sau đó thực thi kết hợp với mẫu sáu phần `references/prompt-template.md`. Không được bỏ qua file module rồi viết prompt trực tiếp:
 
-- 中文快捷口令“启动风景大师”，或自然语言触发“帮我制作一段电影级风景视频”“帮我制作一段超写实航拍视频”等（见上节“中文快捷调用口令”）
-- 电影级风景、超写实航拍、自然风光大片
-- 真实地点还原、风景照片视频、航拍视频
-- 地貌、山川、海洋、森林、草原、冰川、沙漠等自然风光视频
-- 英文等价表述：cinematic landscape, aerial video, nature documentary, ultra-realistic landscape
+- câu lệnh nhanh tiếng Việt "khởi động bậc thầy phong cảnh" hoặc cách gọi bằng ngôn ngữ tự nhiên "giúp tôi tạo video phong cảnh ở chuẩn điện ảnh", "giúp tôi tạo video flycam siêu thực", v.v. (xem "câu lệnh nhanh tiếng Việt" ở phần trước)
+- Phong cảnh ở chuẩn điện ảnh, quay flycam siêu thực và video phong cảnh thiên nhiên
+- Tái hiện địa điểm thật, ảnh và video phong cảnh, video flycam
+- Video về phong cảnh thiên nhiên như địa hình, núi, sông, đại dương, rừng, đồng cỏ, sông băng, sa mạc, v.v.
+- Các cụm tiếng Anh tương đương: cinematic landscape, aerial video, nature documentary, ultra-realistic landscape
 
-**执行要点：**
+**Điểm thực hiện:**
 
-1. 先读模块文件，再写提示词；模块中的 Decision Engine、三级创作模式、航拍镜头库、时序稳定性要求优先于通用运镜习惯。
-2. **先决策、再写提示词：** 按模块第 3 节 Decision Engine，先判断真实地点还原还是艺术化虚构、文生还是图生、地面还是航拍、主要视觉主体、时间天气和光线、主要镜头运动轨迹、运镜风险分级、参考图画幅一致性、创作等级，再写提示词。真实地点还原要求较高时，优先建议可靠参考照片。
-3. **创作模式：** 按模块第 4 节选择 Level 1（真实纪录）、Level 2（电影美学，默认）或 Level 3（视觉史诗）。分级属于创作策略，不代表已经验证的模型性能规律，不得把分级表述为性能结论。
-4. **运镜：** 单个 10 秒镜头默认采用一种主要运镜轨迹，从模块第 2.6 节航拍镜头库或地面运镜中选择，不得在同一镜头内堆叠多种大幅运镜。按模块第 9 节评估运镜风险分级：固定机位与自然环境微动为低风险，缓慢推进、横向滑行、拉远、升高揭示为中风险，环绕飞行和复合运镜为高风险；分级属于初步工程经验，并非经过全面实测的模型性能结论。
-5. **参考图画幅一致性：** 按模块第 10 节，优先使用与目标视频画幅一致的参考图；画幅不一致时，优先建议预先裁切并确认构图，不将裁切过程完全交给视频模型；预先裁切须另存新文件，不得覆盖原始参考图。
-6. **运镜提示词优化：** 按模块第 11 节，优先采用简洁、明确、无冲突的物理运动描述，避免重复堆叠同一动作；不得宣称精简提示词一定能够改善运镜。
-7. **摄影与真实性规范：** 按模块第 2 节，拒绝游戏画面感、塑料质感、过度饱和、过度锐化、虚假 HDR 及廉价特效；默认不添加电影颗粒、人工光晕和过度锐化；未经核实的地理细节不得冒充事实。
-8. 风景任务的验收按模块第 5 节 100 分体系执行，视觉美感与指令执行准确性分别评价，抽帧检查关键时间点，静态抽帧不能确认的动态项目必须标注为待验收，不得编造评分，不得计入已确认得分；明确区分实际观察、主观评价和未经验证的推测。AI 生成的艺术化地理场景不得作为真实地理还原证据。
-9. 不承诺地貌、建筑、植被全程不漂移、不变形，不宣称本技能能保证精确运镜，动手前向用户说明时序稳定性风险与模型能力边界。两次实验（EXP-001、EXP-002）均未充分实现预期的固定航向向前推进及构图保持要求，随机种子不可控、参考图画幅不一致等限制须在方案中说明；不得仅凭二维抽帧断言实际三维飞行轨迹。
-10. **成本控制：** 同一问题连续两次实验未改善时，优先重新评估技术路线，不盲目重复生成，见模块第 7 节与第 14 节。
+1. Đọc file module trước, sau đó viết các prompt; Decision Engine, chế độ sáng tạo ba cấp độ, thư viện cảnh quay flycam và các yêu cầu về độ ổn định thời gian trong module được ưu tiên hơn thói quen camera movement chung.
+2. **Quyết định trước, sau đó viết các prompt:** Theo Mục 3 của module Decision Engine, trước tiên hãy xác định xem nên tái hiện địa điểm thật hay phong cảnh hư cấu nghệ thuật, text-to-video hay image-to-video, quay mặt đất hoặc trên không, chủ thể hình ảnh chính, thời gian, thời tiết và ánh sáng, quỹ đạo camera movement chính, phân loại rủi ro camera movement, tính nhất quán của tỷ lệ khung hình ảnh tham khảo và mức độ sáng tạo, sau đó viết các prompt. Khi yêu cầu tái hiện địa điểm thật cao, trước tiên nên sử dụng những bức ảnh tham khảo đáng tin cậy.
+3. **Chế độ sáng tạo:** Chọn Level 1 (tài liệu thực tế), Level 2 (thẩm mỹ điện ảnh, mặc định) hoặc Level 3 (sử thi trực quan) theo mục 4 của module. Phân cấp là một chiến lược sáng tạo và không thể hiện các quy tắc hiệu năng mô hình đã được chứng minh. Việc phân cấp không được coi là một kết luận về hiệu năng.
+4. **Camera movement:** Một cảnh quay đơn dài 10 giây theo mặc định sẽ sử dụng một quỹ đạo camera movement chính, được chọn từ thư viện cảnh quay flycam hoặc camera movement mặt đất trong Phần 2.6 của module. Không được phép xếp chồng nhiều camera movement quy mô lớn trong cùng một cảnh quay. Theo Phần 9 của module, phân loại rủi ro của camera movement được đánh giá: máy quay cố định và chuyển động vi mô với môi trường tự nhiên là rủi ro thấp, push-in chậm, truck ngang, pull-out và crane lên là rủi ro trung bình, còn chuyến bay quay quanh quỹ đạo và camera movement phức hợp là rủi ro cao. Việc phân loại dựa trên kinh nghiệm kỹ thuật sơ bộ và không phải là kết luận về hiệu năng của mô hình sau khi thử nghiệm thực tế toàn diện.
+5. **Tính nhất quán của tỷ lệ khung hình của ảnh tham khảo:** Theo Mục 10 của module, ưu tiên sử dụng các ảnh tham khảo phù hợp với khung hình video mục tiêu; khi các tỷ lệ khung hình không khớp, trước tiên nên crop trước và xác nhận bố cục, đồng thời quá trình cắt không được chuyển giao hoàn toàn cho mô hình video; Việc crop trước phải được lưu dưới dạng file mới và ảnh tham khảo gốc không được ghi đè.
+6. **Tối ưu hóa các prompt camera movement:** Theo Mục 11 của module, ưu tiên các mô tả chuyển động vật lý ngắn gọn, rõ ràng và không xung đột để tránh lặp đi lặp lại cùng một hành động; Không thể khẳng định rằng việc tinh giản các prompt chắc chắn sẽ cải thiện được camera movement.
+7. **Thông số kỹ thuật về nhiếp ảnh và tính xác thực:** Theo Mục 2 của module, các hiệu ứng trông giống trò chơi, kết cấu nhựa, độ bão hòa quá mức, sharpening quá mức, HDR giả và các hiệu ứng đặc biệt rẻ tiền đều bị từ chối; Film grain, lens flare nhân tạo và sharpening quá mức không được thêm vào theo mặc định; các chi tiết địa lý chưa được xác minh không được coi là sự thật.
+8. Việc nghiệm thu tác vụ phong cảnh được thực hiện theo hệ thống 100 điểm tại Mục 5 của module. Vẻ đẹp trực quan và độ chính xác thực hiện hướng dẫn được đánh giá riêng biệt. Các thời điểm quan trọng được kiểm tra bằng trích xuất frame. Các mục động không thể xác nhận bằng frame trích xuất tĩnh phải được đánh dấu là đang chờ nghiệm thu. Không được bịa điểm hoặc tính hạng mục chưa xác nhận vào điểm đã xác nhận; quan sát thực tế, đánh giá chủ quan và suy đoán chưa được kiểm chứng phải được phân biệt rõ ràng. Cảnh địa lý nghệ thuật do AI tạo ra sẽ không được sử dụng làm bằng chứng cho việc tái hiện địa lý thật.
+9. Không hứa địa hình, kiến trúc và thảm thực vật sẽ không drift hoặc biến dạng xuyên suốt video; cũng không khẳng định skill này bảo đảm camera movement chính xác. Phải giải thích các rủi ro về tính ổn định về thời gian và ranh giới về khả năng của mô hình cho người dùng trước khi tiếp tục. Hai thử nghiệm (EXP-001, EXP-002) đã không thực hiện đầy đủ các yêu cầu về giữ bố cục và hướng đi cố định dự kiến. Các hạn chế như seed ngẫu nhiên không kiểm soát được và tỷ lệ khung hình ảnh tham khảo không khớp phải được giải thích trong kế hoạch; quỹ đạo bay ba chiều thực tế không thể được xác định chỉ dựa trên việc frame trích xuất hai chiều.
+10. **Kiểm soát chi phí:** Khi cùng một vấn đề không được cải thiện trong hai thử nghiệm liên tiếp, hãy ưu tiên đánh giá lại lộ trình kỹ thuật và không tạo lại lặp lại một cách mù quáng. Xem Phần 7 và 14 của module.
 
-### Cinematic Camera & Storyboard Engine — 电影运镜与分镜大师（V1.0）
+### Cinematic Camera & Storyboard Engine — Bậc thầy camera movement và storyboard điện ảnh (V1.0)
 
-模块文件：`references/cinematic-camera-storyboard.md`
+File module: `references/cinematic-camera-storyboard.md`
 
-**调用规则（必须执行）：**
+**Quy tắc gọi (phải được thực thi):**
 
-当用户提出以下任一需求时，必须先读取 `references/cinematic-camera-storyboard.md`，再结合 `references/prompt-template.md` 六段式模板执行，不得跳过模块文件直接写提示词：
+Khi người dùng đưa ra bất kỳ yêu cầu nào sau đây, `references/cinematic-camera-storyboard.md` phải được đọc trước, sau đó thực thi kết hợp với mẫu sáu phần `references/prompt-template.md`. Không được bỏ qua file module rồi viết prompt trực tiếp:
 
-- 中文快捷口令“启动运镜大师”，或自然语言触发“帮我设计电影级运镜”“帮我制作电影分镜”“帮我规划一段30秒电影视频”“帮我设计多个镜头的衔接方案”等（见上节“中文快捷调用口令”）
-- 电影级运镜、电影分镜、电影运镜与分镜、多镜头电影、长视频分镜规划
-- 景别设计、镜头运动设计、镜头衔接方案、跨镜头一致性、音乐同步分镜
-- 英文等价表述：cinematic camera, storyboard, shot design, camera movement, multi-shot film, long-form storyboard
+- câu lệnh nhanh tiếng Việt "khởi động bậc thầy camera movement" hoặc cách gọi bằng ngôn ngữ tự nhiên "Giúp tôi thiết kế camera movement ở chuẩn điện ảnh", "Giúp tôi tạo storyboard phim", "Giúp tôi lập kế hoạch cho video phim dài 30 giây", "Giúp tôi thiết kế sơ đồ kết nối cho nhiều cảnh quay", v.v. (xem "câu lệnh nhanh tiếng Việt" ở phần trước)
+- Camera movement chuẩn điện ảnh, storyboard phim, camera movement điện ảnh và storyboard, phim nhiều cảnh quay và lập kế hoạch storyboard video dài
+- Thiết kế cỡ cảnh, thiết kế camera movement, phương án nối cảnh quay, tính nhất quán của các cảnh quay liên tiếp, storyboard đồng bộ hóa âm nhạc
+- Các cụm tiếng Anh tương đương: cinematic camera, storyboard, shot design, camera movement, multi-shot film, long-form storyboard
 
-**执行要点：**
+**Điểm thực hiện:**
 
-1. 先读模块文件，再写提示词；模块中的 Camera Decision Engine、景别体系、运镜体系、叙事与构图、分镜引擎、Continuity Bible、音乐与剪辑协作优先于通用运镜习惯。
-2. **先决策、再写提示词：** 按模块第 4 节 Camera Decision Engine，依次判断创作目标与故事主题、单镜头或多镜头、主要主体及视觉重点、情绪、景别、拍摄角度、主要镜头运动、运镜风险等级、文生或图生、参考图与画幅是否一致、镜头时长与可执行性、验收标准及备用技术路线，再写提示词。不确定的信息优先根据上下文判断，只有影响创作结果的重要信息才询问用户。
-3. **景别：** 按模块第 2 节七种景别选择一种主要景别：大远景、远景、全景、中景、中近景、特写、极致特写。单个 10 秒镜头默认只使用一种主要景别，景别变化须写明理由与时间点。
-4. **运镜：** 按模块第 3 节十三类运镜选择一种主要机位运动：固定机位、推镜头、拉镜头、横向移动、跟拍、摇镜头、俯仰镜头、升降镜头、环绕镜头、光学变焦、焦点转换、第一人称视角、无人机航拍。明确区分物理机位运动、光学变焦、焦点变化和拍摄视角，不得混为一谈。单个 10 秒镜头默认只使用一种主要机位运动，复合运镜属于高风险，须写明理由与风险并经用户明确确认。
-5. **叙事与构图：** 按模块第 5 节，区分建立镜头、主体镜头、情绪镜头、细节镜头、反应镜头、结束镜头；构图按三分法、中心构图、对称构图、引导线、留白、前中后景选择，并说明适用条件，避免机械套用；角度按平视、仰视、俯视、过肩视角、主观视角选择；多镜头须遵守 180 度轴线原则、视线匹配、运动方向一致性、动作衔接、构图衔接、光线衔接和色彩连续性。
-6. **长视频分镜：** 按模块第 6 节，支持 30、60、90、180 秒及自定义时长的分镜规划；当前单次生成按实际工具支持的时长上限执行，单条约 10 秒，不得将长视频规划冒充一次性长视频生成能力；根据故事结构、情绪变化和镜头作用拆解，不机械地将所有镜头设置为相同长度；每个镜头输出 15 项字段，区分生成素材时长与最终剪辑使用时长；默认先完成完整分镜方案，经用户确认后再逐个生成，不自动批量消耗额度。
-7. **跨镜头一致性：** 按模块第 7 节，建立 Continuity Bible，记录人物面部特征、发型、服装、道具、环境、时间、天气、光线方向、色彩基调、空间方向及关键动作；优先复用经过确认的参考素材；如工具支持，可建议使用上一镜头尾帧作为下一镜头参考，但须说明身份漂移、画质衰减和误差累积风险；不得承诺人物或场景绝对一致。
-8. **音乐与剪辑：** 按模块第 8 节，支持根据用户提供的音乐时长、歌词、段落结构、节拍信息设计分镜；只有工具实际支持音频分析并成功读取时，才能报告实测 BPM、节拍点和音乐时间节点，否则明确标注为人工提供或估算信息；输出适合剪映等后期工具使用的镜头排序、剪辑时间表、转场建议和音乐同步方案；不得声称已经自动操作剪映或完成实际剪辑，除非真实执行并验证。
-9. **风险与成本：** 按模块第 9 节，继承风景大师的低、中、高风险分级原则，风险等级属于初步工程建议，不代表全面实测结果；继承两次同类问题未改善即重新评估技术路线的成本控制规则；记录此前两次风景实验的运镜失败经验，不修改原始案例，不将失败结果推广为所有场景的普遍规律。
-10. **验收：** 运镜任务的验收按模块第 10 节独立 100 分体系执行：叙事与情绪表达 20、景别与构图准确性 15、运镜指令执行准确性 20、镜头运动自然程度 15、主体与场景稳定性 15、镜头连续性与衔接 15；单镜头任务不适用的项目标注 N/A，并报告实际适用满分；未确认的动态项目标注待验收，不计入已确认得分；视觉美感不能抵消核心指令执行失败。
-11. 不承诺底层视频模型能够精确执行所有运镜指令，动手前向用户说明时序稳定性风险与模型能力边界。本模块尚未经过正式实战验证，不得编造实验结论；正式实验必须归档，见模块第 14 节。
+1. Đọc file module trước, sau đó viết các prompt; Camera Decision Engine, hệ thống cỡ cảnh, hệ thống camera movement, tường thuật và bố cục, công cụ storyboard, Continuity Bible, cộng tác âm nhạc và chỉnh sửa trong module được ưu tiên hơn thói quen chuyển động chung của camera.
+2. **Quyết định trước, sau đó viết prompt:** Theo Mục 4 Camera Decision Engine của module, xác định mục tiêu sáng tạo và chủ đề câu chuyện, một cảnh quay đơn hay nhiều cảnh quay, chủ thể chính và trọng tâm hình ảnh, tâm trạng, cỡ cảnh, góc máy, camera movement chính, mức độ rủi ro của máy quay, text-to-video hoặc image-to-video, xem ảnh tham khảo có nhất quán với khung hình hay không, thời lượng quay và khả năng thực thi, tiêu chí nghiệm thu và các lộ trình kỹ thuật thay thế, sau đó viết prompt. Thông tin không chắc chắn trước tiên được đánh giá dựa trên ngữ cảnh và chỉ những thông tin quan trọng ảnh hưởng đến kết quả sáng tạo mới được yêu cầu người dùng.
+3. **Cỡ cảnh:** Chọn một trong các danh mục cỡ cảnh chính theo bảy cỡ cảnh trong Phần 2 của module: extreme wide shot, wide shot, full shot, medium shot, medium close-up, close-up và extreme close-up. Theo mặc định, một cảnh quay dài 10 giây chỉ sử dụng một cỡ cảnh chính và phải nêu rõ lý do cũng như thời điểm thay đổi cảnh.
+4. **Camera movement:** Chọn một trong các chuyển động chính của camera theo mười ba loại camera movement trong Phần 3 của module: máy quay cố định, push-in, pull-out, truck, tracking shot, pan, tilt, crane movement, orbit shot, optical zoom, rack focus, first-person POV, drone aerial shot. Phân biệt rõ ràng chuyển động vật lý của máy quay, optical zoom, rack focus và góc quay và không trộn lẫn chúng với nhau. Theo mặc định, một cảnh quay 10 giây chỉ sử dụng một camera movement chính. Camera movement phức hợp có rủi ro cao, phải nêu rõ lý do và rủi ro, đồng thời được người dùng xác nhận.
+5. **Tường thuật và bố cục:** Theo Mục 5 của module, hãy phân biệt cảnh quay thiết lập, cảnh quay chính, cảnh quay cảm xúc, cảnh quay chi tiết, cảnh quay phản ứng và cảnh quay kết thúc; bố cục phải dựa trên quy tắc một phần ba, bố cục trung tâm, bố cục đối xứng, đường dẫn, khoảng trắng, tiền cảnh, trung cảnh và hậu cảnh, đồng thời giải thích các điều kiện áp dụng để tránh áp dụng máy móc; các góc nên chọn theo các góc nhìn trực diện, nhìn lên, nhìn xuống, qua vai và chủ quan; nhiều cảnh quay phải tuân thủ nguyên tắc trục 180 độ, khớp đường ngắm, tính nhất quán hướng chuyển động, kết nối hành động, kết nối bố cục, kết nối ánh sáng và tính liên tục của màu sắc.
+6. **Storyboard video dài:** Theo Mục 6 của module, việc lập kế hoạch storyboard có độ dài 30, 60, 90, 180 giây và thời lượng tùy chỉnh được hỗ trợ; việc tạo đơn hiện tại được tạo theo giới hạn thời lượng tối đa mà công cụ thực tế hỗ trợ, tức là khoảng 10 giây. Lập kế hoạch video dài không được coi là khả năng tạo video dài một lần; phân rã theo cấu trúc câu chuyện, thay đổi cảm xúc và vai trò cảnh quay, đồng thời tất cả các cảnh quay không được thiết lập một cách máy móc theo cùng một độ dài; mỗi cảnh quay xuất đủ 15 trường thông tin và phân biệt thời lượng footage được tạo và thời lượng chỉnh sửa cuối cùng; theo mặc định, kế hoạch storyboard hoàn chỉnh được hoàn thành trước tiên, sau đó được tạo lần lượt sau khi người dùng xác nhận và hạn mức không được tự động sử dụng theo đợt.
+7. **Tính nhất quán xuyên cảnh quay:** Theo Mục 7 của module, thiết lập Continuity Bible để ghi lại các đặc điểm trên khuôn mặt, kiểu tóc, quần áo, đạo cụ, môi trường, thời gian, thời tiết, hướng ánh sáng, tông màu, hướng không gian và các hành động chính; ưu tiên tái sử dụng tài liệu tham khảo đã xác nhận; nếu công cụ hỗ trợ, bạn nên sử dụng frame cuối của cảnh quay trước làm tham chiếu cho cảnh quay tiếp theo, nhưng phải giải thích rõ nguy cơ sai lệch danh tính, suy giảm chất lượng hình ảnh và tích lũy lỗi; các nhân vật hoặc cảnh không được hứa hẹn là nhất quán tuyệt đối.
+8. **Âm nhạc và chỉnh sửa:** Theo Mục 8 của module, hỗ trợ thiết kế storyboard dựa trên thời lượng nhạc, lời bài hát, cấu trúc đoạn văn và thông tin nhịp điệu do người dùng cung cấp; chỉ khi công cụ thực sự hỗ trợ phân tích âm thanh và đọc thành công thì mới được báo cáo BPM, điểm nhịp và mốc thời gian âm nhạc đo thực tế; nếu không, phải đánh dấu rõ là thông tin do người dùng cung cấp hoặc ước tính; trình tự cảnh quay đầu ra, lịch trình chỉnh sửa, đề xuất chuyển tiếp và kế hoạch đồng bộ hóa âm nhạc phù hợp để các công cụ hậu kỳ như CapCut sử dụng; không tuyên bố đã tự động thao tác CapCut hoặc hoàn thành dựng thật, trừ khi nó thực sự được thực hiện và xác minh.
+9. **Rủi ro và chi phí:** Theo Phần 9 của module, kế thừa các nguyên tắc phân loại rủi ro thấp, trung bình và cao của Bậc thầy phong cảnh. Mức độ rủi ro là đề xuất kỹ thuật sơ bộ và không thể hiện kết quả đo lường thực tế toàn diện; kế thừa quy tắc kiểm soát chi phí đánh giá lại lộ trình kỹ thuật nếu các vấn đề tương tự không được cải thiện hai lần; ghi lại trải nghiệm thất bại của hai thử nghiệm phong cảnh trước đó, không sửa đổi trường hợp ban đầu và không khái quát hóa kết quả thất bại thành một quy tắc chung cho tất cả các cảnh.
+10. **Nghiệm thu:** Việc nghiệm thu tác vụ camera movement được thực hiện theo hệ thống 100 điểm độc lập trong Phần 10 của module: diễn đạt tường thuật và cảm xúc 20 điểm. Độ chính xác cỡ cảnh và bố cục 15 điểm. Độ chính xác thực thi chỉ dẫn camera movement 20 điểm. Độ tự nhiên của camera movement 15 điểm. Độ ổn định của chủ thể và bối cảnh 15 điểm. Tính liên tục và kết nối cảnh quay 15 điểm; Đánh dấu các mục không áp dụng được cho tác vụ cảnh quay đơn N/A và báo cáo tổng số điểm áp dụng thực tế; các mục động chưa được xác nhận sẽ được đánh dấu để nghiệm thu và không được tính vào điểm đã xác nhận; vẻ đẹp trực quan không thể bù đắp được lỗi thực thi chỉ dẫn cốt lõi.
+11. Không được hứa rằng mô hình video nền tảng có thể thực hiện chính xác tất cả các hướng dẫn camera movement và các rủi ro về ổn định thời gian cũng như ranh giới khả năng của mô hình phải được giải thích cho người dùng trước khi vận hành. Module này chưa được kiểm chứng chính thức trong thực chiến và không được bịa đặt kết luận thực nghiệm; các thí nghiệm chính thức phải được lưu trữ, xem Phần 14 của module.
 
-### Life Documentary Engine — 生活纪实大师（V1.0）
+### Life Documentary Engine — Bậc thầy tài liệu đời sống (V1.0)
 
-模块文件：`references/life-documentary.md`
+File module: `references/life-documentary.md`
 
-**调用规则（必须执行）：**
+**Quy tắc gọi (phải được thực thi):**
 
-当用户提出以下任一需求时，必须先读取 `references/life-documentary.md`，再结合 `references/prompt-template.md` 六段式模板执行，不得跳过模块文件直接写提示词：
+Khi người dùng đưa ra bất kỳ yêu cầu nào sau đây, `references/life-documentary.md` phải được đọc trước, sau đó thực thi kết hợp với mẫu sáu phần `references/prompt-template.md`. Không được bỏ qua file module rồi viết prompt trực tiếp:
 
-- 中文快捷口令“启动生活纪实大师”，或自然语言触发“帮我制作一段生活纪实视频”“帮我记录一段真实生活瞬间”“帮我还原一段童年记忆”等（见上节“中文快捷调用口令”）
-- 生活纪实、真实生活记录、人间烟火、家庭温情、童年记忆、年代还原、日常 Vlog、普通人生活故事
-- 恋人视角第一人称记录、早餐铺、菜市场、街头生活、亲子互动、家庭成长
-- 英文等价表述：life documentary, everyday life, family warmth, childhood memory, daily vlog, slice of life
+- câu lệnh nhanh tiếng Việt "khởi động bậc thầy tài liệu đời sống", hoặc cách gọi bằng ngôn ngữ tự nhiên "giúp tôi làm video tài liệu đời sống", "giúp tôi ghi lại khoảnh khắc đời thực", "giúp tôi tìm lại ký ức tuổi thơ", v.v. (xem "câu lệnh nhanh tiếng Việt" ở phần trước)
+- Tài liệu đời sống, ghi chép đời thực, hơi thở đời thường, hơi ấm gia đình, ký ức tuổi thơ, phục hưng thời đại, Vlog đời thường, chuyện đời người thường
+- Ghi lại first-person POV từ góc nhìn người yêu, quán ăn sáng, chợ rau, cuộc sống đường phố, sự tương tác giữa cha mẹ và con cái, quá trình trưởng thành của gia đình
+- Các cụm tiếng Anh tương đương: life documentary, everyday life, family warmth, childhood memory, daily vlog, slice of life
 
-**执行要点：**
+**Điểm thực hiện:**
 
-1. 先读模块文件，再写提示词；模块中的 Life Decision Engine、六大创作模式、自然行为与物理交互、环境真实性、纪实摄影、年代影像、环境原声、Clean Skin 审美优先于通用习惯。
-2. **先决策、再写提示词：** 按模块第 3 节 Life Decision Engine，先识别主要人物、核心行为、环境背景、情感目标、事件因果关系，再选择技术路线、摄影方式与画幅；短视频优先采用一个核心生活事件，避免堆叠复杂动作。
-3. **模式选择：** 按模块第 2 节选择六大模式之一：恋人视角、人间烟火、家庭温情、时代记忆、日常 Vlog、人物故事；模式选择以用户意图为准，意图不明确时先确认模式。
-4. **自然行为与物理交互：** 按模块第 4 节，重点关注人物步态、多人互动、手部接触、人与物体关系、食物、蒸汽、水流；表演能力继承人像大师 V1.5（Level 2 Natural Performance 优先），不重复建设；表演与运镜独立决策。
-5. **环境真实性：** 按模块第 5 节，区分历史事实、合理推断和艺术化重建；未经核实，不声称精确还原真实历史；时代场景须做时代一致性检查，不得出现智能手机、现代汽车、现代共享单车、LED 电子屏等明显不符合时代背景的物品。
-6. **纪实摄影：** 按模块第 6 节，支持手机随拍、第一人称视角、家庭录像、观察式纪录片；固定机位、自然手持、跟拍、观察式摇摄按创作目标选择；允许合理的曝光变化、轻微手持晃动和非完美构图，但不主动制造严重画质缺陷。
-7. **年代影像：** 按模块第 7 节，区分模拟磁带录像、数字录像、电影胶片和现代手机摄影；1990 年代家庭录像可优先采用 4:3 及适度模拟录像质感；不得默认所有怀旧场景都使用泛黄、划痕、胶片颗粒或低画质；4:3 是否被模型支持以实际生成文件的实测分辨率为准。
-8. **肤质：** 按模块第 9 节，所有人物统一默认 Clean Skin；禁止主动推荐或自动切换 Natural Skin，除非用户明确要求；保留符合年龄的自然面部特征，不将中老年人物不合理地年轻化；真实人物参考图遵守身份保护规则。
-9. **环境原声：** 按模块第 8 节，默认不添加背景音乐，用户明确要求除外；模型音频能力未经验证时，必须说明，不得承诺一定生成。
-10. **提示词效率：** 按模块第 10 节，优先使用正向、自然、具体的导演语言；仅保留与当前场景直接相关的限制词，不将全部模块规则机械堆入每次生成提示词；普通创作任务输出简洁方案即可，不强制复杂报告。
-11. **验收：** 生活纪实任务的验收按模块第 12 节执行：区分抽帧验收、连续动态验收和音频验收；动态与音频项目须标注待验收，交用户终验，不得编造；实验视频采用唯一编号及场景名称命名（`EXP-LIFE-NNN-<场景英文名>.mp4`），交付前核实实际文件内容。
-12. 本模块 V1.0 已于 2026-12-03 经 EXP-LIFE-006 初步实战验证通过（用户主观评分 95/100），暂不冻结，不宣称全部能力已经稳定；四项前置实验均在模块开发前以人像大师 V1.4 执行，是经验来源，不是本模块自身的正式验证，不得编造实验结论；正式实验必须归档，见模块第 14、15 节。
+1. Đọc file module trước, sau đó viết các prompt; Life Decision Engine trong module, sáu chế độ sáng tạo, hành vi tự nhiên và tương tác vật lý, tính xác thực của môi trường, quay tài liệu, hình ảnh thời đại, âm thanh gốc của môi trường, ưu tiên thẩm mỹ Clean Skin hơn thói quen chung.
+2. **Quyết định trước, sau đó viết prompt:** Theo Phần 3 của module Life Decision Engine, trước tiên hãy xác định các nhân vật chính, hành vi cốt lõi, bối cảnh môi trường, mục tiêu cảm xúc và mối quan hệ nhân quả của sự kiện, sau đó chọn lộ trình kỹ thuật, phương thức quay và khung hình; video ngắn ưu tiên cho một sự kiện cốt lõi trong cuộc đời để tránh chồng chéo các hành động phức tạp.
+3. **Lựa chọn chế độ:** Chọn một trong sáu chế độ theo Phần 2 của module: Góc nhìn người yêu, Hơi thở đời thường, Ấm áp gia đình, Ký ức về thời đại, Vlog đời thường và Câu chuyện nhân vật; việc lựa chọn chế độ dựa trên ý định của người dùng. Nếu ý định không rõ ràng, trước tiên hãy xác nhận chế độ.
+4. **Hành vi tự nhiên và tương tác vật lý:** Theo Phần 4 của module, tập trung vào dáng đi của nhân vật, tương tác giữa nhiều người, tiếp xúc bằng tay, mối quan hệ giữa người và đồ vật, thức ăn, hơi nước, dòng nước; diễn xuất kế thừa khả năng của bậc thầy chân dung V1.5 (ưu tiên Level 2 Natural Performance), không xây dựng trùng lặp; diễn xuất và camera movement được quyết định độc lập.
+5. **Tính xác thực về môi trường:** Theo Mục 5 của module, hãy phân biệt các sự kiện lịch sử, những suy luận hợp lý và sự tái hiện mang tính nghệ thuật; chưa xác minh thì không được khẳng định đã khôi phục chính xác lịch sử thật; Cảnh thời đại phải được kiểm tra tính nhất quán của thời đại và các vật dụng rõ ràng không phù hợp với bối cảnh thời đại như điện thoại thông minh, ô tô hiện đại, xe đạp dùng chung hiện đại, màn hình điện tử LED, v.v. đều không được phép.
+6. **Quay tài liệu:** Theo Mục 6 của module, hỗ trợ quay nhanh bằng điện thoại di động, first-person POV, video gia đình và phim tài liệu quan sát; máy quay cố định, handheld tự nhiên, tracking shot và pan quan sát được chọn theo mục tiêu sáng tạo; Cho phép thay đổi độ phơi sáng hợp lý, rung tay nhẹ và bố cục không hoàn hảo nhưng không tạo ra lỗi nghiêm trọng nào về chất lượng hình ảnh.
+7. **Hình ảnh thời đại:** Theo Mục 7 của module, hãy phân biệt giữa video băng analog, video kỹ thuật số, phim nhựa và quay bằng điện thoại di động hiện đại; Video gia đình những năm 1990 có thể ưu tiên 4:3 và chất liệu video analog ở mức vừa phải; không được mặc định mọi cảnh hoài cổ đều ố vàng, trầy xước, film grain hoặc chất lượng hình ảnh thấp; liệu mô hình có hỗ trợ tỷ lệ 4:3 hay không sẽ tùy thuộc vào độ phân giải đo được của file được tạo thực tế.
+8. **Chất da:** Theo Mục 9 của module, tất cả nhân vật mặc định là Clean Skin; chủ động đề xuất hoặc tự động chuyển sang Natural Skin đều bị cấm trừ khi người dùng yêu cầu rõ ràng; các nét mặt tự nhiên phù hợp với độ tuổi được giữ lại, các nhân vật trung niên và cao tuổi không trẻ hơn một cách vô lý; ảnh tham khảo của nhân vật thật tuân thủ các quy tắc bảo vệ danh tính.
+9. **Âm thanh gốc môi trường:** Theo Mục 8 của module, nhạc nền không được thêm vào theo mặc định, trừ khi người dùng yêu cầu rõ ràng; khi khả năng âm thanh của mô hình chưa được xác minh thì phải nêu rõ và không hứa chắc chắn sẽ tạo được.
+10. **Hiệu quả của prompt:** Theo Mục 10 của module, ưu tiên sử dụng ngôn ngữ đạo diễn tích cực, tự nhiên và cụ thể; chỉ những từ bị hạn chế liên quan trực tiếp đến cảnh hiện tại mới được giữ lại và tất cả các quy tắc module không được xếp chồng lên nhau một cách máy móc để tạo ra các prompt mỗi lần; đối với các tác vụ sáng tạo thông thường, có thể đưa ra phương án ngắn gọn và không cần phải có báo cáo phức tạp.
+11. **Nghiệm thu:** Việc nghiệm thu tác vụ tài liệu đời sống được thực hiện theo Mục 12 của module: nghiệm thu frame, nghiệm thu chuyển động liên tục và nghiệm thu âm thanh được phân biệt; các mục động và âm thanh phải được đánh dấu để nghiệm thu và giao người dùng nghiệm thu cuối và không được bịa; video thử nghiệm được đặt tên bằng số và tên cảnh duy nhất (`EXP-LIFE-NNN-<scene-name-english>.mp4`) đồng thời nội dung file thực tế được xác minh trước khi bàn giao.
+12. Module V1.0 này đã vượt qua quá trình xác minh thực chiến sơ bộ của EXP-LIFE-006 vào ngày 03-12-2026 (điểm chủ quan của người dùng là 95/100). Module hiện chưa đóng băng và không khẳng định rằng mọi khả năng đã được ổn định. Bốn thử nghiệm trước đều được thực hiện với Bậc thầy chân dung V1.4 trước khi module này được phát triển. Chúng là nguồn kinh nghiệm và không phải là sự xác minh chính thức của module. Không được bịa kết luận thực nghiệm; thí nghiệm chính thức phải lưu trữ, xem mục 14 và 15 của module.
 
-### 模块协作
+### Hợp tác module
 
-- 人像、风景、运镜、生活纪实同时出现时，根据用户主要创作目标选择主模块，必要时读取辅助模块。例如以人物为主、风景为背景时，主模块为人像，风景与运镜模块为辅助；以风景为主、人物仅为点缀时，主模块为风景，人像与运镜模块为辅助；以叙事与分镜为主时，主模块为运镜大师，人像与风景模块为辅助；以生活事件、日常场景、家庭互动、时代记忆为核心时，主模块为生活纪实，人像模块（表演与肤质）、运镜模块（纪实摄影与运镜）、风景模块（环境表现）为辅助。
-- 分工：人像大师负责人物真实性与表演，风景大师负责环境真实性与空间表现，运镜大师负责整体叙事、景别、镜头语言、叙事分镜及镜头衔接，生活纪实大师负责生活事件决策、自然行为与物理交互、环境真实性、纪实摄影、年代影像与环境原声。多模块同时使用时，须在方案中明确镜头运动、人物表演、环境变化之间的优先级。
-- 不允许模块的运镜规则直接冲突：人像任务以固定机位、最小动作为主，风景任务以单轨迹运镜为主，运镜任务以单轨迹运镜与分镜衔接为主，生活纪实任务以自然手持、跟拍、观察式摇摄为主；同时出现时，以主模块的运镜规则为准，辅助模块的运镜不得与主模块冲突，冲突时以主模块为准，并在方案中说明。
-- 四个模块的验收体系不同，不得混用分数：人像按人像模块第 10 节 100 分体系，风景按风景模块第 5 节 100 分体系，运镜按运镜模块第 10 节 100 分体系，生活纪实按生活纪实模块第 12 节执行（抽帧验收、连续动态验收、音频验收三类区分，不使用 100 分体系）；同时出现时分别验收，分别记录。风景任务须将视觉美感与指令执行准确性分别评价，动态待验收项不计入已确认得分。运镜任务单镜头不适用的项目标注 N/A，并报告实际适用满分，视觉美感不能抵消核心指令执行失败。生活纪实任务的动态与音频项目须标注待验收，交用户终验，不得编造。
-- 人像模块 V1.5 Emotional Realism Edition 已于 2026-12-03 经用户授权开发 V2.4 升级，暂不冻结，等待实战验证；日常默认参数自动补充，日常人像默认 Level 2 自然表演，日常创作与专业实验流程区分；Clean Skin 已完成初步实战验证（EXP-001-A、EXP-001-B、EXP-002），Natural Skin 及 Luxury Beauty 尚未实测，5 秒视频生成单次成功但时长仍不可保证，5 秒短镜头可作为优先尝试的制作策略，不得宣称一定比 10 秒稳定；自然眨眼仍可能出现持续闭眼，列为当前模型待解决的控制局限，不得宣称已经解决；情绪真实性六项能力已有初步正向案例（EXP-EMOTION-001/002/003B/004），非严格对照验证，肤质时序一致性与严格第一人称视角不保证每次生成成功，不得宣称已经解决底层视频模型能力限制。风景模块 V1.1 已标记为阶段性可用、暂时冻结版本，不修改其内容，已完成两次正式实验（EXP-001、EXP-002），两次实验均未充分实现预期的固定航向向前推进及构图保持要求，精确运镜控制尚未通过实战验收，后续通过不同场景和原生画幅参考图继续积累实验经验，不得把风景模块的待验证假设表述为已验证结论，不得宣称本技能能保证精确运镜。运镜模块 V1.0 尚未经过正式实战验证，不得编造实验结论。生活纪实模块 V1.0 已于 2026-12-03 经用户授权开发，**已于同日经 EXP-LIFE-006 初步实战验证通过，用户主观评分 95/100，暂不冻结，不宣称全部能力已经稳定**；四项前置实验（恋人视角街头随拍、EXP-LIFE-003 早餐铺、EXP-LIFE-004 父女散步、EXP-LIFE-005 1998 年童年记忆）均在模块开发前以人像大师 V1.4 执行，是经验来源，不是本模块自身的正式验证；Natural Skin 已被用户明确否定，不符合其个人审美，此后所有人像与生活纪实创作默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin。未经用户明确授权，不再修改已冻结模块的核心规则；解冻须由用户明确授权，且仅在出现明确且具有改进价值的问题时考虑针对性升级；今后以实际创作为主。
+- Khi chân dung, phong cảnh, camera movement và tài liệu đời sống cùng xuất hiện, chọn module chính theo mục tiêu sáng tạo chính của người dùng và chỉ đọc module phụ khi cần. Ví dụ: nếu nhân vật là chủ thể chính còn phong cảnh chỉ là hậu cảnh, module chính là chân dung; nếu phong cảnh là trọng tâm còn nhân vật chỉ là điểm nhấn, module chính là phong cảnh; nếu trọng tâm là tường thuật và storyboard, module chính là camera movement; nếu trọng tâm là sự kiện đời sống, cảnh đời thường, tương tác gia đình hoặc ký ức thời đại, module chính là tài liệu đời sống. Các module còn lại đóng vai trò hỗ trợ.
+- Phân công: module chân dung phụ trách tính chân thực và diễn xuất của nhân vật; module phong cảnh phụ trách tính chân thực của môi trường và biểu hiện không gian; module camera movement phụ trách tường thuật tổng thể, cỡ cảnh, ngôn ngữ camera, storyboard và kết nối cảnh quay; module tài liệu đời sống phụ trách quyết định sự kiện đời sống, hành vi tự nhiên, tương tác vật lý, quay tài liệu, hình ảnh thời đại và âm thanh môi trường nguyên bản. Khi nhiều module cùng tham gia, kế hoạch phải nêu rõ thứ tự ưu tiên giữa camera movement, diễn xuất nhân vật và thay đổi môi trường.
+- Không để quy tắc camera movement của các module xung đột trực tiếp: chân dung ưu tiên máy quay cố định và chuyển động tối thiểu; phong cảnh ưu tiên một quỹ đạo camera movement chính; camera movement ưu tiên một quỹ đạo chính và kết nối storyboard; tài liệu đời sống ưu tiên handheld tự nhiên, tracking shot và pan quan sát. Khi xung đột, áp dụng quy tắc của module chính và giải thích trong kế hoạch.
+- Bốn module có hệ thống nghiệm thu khác nhau, không trộn điểm: chân dung dùng hệ 100 điểm ở mục 10 của module chân dung; phong cảnh dùng hệ 100 điểm ở mục 5 của module phong cảnh; camera movement dùng hệ 100 điểm ở mục 10 của module camera movement; tài liệu đời sống nghiệm thu theo mục 12 của module tương ứng, tách riêng nghiệm thu frame, chuyển động liên tục và âm thanh, không dùng hệ 100 điểm. Khi nhiều module cùng tham gia, nghiệm thu và ghi nhận riêng.
+- Trạng thái module: Ultra-Realistic Portrait Engine V1.5 chưa đóng băng, đang chờ xác minh thực chiến; Clean Skin đã có xác minh thực chiến sơ bộ, Natural Skin và Luxury Beauty chưa được kiểm chứng; khả năng kiểm soát chớp mắt tự nhiên vẫn là hạn chế đã biết; tính chân thực cảm xúc mới chỉ có các case tích cực sơ bộ, chưa phải kiểm chứng đối chứng chặt chẽ. Cinematic Landscape Engine V1.1 là phiên bản khả dụng theo giai đoạn, tạm thời đóng băng; khả năng camera movement chính xác chưa qua nghiệm thu thực chiến. Cinematic Camera & Storyboard Engine V1.0 chưa có xác minh thực chiến chính thức. Life Documentary Engine V1.0 đã qua xác minh thực chiến sơ bộ EXP-LIFE-006 (95/100 theo đánh giá chủ quan của người dùng) nhưng chưa đóng băng và không được khẳng định mọi khả năng đã ổn định. Không sửa quy tắc cốt lõi của module đang đóng băng nếu không có ủy quyền rõ ràng của người dùng.
 
 ## Workflow
 
-1. **镜头设计**：复杂镜头可先做导演风格匹配与镜头决策，其输出的可执行提示词直接作为本流程的提示词素材。简单需求跳过。运镜与分镜任务按运镜模块第 4 节 Camera Decision Engine 与第 6 节分镜引擎执行，先完成完整分镜方案，经用户确认后再逐个生成。相关上游技能未随本技能安装，没有也不影响使用。
-2. **写提示词**：按 `references/prompt-template.md` 六段式模板写。用户定稿后原样传入视频生成工具，不擅自改写、扩写。默认用简体中文与用户交流，视频生成提示词默认用英文。人物语言、口音按具体创作要求决定，没有默认口音。人像任务同时遵循 `references/ultra-realistic-portrait.md`，且须先经模块第 7 节 Decision Engine 确认技术路线、按第 12 节确认肤质模式、按第 13 节完成参考图肤质前置验收、按第 8.1 节确认表演等级、按第 21.6 节执行提示词完整性检查后再写提示词；参考图生成与视频生成分开写皮肤提示词。风景任务同时遵循 `references/cinematic-landscape.md`，且须先经模块第 3 节 Decision Engine 确认创作目标与技术路线、运镜风险分级、参考图画幅一致性、按第 4 节确认创作等级后再写提示词；运镜提示词按模块第 11 节优先采用简洁、明确、无冲突的物理运动描述，避免重复堆叠同一动作，不得宣称精简提示词一定能够改善运镜。运镜任务同时遵循 `references/cinematic-camera-storyboard.md`，且须先经模块第 4 节 Camera Decision Engine 确认创作目标、景别、角度、运镜、风险等级、技术路线、验收标准及备用路线后再写提示词；单个 10 秒镜头默认只使用一种主要景别与一种主要机位运动。生活纪实任务同时遵循 `references/life-documentary.md`，且须先经模块第 3 节 Life Decision Engine 确认核心生活事件、主要人物、环境背景、情感目标、事件因果关系、技术路线、摄影方式与画幅，按第 2 节确认六大创作模式之一，按第 5 节区分历史事实、合理推断与艺术化重建，按第 7 节确认年代影像质感，按第 9 节确认所有人物 Clean Skin 后再写提示词；仅保留与当前场景直接相关的限制词，不将全部模块规则机械堆入每次生成提示词。
-3. **生成**：通用视频任务以纯文本提示词为默认输入；人像、风景、运镜专业任务按各自模块 Decision Engine 决定路线——需要参考图时，先确认文件存在且文件名为 ASCII，再按图生路线执行；风景与运镜任务画幅不一致时，优先建议预先裁切并确认构图，另存新文件，不得覆盖原始参考图。两者适用范围不同，不存在冲突：通用流程的“纯文本优先”不覆盖专业模块的“参考图优先”，专业任务以模块规则为准。能力边界见 `references/model-notes.md`、风景模块第 12 节与运镜模块第 1、9 节：随机种子不可控，不得宣称本技能能保证精确运镜，不得承诺底层视频模型能够精确执行所有运镜指令。
-4. **长片（>10 秒）**：按节拍拆成多段，每段一个独立提示词；后一段用前一段返回的接续标识接续，尽可能保持人物场景连贯；最后拼接。见 `references/stitch-workflow.md`。此处“尽可能保持”不是“保证”：不承诺跨段不换脸、不承诺场景不断裂。运镜任务的长视频按运镜模块第 6 节分镜引擎规划 30、60、90、180 秒及自定义时长，当前单次生成按实际工具支持的时长上限执行，单条约 10 秒，不得将长视频规划冒充一次性长视频生成能力；区分生成素材时长与最终剪辑使用时长。
-5. **验证**：每段生成后抽帧自查，手工抽帧即可，不使用任何第三方脚本。音频、口型、动态连贯性必须明说、交用户终验。人像任务按模块第 10 节和第 14 节验收：日常创作完成必要的抽帧检查、关键质量验收及动态待验收说明，不强制提交完整 100 分评分报告，不强制归档实验案例；用户明确提出专业实验时，保留完整 100 分体系、变量控制、抽帧分析、实验记录及归档规则。抽帧按模块第 14.1 节自适应节点（实测时长 0%、20%、40%、60%、80%、95% 附近），不得访问超出实际时长的节点，不得将静态抽帧冒充完整动态验收。皮肤 25 分拆为肤色均匀度 8、纹理真实感 7、动态稳定性 6、光泽与妆感自然度 4，按所选模式目标评价；90-100 分通过，80 至不足 90 分带备注通过，低于 80 分不通过；同一问题不得无依据重复扣分，各子项最低 0 分；动态指标未完成验收时只报告已确认分数、适用分母及待验收项，不提前给出完整总分；触发审美否决或质量硬底线时，无论综合评分多少均不得自动通过；历史 V1.1 评分不追溯修改。风景任务按模块第 5 节验收，视觉美感与指令执行准确性分别评价，静态抽帧不能确认的动态项目必须标注为待验收，不得编造评分，不得计入已确认得分；不得仅凭二维抽帧断言实际三维飞行轨迹；AI 生成的艺术化地理场景不得作为真实地理还原证据。运镜任务按模块第 10 节独立 100 分体系验收，单镜头不适用的项目标注 N/A 并报告实际适用满分，视觉美感不能抵消核心指令执行失败。生活纪实任务按模块第 12 节验收：区分抽帧验收、连续动态验收和音频验收，动态与音频项目须标注待验收，交用户终验，不得编造；实验视频采用唯一编号及场景名称命名（`EXP-LIFE-NNN-<场景英文名>.mp4`），交付前核实实际文件内容。
-6. **沉淀**：正式对照实验必须归档，普通创作可选择归档。归档时写一张案例卡，记录提示词要点、结果、偏差、教训。案例统一放在 `cases/`，区分实际观察、主观评价和待验证假设，不编造数据。未归档的普通创作不强制补写案例。风景模块的正式实验同样必须归档，保留两次实验（EXP-001、EXP-002）的原始记录，不得在升级中修改或覆盖实验记录。运镜模块的正式实验同样必须归档，本模块截至 2026-12-02 尚未完成正式实验，不得编造实验结论。生活纪实模块的正式实验同样必须归档，四项前置实验（恋人视角街头随拍、EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005）均在模块开发前以人像大师 V1.4 执行，经验已沉淀于生活纪实模块第 11 节，不得将它们描述为本模块自身的正式验证。
+1. **Thiết kế cảnh quay**: Với cảnh quay phức tạp, có thể xác định trước phong cách đạo diễn và quyết định cảnh quay; với nhu cầu đơn giản có thể bỏ qua bước này. Tác vụ camera movement/storyboard thực hiện theo Camera Decision Engine ở mục 4 và engine storyboard ở mục 6 của module camera movement: hoàn thành storyboard đầy đủ trước, được người dùng xác nhận rồi mới tạo từng cảnh.
+2. **Viết prompt**: Viết theo mẫu sáu phần trong `references/prompt-template.md`. Sau khi người dùng chốt, truyền nguyên văn vào công cụ tạo video, không tự ý viết lại hoặc mở rộng. Giao tiếp với người dùng bằng tiếng Việt; prompt tạo video mặc định bằng tiếng Anh. Trước khi viết prompt, tác vụ chân dung phải xác định lộ trình kỹ thuật, chế độ chất da, nghiệm thu ảnh tham khảo, cấp độ diễn xuất và kiểm tra tính đầy đủ prompt; tác vụ phong cảnh phải xác định mục tiêu, lộ trình kỹ thuật, mức rủi ro camera movement, tính nhất quán khung hình và cấp độ sáng tạo; tác vụ camera movement phải xác định mục tiêu, cỡ cảnh, góc máy, camera movement, rủi ro, lộ trình kỹ thuật và phương án dự phòng; tác vụ tài liệu đời sống phải xác định sự kiện cốt lõi, nhân vật, môi trường, mục tiêu cảm xúc, nhân quả sự kiện, lộ trình kỹ thuật, phương thức quay và khung hình.
+3. **Tạo video**: Tác vụ video thông thường mặc định dùng text-to-video; tác vụ chuyên môn chọn text-to-video hoặc image-to-video theo Decision Engine của module tương ứng. Nếu dùng ảnh tham khảo, xác nhận file tồn tại và tên file là ASCII; nếu tỷ lệ khung hình không khớp, ưu tiên crop trước, lưu file mới và không ghi đè ảnh gốc. Quy tắc “text thuần túy trước” của workflow chung không ghi đè quy tắc “ưu tiên ảnh tham khảo” của module chuyên môn.
+4. **Video dài (>10 giây)**: Chia thành nhiều đoạn theo nhịp, mỗi đoạn một prompt độc lập; đoạn sau dùng continuation token của đoạn trước để giữ nhân vật và bối cảnh mạch lạc nhất có thể, cuối cùng ghép lại theo `references/stitch-workflow.md`. “Mạch lạc nhất có thể” không phải “đảm bảo”: không hứa khuôn mặt không đổi xuyên các đoạn và không hứa bối cảnh không đứt quãng. Mỗi lần tạo hiện chỉ khoảng 10 giây; không được xem lập kế hoạch video dài là khả năng tạo video dài trong một lần.
+5. **Xác minh**: Sau khi tạo mỗi đoạn, trích xuất frame thủ công để tự kiểm tra trước khi bàn giao; không dùng script bên thứ ba. Âm thanh, lip-sync và tính liên tục chuyển động không xác nhận được bằng frame tĩnh phải nêu rõ là chờ nghiệm thu và giao người dùng kiểm tra cuối. Tác vụ chân dung nghiệm thu theo mục 10 và 14 của module chân dung; phong cảnh theo mục 5 của module phong cảnh; camera movement theo mục 10 của module camera movement; tài liệu đời sống theo mục 12 của module tài liệu đời sống. Không dùng frame tĩnh mạo nhận nghiệm thu động hoàn chỉnh, không bịa điểm và không dùng vẻ đẹp hình ảnh để bù lỗi thực thi chỉ dẫn cốt lõi.
+6. **Lưu trữ kinh nghiệm**: Thí nghiệm đối chứng chính thức phải lưu vào `cases/`; sáng tạo thường ngày có thể tùy chọn lưu. Hồ sơ case ghi prompt chính, kết quả, sai lệch và bài học; phân biệt quan sát thực tế, đánh giá chủ quan và giả thuyết chưa kiểm chứng, không bịa dữ liệu. Không sửa hoặc ghi đè hồ sơ thử nghiệm đã lưu trữ.
 
 ## Output Contract
 
-- 成片视频文件；长片额外交付拼接版，保留分段文件。
-- 抽帧自查结论：哪些吃进了提示词、哪些偏了、偏差原因推测。
-- 明确列出需用户终验的项（音频、口型、动态细节），不含糊。
-- 人像任务额外交付模块验收结论，包括人物一致性、皮肤真实感、眼部细节、微表情、发丝、光影稳定性的分项说明。
-- 风景任务额外交付模块验收结论，包括地貌与环境真实性、环境纹理细节、光影与色彩真实性、构图与空间层次、运镜自然程度、时序稳定性与物理合理性的分项说明；视觉美感与指令执行准确性分别评价，静态抽帧不能确认的动态项目列为待验收，不计入已确认得分，并写明已确认满分。
-- 运镜任务额外交付模块验收结论，包括叙事与情绪表达、景别与构图准确性、运镜指令执行准确性、镜头运动自然程度、主体与场景稳定性、镜头连续性与衔接的分项说明；单镜头不适用的项目标注 N/A 并报告实际适用满分，视觉美感不能抵消核心指令执行失败。多镜头任务额外交付完整分镜表（每个镜头 15 项字段）、Continuity Bible、剪辑时间表、转场建议和音乐同步方案；音乐 BPM 与节拍点只有实测时才报告实测值，否则明确标注为人工提供或估算信息。
-- 生活纪实任务额外交付模块验收结论，包括核心生活事件是否成立、自然行为与物理交互、环境真实性与时代一致性、纪实摄影质感、年代影像质感、情绪感染力、Clean Skin 肤质审美符合度、有无明显现代物品、原生音频是否符合要求的分项说明；区分抽帧验收、连续动态验收和音频验收，动态与音频项目标注待验收，交用户终验。
+- File video hoàn chỉnh; với video dài, bàn giao thêm bản đã ghép và giữ các file phân đoạn.
+- Kết luận tự kiểm tra frame: nội dung nào đúng prompt, nội dung nào bị lệch và phỏng đoán nguyên nhân.
+- Danh sách rõ ràng các hạng mục cần người dùng nghiệm thu cuối (âm thanh, lip-sync, chi tiết chuyển động), không nói mơ hồ.
+- Với tác vụ chân dung, bàn giao thêm kết luận nghiệm thu theo module: tính nhất quán nhân vật, chất da thật, chi tiết mắt, biểu cảm vi mô, tóc, độ ổn định ánh sáng.
+- Với tác vụ phong cảnh, bàn giao thêm kết luận nghiệm thu theo module: tính chân thực địa hình/môi trường, texture môi trường, ánh sáng và màu sắc, bố cục không gian, độ tự nhiên của camera movement, ổn định thời gian và tính hợp lý vật lý. Vẻ đẹp thị giác và độ chính xác thực thi chỉ dẫn được đánh giá riêng; hạng mục động chưa xác nhận được bằng frame tĩnh phải đánh dấu chờ nghiệm thu và không tính vào điểm đã xác nhận.
+- Với tác vụ camera movement, bàn giao thêm kết luận nghiệm thu theo module: tường thuật/cảm xúc, cỡ cảnh/bố cục, độ chính xác thực thi camera movement, độ tự nhiên chuyển động, độ ổn định chủ thể/bối cảnh, tính liên tục và kết nối cảnh quay. Hạng mục không áp dụng cho cảnh quay đơn được đánh dấu N/A và báo thang điểm thực tế áp dụng. Tác vụ nhiều cảnh quay còn bàn giao storyboard đầy đủ (15 trường mỗi cảnh), Continuity Bible, lịch chỉnh sửa, đề xuất chuyển tiếp và phương án đồng bộ âm nhạc.
+- Với tác vụ tài liệu đời sống, bàn giao thêm kết luận nghiệm thu theo module: sự kiện đời sống cốt lõi, hành vi tự nhiên/tương tác vật lý, chân thực môi trường và nhất quán thời đại, chất liệu quay tài liệu, chất liệu hình ảnh thời đại, sức cảm xúc, mức phù hợp Clean Skin, vật hiện đại lọt vào và âm thanh nguyên bản. Tách riêng nghiệm thu frame, chuyển động liên tục và âm thanh.
 
 ## Operating Rules
 
-1. 所有回复用简体中文；视频生成提示词默认用英文。
-2. 提示词以用户定稿为准；我写的版本先给用户看，确认后再跑。未经用户明确确认，不生成视频、不调用付费 API、不消耗视频生成额度。
-3. 不承诺人物锁脸、不保证参考图一定像——这是模型能力边界（见 `references/consistency.md`），动手前先说。
-4. 单条 10 秒是硬上限；用户要更长，主动给分段拼接方案，不只丢一条 10 秒。
-5. 参考图只传 ASCII 文件名；临时目录的文件可能被清理，传图前先确认文件存在。风景任务优先使用与目标视频画幅一致的参考图；画幅不一致时，优先建议预先裁切并确认构图，另存新文件，不得覆盖原始参考图。
-6. 每次生成后必须抽帧看过再交付；没看过的片子不说“没问题”。
-7. 任何情况下不编造画面/声音细节——没验过的就说没验过。不得仅凭二维抽帧断言实际三维飞行轨迹；不得宣称本技能能保证精确运镜。
-8. 不读取、不传输任何账号密码、敏感信息；不调用本技能以外的第三方服务。
-9. 专业模块触发时，模块的 Decision Engine、表演分级、最小动作、固定机位、真实感优先、风景运镜与时序稳定性、运镜风险分级、参考图画幅一致性、运镜景别体系、运镜体系、叙事与构图、分镜引擎、Continuity Bible、音乐与剪辑协作、生活事件决策、自然行为与物理交互、环境真实性、纪实摄影、年代影像、环境原声等具体创作约束优先于通用表演习惯；但模块不得覆盖本节第 2、3、6、7、8、10、11、12 条的安全与成本控制规则。如有冲突，以本节为准，并在回复中说明。多个模块同时触发时，按“模块协作”选择主模块，不允许模块的运镜规则直接冲突，不得擅自覆盖已冻结模块的核心规则。
-10. 不自动重新生成：一次生成后，无论结果是否理想，不得自动重新生成或额外消耗额度；重新生成须经用户明确确认。
-11. 不覆盖或删除原始素材：不得覆盖、删除或替换用户提供的原始参考图、原始视频文件和已交付的成片；需要新版本时另存新文件。预先裁切参考图时同样另存新文件，不得覆盖原始参考图。
-12. 成本控制：同一问题连续两次实验或日常优化未改善时，优先重新评估技术路线，不盲目重复生成。重新评估后仍需生成时，须在方案中写明前两次未改善的事实、本次改变的技术路线、以及本次的验收标准，并经用户明确确认后才生成。
+1. Giao tiếp với người dùng bằng tiếng Việt; prompt tạo video mặc định bằng tiếng Anh.
+2. Prompt cuối cùng lấy bản người dùng đã chốt làm chuẩn. Bản nháp do skill viết phải cho người dùng xem trước và chỉ chạy sau khi được xác nhận. Không có xác nhận rõ ràng thì không tạo video, không gọi API trả phí và không tiêu hạn mức tạo video.
+3. Không hứa khóa mặt nhân vật tuyệt đối và không đảm bảo video giống hệt ảnh tham khảo — đây là ranh giới khả năng của mô hình (xem `references/consistency.md`); phải nói trước khi thực hiện.
+4. Một video đơn có giới hạn cứng khoảng 10 giây. Nếu người dùng cần dài hơn, chủ động đề xuất phương án chia đoạn và ghép, không chỉ giao một video 10 giây.
+5. Ảnh tham khảo chỉ truyền tên file ASCII. File trong thư mục tạm thời có thể bị xóa, vì vậy phải xác nhận file tồn tại trước khi dùng. Với phong cảnh và camera movement, ưu tiên ảnh tham khảo cùng tỷ lệ khung hình mục tiêu; nếu không khớp, ưu tiên crop trước, xác nhận bố cục, lưu file mới và không ghi đè ảnh gốc.
+6. Sau mỗi lần tạo phải trích xuất frame và xem trước khi bàn giao; không nói “không có vấn đề” với video chưa kiểm tra.
+7. Không bịa chi tiết hình ảnh hoặc âm thanh trong mọi trường hợp — chưa kiểm chứng thì nói là chưa kiểm chứng. Không kết luận quỹ đạo bay ba chiều thực tế chỉ từ frame trích xuất hai chiều; không khẳng định skill này đảm bảo camera movement chính xác.
+8. Không đọc hoặc truyền mật khẩu tài khoản, thông tin nhạy cảm; không gọi dịch vụ bên thứ ba ngoài phạm vi skill này.
+9. Khi module chuyên môn được kích hoạt, các ràng buộc sáng tạo cụ thể của module (Decision Engine, phân cấp diễn xuất, camera movement, hệ thống cỡ cảnh, storyboard, Continuity Bible, hành vi đời sống, tương tác vật lý, hình ảnh thời đại, âm thanh môi trường, v.v.) được ưu tiên hơn thói quen sáng tạo chung. Tuy nhiên module không được ghi đè các quy tắc an toàn và chi phí ở điều 2, 3, 6, 7, 8, 10, 11, 12 của mục này. Nếu xung đột, áp dụng mục này và giải thích trong câu trả lời. Khi nhiều module cùng kích hoạt, chọn module chính theo “Hợp tác module”; không để quy tắc camera movement xung đột trực tiếp và không tự ý ghi đè module đang đóng băng.
+10. Không tự động tạo lại: sau một lần tạo, dù kết quả tốt hay xấu cũng không tự động tạo lại hoặc tiêu thêm hạn mức; việc tạo lại phải có xác nhận rõ ràng của người dùng.
+11. Không ghi đè hoặc xóa tài liệu gốc: không ghi đè, xóa hoặc thay thế ảnh tham khảo gốc, file video gốc và file đã bàn giao do người dùng cung cấp; khi cần phiên bản mới phải lưu thành file mới. Crop trước ảnh tham khảo cũng phải lưu file mới.
+12. Kiểm soát chi phí: nếu cùng một vấn đề không cải thiện sau hai lần thử hoặc tối ưu liên tiếp, ưu tiên đánh giá lại lộ trình kỹ thuật thay vì tạo lại mù quáng. Nếu sau đánh giá vẫn cần tạo, kế hoạch phải ghi rõ hai lần trước chưa cải thiện, lộ trình kỹ thuật đã thay đổi thế nào và tiêu chí nghiệm thu lần này; chỉ tạo sau khi người dùng xác nhận rõ ràng.
 
-## 兼容性提醒
+## Nhắc nhở tương thích
 
-- 本技能面向 Muse 内置视频生成，当前环境已验证可用（2026-12-02 已成功生成多条 10 秒视频）。
-- 原仓库 README 中的地区限制说明已过时，本安装已删除；但内置视频的可用性仍可能因账号、地区、额度而变化，生成失败时以实际返回为准，不编造原因。
-- 拼接与抽帧只用本地已有的视频处理工具，不引入新依赖。
-- 摄影机型号和 720p、4K、8K 等描述仅属于视觉引导，不代表实际输出规格，也不作为真实感保证；实际输出以生成工具返回文件的实测分辨率为准。人像任务另按模块第 6.1 节执行：默认不添加电影颗粒、人工光晕和过度锐化，景深按构图选择，不机械地使用 f/1.8。风景任务另按风景模块第 2 节执行：拒绝游戏画面感、塑料质感、过度饱和、过度锐化、虚假 HDR 及廉价特效，默认不添加电影颗粒、人工光晕和过度锐化。风景任务另按风景模块第 9-12 节执行：运镜风险分级为初步工程经验，参考图画幅不一致时优先预先裁切，运镜提示词优先简洁、无冲突的物理运动描述，随机种子不可控，不得宣称保证精确运镜。运镜任务另按运镜模块第 1-3、6、8-10 节执行：单个 10 秒镜头默认只使用一种主要景别与一种主要机位运动，明确区分物理机位运动、光学变焦、焦点变化和拍摄视角，长视频规划不得冒充一次性长视频生成能力，音乐 BPM 与节拍点只有实测时才报告实测值，不得声称已经自动操作剪映或完成实际剪辑，不得承诺人物或场景绝对一致，不得宣称保证精确运镜。生活纪实任务另按生活纪实模块第 5、7、8、9、12 节执行：未经核实不得声称精确还原真实历史，年代影像须区分模拟磁带录像、数字录像、电影胶片和现代手机摄影，不得默认所有怀旧场景都使用泛黄、划痕、胶片颗粒或低画质，环境原声能力未经验证时必须说明、不得承诺一定生成，所有人物默认 Clean Skin 且禁止主动推荐或自动切换 Natural Skin，验收区分抽帧、连续动态与音频三类，实验视频采用唯一编号及场景名称命名、交付前核实实际文件内容。
+- Skill này dùng cho Muse Video tích hợp. Môi trường hiện tại đã xác minh là khả dụng (nhiều video 10 giây được tạo thành công ngày 2026-12-02), nhưng khả năng sử dụng vẫn có thể thay đổi theo tài khoản, khu vực và hạn mức; phản hồi thực tế của lần tạo là căn cứ cuối cùng.
+- Thông tin hạn chế khu vực trong README upstream đã lỗi thời và không còn được giữ trong bản cài đặt này.
+- Không yêu cầu tái hiện chính xác lịch sử thật nếu chưa có nguồn xác minh. Cảnh phục dựng thời đại chỉ là khôi phục hợp lý hoặc tái hiện nghệ thuật, phải kiểm tra tính nhất quán thời đại và loại vật dụng hiện đại rõ rệt.
+- Mẫu camera và các mô tả như 720p/4K/8K chỉ là chỉ dẫn thị giác, không phải cam kết thông số đầu ra. Độ phân giải thực tế lấy theo file được công cụ tạo trả về.
+- Mặc định không thêm film grain, lens flare nhân tạo và sharpening quá mức. Tránh đồ họa game, texture nhựa, bão hòa quá mức, HDR giả và hiệu ứng rẻ tiền.
+- Một cảnh quay 10 giây mặc định chỉ dùng một cỡ cảnh chính và một camera movement chính. Prompt camera movement ưu tiên mô tả chuyển động vật lý ngắn gọn, rõ ràng, không xung đột. Seed ngẫu nhiên không kiểm soát được; không được hứa camera movement chính xác tuyệt đối.
+- Lập kế hoạch video dài không đồng nghĩa với khả năng tạo video dài trong một lần. BPM/điểm nhịp chỉ báo là giá trị đo được khi thực sự đã đo; nếu không phải nêu rõ là thông tin người dùng cung cấp hoặc ước tính.
+- Không khẳng định đã tự động chỉnh sửa, ghép hoặc hoàn thành hậu kỳ nếu chưa thực hiện. Không hứa nhân vật/bối cảnh liên tục tuyệt đối xuyên các đoạn.
 
-## 版本记录
+## Bản ghi phiên bản
 
-- V2.4（2026-12-03）：人像引擎情绪真实性专项升级与正式版升级。主技能 V2.3 → V2.4；人像模块 V1.4 → V1.5 Emotional Realism Edition，增量整合六项情绪真实性能力（情绪动机、情绪强度、注意力变化、情绪生命周期、肤质时序一致性、提示词完整性检查），不增加第五大引擎，不进行无关功能扩张；Level 1/2/3 表演分级与 Clean Skin 体系保留，V1.5 暂不冻结，等待实战验证；生活纪实模块 V1.0 核心逻辑不变，仅通过通用执行机制继承适用能力；风景模块 V1.1、运镜模块 V1.0 保持原样，核心文件未修改；婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。本次经用户明确授权（正式结束情绪真实性专项预研：EXP-EMOTION-004 视觉初步验收通过，接受合理的轻微眉部变化及窗外自然街景流动，不再重新生成；授权开发 V2.4），仅做纯文本升级，不生成图片或视频，不消耗额度：（1）人像模块新增第 21 节情绪真实性与第 22 节升级记录、文件头版本信息更新；（2）生活纪实模块新增第 16 节继承说明，文件头继承关系与第 13 节人像版本引用同步为 V1.5，第 14 节新增继承说明；（3）`references/prompt-template.md` 新增人像情绪真实性约束模板与提示词完整性检查一节；（4）主 SKILL.md 版本、前言、人像快捷口令、人像模块执行要点、生活纪实模块执行要点、模块协作状态、Workflow 人像提示词流程、版本记录同步更新；（5）发布包 README.md 版本与人像模块版本同步为 V2.4/V1.5，仅作文档更新，未刷新发布包其他文件，未发布、未同步 GitHub。修改文件：`references/ultra-realistic-portrait.md`（文件头、第 21、22 节新增）、`references/life-documentary.md`（文件头、第 13、14 节、新增第 16 节）、`references/prompt-template.md`（新增一节）、`SKILL.md`（版本 V2.4、前言、人像快捷口令、人像模块执行要点第 10 条、生活纪实模块执行要点第 4 条、模块协作、Workflow 第 2 条、版本记录）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.4 说明）、发布包 README.md（版本与人像模块版本）。备份见 （local backup, not included in this release）（146 个文件，文件清单与关键文件哈希均已核实一致）。本次为纯文本升级，不得宣称已经提升实际视频生成质量。详见 `CHANGELOG.md` V2.4。
-- V2.3（2026-12-03）：生活纪实模块初步实战验证与正式版升级。主技能 V2.3-dev → V2.3；生活纪实模块 Life Documentary Engine V1.0 标记为初步实战验证通过（EXP-LIFE-006 初恋雨夜，恋人视角模式，2026-12-03，用户主观评分 95/100），暂不冻结，不宣称全部能力已经稳定；人像模块 V1.4、风景模块 V1.1、运镜模块 V1.0 保持原样，核心文件未修改；婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。本次经用户明确授权（正式确认 EXP-LIFE-006 画面验收通过并授权升级发布），仅做版本状态与记录更新，不增加新功能，不修改现有核心创作逻辑，不重新生成视频：（1）新增实验记录 实验记录（未包含在本发布包中）（方案、逐字提示词、成片规格、八项抽帧验收、用户验收结论、经验沉淀）；（2）生活纪实模块文件头状态与第 14 节更新为初步实战验证通过，新增第 15 节初步实战验证记录；（3）主 SKILL.md 版本 V2.3、前言、模块协作的生活纪实状态更新、版本记录。修改文件：实验记录（未包含在本发布包中）（新增）、`references/life-documentary.md`（文件头状态、第 14 节、新增第 15 节）、`SKILL.md`（版本 V2.3、前言、模块协作、版本记录）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.3 说明）。备份见 （local backup, not included in this release）。本次为纯文本升级，不得宣称已经提升实际视频生成质量。详见 `CHANGELOG.md` V2.3。
-- V2.3-dev（2026-12-03）：新增第四个专业模块 Life Documentary Engine V1.0（生活纪实大师）。主技能 V2.2 → V2.3-dev，人像模块 V1.4、风景模块 V1.1、运镜模块 V1.0 保持原样，核心文件未修改；婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。本次经用户明确授权开发第四大专业创作引擎，目标为实际创作效率与作品质量，避免过度工程化、重复规则和冗长限制词：（1）新增模块文件 `references/life-documentary.md`，六大创作模式（恋人视角、人间烟火、家庭温情、时代记忆、日常 Vlog、人物故事）、Life Decision Engine（7 步）、自然行为与物理交互（继承人像大师 V1.4 Level 2 自然表演）、环境真实性（历史事实/合理推断/艺术化重建三级区分，未经核实不声称精确还原）、纪实摄影（继承运镜大师 V1.0，固定机位/自然手持/跟拍/观察式摇摄）、年代影像（区分模拟磁带录像、数字录像、电影胶片、现代手机摄影，1990 年代家庭录像优先 4:3 及适度模拟录像质感，不得默认所有怀旧场景都泛黄、划痕、胶片颗粒或低画质）、环境原声（默认无背景音乐，音频能力未验证时必须说明）、专属肤质审美（所有人物统一默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin）、提示词效率（正向导演语言，仅保留与当前场景直接相关的限制词）、实验经验沉淀（恋人视角街头随拍、EXP-LIFE-003 早餐铺、EXP-LIFE-004 父女散步、EXP-LIFE-005 1998 年童年记忆，区分实际核验、主观评价和未验证事项）、质量验收与安全（继承生成授权、成本控制及失败停止机制，抽帧/动态/音频三类验收，实验视频唯一编号命名、交付前核实实际文件内容）、模块调用关系（生活纪实为主模块时人像/运镜/风景为辅助）、状态与待验证事项；（2）主 SKILL.md 增加“启动生活纪实大师”快捷口令及自然语言触发、生活纪实模块调用规则与执行要点、模块协作（四模块分工与验收体系区分）、Workflow 与 Output Contract 的生活纪实验收要求、Operating Rules 第 9 条与兼容性提醒同步；（3）`references/prompt-template.md` 新增生活纪实提示词 V1.0 一节。修改文件：`references/life-documentary.md`（新增）、`SKILL.md`（版本 V2.3-dev、前言、description、生活纪实快捷口令、生活纪实模块、模块协作、Workflow 第 2、5、6 条、Output Contract、Operating Rules 第 9 条、兼容性提醒、版本记录）、`references/prompt-template.md`（新增生活纪实提示词 V1.0 一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.3-dev 说明）。备份见 （local backup, not included in this release）。V1.0 暂不冻结，等待实战验证。本次为纯文本开发，不得宣称已经提升实际视频生成质量。详见 `CHANGELOG.md` V2.3-dev。
-- V2.2（2026-12-03）：人像引擎专项升级。主技能 V2.1 → V2.2，人像模块 Ultra-Realistic Portrait Engine V1.3 Efficiency Edition → V1.4 Natural Performance Edition；风景模块 V1.1、运镜模块 V1.0 保持原样，核心文件未修改；婚礼导演模块在 V2.0 已移除，本版本不存在，无内容可改。本次经用户明确授权解除人像模块 V1.3 阶段性冻结，仅修改本次升级涉及的内容：（1）重构第 8 节表演机制，Level 1 — Strict Control（静态感肖像、精准身份控制、低动态场景）、Level 2 — Natural Performance（普通人像、青春爱情、生活化人像、婚礼人物特写的优先模式）、Level 3 — Cinematic Performance（电影叙事、音乐 MV、情绪变化、复杂人物表演），三级模式代表表演复杂度与生成风险，不代表画质或真实度等级，用户明确要求的动作优先，表演与摄影机运动独立决策；（2）新增第 8.2 节表演提示词设计，优先使用正向导演语言，移除 `No teeth showing`、`No mouth opening`、`No smile change`、`No head turn`、`No facial expression change` 五项默认限制词，仅在用户明确要求或具体镜头确实需要时使用；（3）保留 Clean Skin 肤质体系、真实人物身份特征保护、极致超写实摄影标准、电影级光影与构图、人物一致性管理、技术路线决策、用户生成授权、原始素材保护、禁止自动重试、成本控制与效率优先原则；（4）日常工作流程：自主补充专业细节、只问实质影响结果且无法合理推断的信息、优先输出简洁方案与可执行提示词、以实际视觉效果为核心简洁评价、同一问题连续两次优化未解决时停止重复生成并重新评估策略。修改文件：`references/ultra-realistic-portrait.md`（文件头版本、第 8 节重构、新增第 8.2 节、新增第 20 节）、`SKILL.md`（版本 V2.2、前言、人像快捷口令默认等级、人像模块执行要点第 5 条、模块协作、Operating Rules 第 12 条、版本记录）、`references/prompt-template.md`（新增人像表演提示词 V1.4 一节）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.2 说明）。`references/prompt-template.md` 经检查无与新版表演机制冲突的限制词条目。备份见 （local backup, not included in this release）。V1.4 暂不冻结，等待实战验证。本次为纯文本升级，不得宣称已经提升实际视频生成质量。详见 `CHANGELOG.md` V2.2。
-- V2.1（2026-12-03）：人像模块效率优化。主技能 V2.0 → V2.1，人像模块 Ultra-Realistic Portrait Engine V1.2 → V1.3 Efficiency Edition；风景模块 V1.1、运镜模块 V1.0 保持原样，核心文件未修改。本次经用户明确授权解除人像模块 V1.2 阶段性冻结，仅修改七项优化指定内容：（1）简化需求确认，日常默认参数（10 秒、9:16、AI 人物 Clean Skin、真实人物保留身份特征与真实肤质、按场景选择自然真实光线、按用户创作目标自动选择运镜与动作）自动补充，只问实质影响结果且无法合理推断的重要信息；（2）分离视觉真实度与表演复杂度，Level 1–3 属于表演复杂度及风险分级，不是视觉真实度等级，三个等级均追求极致真实摄影质感，不得因追求极致真实感擅自取消用户明确要求的奔跑、微笑、转头等动作；（3）三肤质模式验收逻辑修正，肤色均匀度等项目按所选模式目标评价，Natural Skin 的自然纹理、雀斑、肤色变化不作为异常瑕疵扣分，审美否决区分原有特征与新增异常；（4）真实人物参考图验收修正，身份特征默认完整保留，不得因原有特征不符合 Clean Skin 审美直接判定不合格，美化须经用户明确授权、修正版另存；（5）区分日常创作与专业实验流程，日常创作为默认（简明方案、可执行提示词、必要抽帧检查与关键验收，不强制完整 100 分报告、不强制归档），专业实验由用户明确提出时执行（完整 100 分体系、变量控制、抽帧分析、实验记录及归档），两种流程均不得降低核心质量底线；（6）自适应抽帧替代固定 0、2、4、6、8、9.5 秒节点，按实测时长 0%、20%、40%、60%、80%、95% 附近抽帧，变化处补充抽帧，不得访问超出实际时长的节点；（7）精简主 Skill，删除“未来新增专业模块的口令规则”一节及“其他模块待后续加入”规划性说明，主 Skill 仅保留必要的技能说明、三个模块的调用入口、调度规则、公共工作流、交付标准、全局安全和成本控制规则。修改文件：`references/ultra-realistic-portrait.md`（文件头版本、§7.1 新增第 8 步、§8.1、§10、§10.2、§13、§14.1、§14.2、§15 节首状态标注、新增 §18）、`SKILL.md`（版本 V2.1、前言、人像快捷口令、人像模块执行要点第 3、5、8 条、模块协作、Workflow 第 5 条、删除未来模块规划节、版本记录）、`references/prompt-template.md`（人像摄影与肤质约束标题 V1.2 → V1.3，真实人物默认保留身份特征与真实肤质，参考图前置验收补充真实人物原有特征不构成不通过）、`CHANGELOG.md`（本节）、`INSTALL-NOTES.md`（标题与 V2.1 说明）。备份见 （local backup, not included in this release）。本次为纯文本优化，不得宣称已经提升实际视频生成质量。详见 `CHANGELOG.md` V2.1。
-- V2.0（2026-12-03）：结构精简与重构。只保留三个核心模块：人像模块 Ultra-Realistic Portrait Engine V1.2、风景模块 Cinematic Landscape Engine V1.1、运镜模块 Cinematic Camera & Storyboard Engine V1.0，三个模块文件未修改。彻底移除 Wedding Director Engine V1.0（婚礼导演大师）：删除 `references/wedding-director.md`，删除主 SKILL.md 中的婚礼导演快捷口令、专业模块、模块协作中的婚礼分工与验收体系、Workflow 与 Output Contract 中的婚礼任务要求、Operating Rules 第 9 条中的婚礼相关约束，删除 `references/prompt-template.md` 中的“婚礼摄影与分镜约束”一节；music-video-director.md 与 quality-control.md 经检查不存在，无文件可删。三个模块之间的协同调用能力保留：按用户主要创作目标选择主模块，必要时读取辅助模块；中文快捷口令“启动人像大师”“启动风景大师”“启动运镜大师”继续有效；“启动婚礼导演”及相关自然语言触发不再有效。备份见 （local backup, not included in this release）。`cases/wedding-exp001/` 中的历史实验记录作为档案原样保留，未删除、未修改；历史版本记录（含 V1.6-dev 条目）作为版本历史保留在 CHANGELOG.md 与本节中。详见 `CHANGELOG.md` V2.0。
-- V1.6-dev（2026-12-02）：新增第四个专业模块 Wedding Director Engine V1.0（婚礼导演大师），模块文件 `references/wedding-director.md`，中文快捷口令“启动婚礼导演”。新增七种婚礼创作模式、六种美学风格库、Wedding Decision Engine（12 步内部检查流程）、故事叙事结构库（6 种）、情绪与叙事引擎、原创文字创作能力、双人物一致性管理、音乐优先与故事优先双工作流、Suno 音乐设计、剪映后期工作流、婚礼现场 Cue Sheet、生成时长与成本控制、婚礼专属 100 分验收体系。主技能版本 V1.5-dev → V1.6-dev。人像模块 V1.2、风景模块 V1.1 与运镜模块 V1.0 保持原样，核心模块文件未修改。备份见 （local backup, not included in this release）。婚礼导演 V1.0 暂不冻结，等待跨会话调用测试及首次实战验证。详见 `CHANGELOG.md`。
-- V1.5-dev（2026-12-02）：人像模块 Ultra-Realistic Portrait Engine V1.1 → V1.2，新增 Cinematic Clean Skin 用户专属审美模块（三肤质模式、不可突破的质量底线、参考图肤质前置验收、独立审美否决、100 分评分拆分与扣分规则、Clean Skin EXP-001 A/B 两阶段对照实验方案）。主技能版本 V1.4-dev → V1.5-dev。风景模块 V1.1 与运镜模块 V1.0 保持原样，未修改。备份见 （local backup, not included in this release）。V1.2 在 V1.5-dev 升级时暂不冻结，后于同日经 EXP-001-A、EXP-001-B、EXP-002 验收后标记为阶段性冻结。详见 `CHANGELOG.md`。
-- V1.4-dev（2026-12-02）：新增第三个专业模块 Cinematic Camera & Storyboard Engine V1.0（电影运镜与分镜大师），模块文件 `references/cinematic-camera-storyboard.md`，中文快捷口令“启动运镜大师”。新增景别体系（7 种）、运镜体系（13 类）、Camera Decision Engine（12 步）、电影叙事与构图、长视频自动分镜引擎（30/60/90/180 秒及自定义时长）、跨镜头一致性系统（Continuity Bible）、音乐与剪辑协作、运镜风险与成本控制（继承风景大师）、独立 100 分验收体系、模块协作（三分工）。人像模块 V1.1 与风景模块 V1.1 保持暂时冻结状态，核心模块文件未修改。本模块尚未经过正式实战验证，不得编造实验结论。备份见 （local backup, not included in this release）（技能自动发现范围之外）。详见 `CHANGELOG.md`。
-- V1.3-dev（2026-12-02）：风景模块 Cinematic Landscape Engine V1.0 → V1.1，依据 Landscape EXP-001 与 EXP-002 的实验结果升级。新增运镜风险控制机制（低/中/高三级）、参考图画幅一致性、运镜提示词优化、模型能力边界与实验限制、质量验收补充（视觉美感与指令执行准确性分别评价，动态待验收不计入已确认得分，艺术化地理场景不得作为真实地理还原证据）、成本控制（同一问题连续两次未改善时优先重新评估技术路线）。人像模块 V1.1 保持初步实战验收通过、暂时冻结状态，内容未修改。两次实验的原始记录保留在 `cases/`，未修改。备份见 （local backup, not included in this release）（技能自动发现范围之外）。详见 `CHANGELOG.md`。V1.1 已于同日人工验收通过，标记为阶段性可用、暂时冻结版本；精确运镜控制尚未通过实战验收，后续通过不同场景和原生画幅参考图继续积累实验经验。
-- V1.2-dev（2026-12-02）：新增第二个专业模块 Cinematic Landscape Engine V1.0（电影级风景与航拍大师），模块文件 `references/cinematic-landscape.md`，中文快捷口令“启动风景大师”，默认 10 秒、9:16 竖屏、Level 2 电影美学模式。新增模块协作规则：人像与风景同时出现时按主要创作目标选择主模块，不允许两个模块的运镜规则直接冲突。人像模块 V1.1 保持初步实战验收通过、暂时冻结状态，内容未修改。备份见 （local backup, not included in this release）（技能自动发现范围之外）。详见 `CHANGELOG.md`。
-- 中文快捷调用口令（2026-12-02）：仅修改主技能调用入口，新增“中文快捷调用口令”一节。主口令“启动人像大师”自动调用 Ultra-Realistic Portrait Engine V1.1，默认追求极致真实、极致细腻的摄影质感；同时支持“帮我制作一段超写实人像视频”等自然语言触发。未来新增专业模块时也应设置简单易记的中文快捷口令。人像模块 V1.1 核心规则未修改，仍为初步实战验收通过、暂时冻结状态。修改前已备份 `SKILL.md` 至 `backups/pre-shortcut-2026-12-02/`。详见 `CHANGELOG.md`。
-- V1.1-dev（2026-12-02）：纯文本升级。新增人像模块 Decision Engine、表演控制分级 Level 1–3，升级人像摄影规范，修复全局规则（禁止自动重新生成、禁止覆盖或删除原始素材提升至全局；长片“保证连贯”改为“尽可能保持连贯”；消除纯文本优先与参考图优先的歧义；正式对照实验必须归档）。模块版本同步为 V1.1。详见 `CHANGELOG.md`。
-- V1.0-dev（2026-12-02）：以 muse-video-prompt-skill 为底本建立独立技能，新增 Ultra-Realistic Portrait Engine V1.0。详见 `CHANGELOG.md`。备份见 `backups/v1.0-dev-2026-12-02/`。
+- **V2.4 (2026-12-03)**: Ultra-Realistic Portrait Engine V1.4 → V1.5 Emotional Realism Edition; bổ sung sáu khả năng về tính chân thực cảm xúc và kiểm tra tính đầy đủ prompt. V1.5 chưa đóng băng, đang chờ xác minh thực chiến. Module phong cảnh V1.1, camera movement V1.0 và logic cốt lõi Life Documentary V1.0 không đổi.
+- **V2.3 (2026-12-03)**: Life Documentary Engine V1.0 qua xác minh thực chiến sơ bộ EXP-LIFE-006 (95/100 theo đánh giá chủ quan của người dùng), chưa đóng băng và không khẳng định mọi khả năng đã ổn định.
+- **V2.3-dev (2026-12-03)**: thêm Life Documentary Engine V1.0 với sáu chế độ sáng tạo, Life Decision Engine, hành vi tự nhiên/tương tác vật lý, quay tài liệu, hình ảnh thời đại và âm thanh môi trường nguyên bản.
+- **V2.2 (2026-12-03)**: module chân dung V1.3 → V1.4 Natural Performance Edition; tái cấu trúc diễn xuất thành Level 1 Strict Control, Level 2 Natural Performance và Level 3 Cinematic Performance.
+- **V2.1 (2026-12-03)**: module chân dung V1.2 → V1.3 Efficiency Edition; đơn giản hóa xác nhận nhu cầu, tách workflow sáng tạo hằng ngày khỏi quy trình thử nghiệm chuyên nghiệp và dùng frame extraction thích ứng.
+- **V2.0 (2026-12-03)**: tinh giản cấu trúc, chỉ giữ ba module lõi chân dung/phong cảnh/camera movement; loại bỏ Wedding Director Engine V1.0.
+- **V1.6-dev (2026-12-02)**: từng thêm Wedding Director Engine V1.0; module này đã bị loại bỏ ở V2.0.
+- **V1.5-dev (2026-12-02)**: module chân dung V1.1 → V1.2; thêm hệ thống thẩm mỹ chất da Cinematic Clean Skin (Clean Skin, Natural Skin, Luxury Beauty).
+- **V1.4-dev (2026-12-02)**: thêm Cinematic Camera & Storyboard Engine V1.0.
+- **V1.3-dev (2026-12-02)**: module phong cảnh V1.0 → V1.1; bổ sung phân loại rủi ro camera movement, nhất quán khung hình ảnh tham khảo, tối ưu prompt và ranh giới khả năng.
+- **V1.2-dev (2026-12-02)**: thêm Cinematic Landscape Engine V1.0.
+- **V1.1-dev (2026-12-02)**: nâng cấp thuần văn bản đầu tiên.
+
+Chi tiết đầy đủ xem `CHANGELOG.md`. Mọi nâng cấp đều là thay đổi văn bản, không tự nó chứng minh chất lượng tạo video thực tế đã cải thiện.

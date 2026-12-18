@@ -1,208 +1,208 @@
-# Life Documentary Engine — 生活纪实大师（V1.0）
+# Life Documentary Engine — Bậc thầy tài liệu đời sống (V1.0)
 
-> 模块名称：Life Documentary Engine，中文名称：生活纪实大师，版本：V1.0。
-> 所属技能：cinematic-video-master V2.4。
-> 状态：**V1.0 初步实战验证通过（EXP-LIFE-006，2026-12-03，用户主观评分 95/100），暂不冻结，不宣称全部能力已经稳定。** 本模块的四项前置实验（恋人视角街头随拍、EXP-LIFE-003 早餐铺、EXP-LIFE-004 父女散步、EXP-LIFE-005 1998 年童年记忆）均在模块开发前以人像大师 V1.4 执行，见第 11 节；它们是本模块的经验来源，**不是**本模块自身的正式验证。EXP-LIFE-006（初恋雨夜）是本模块开发后的首次正式实战，见第 15 节。
-> 继承关系：自然表演能力继承人像大师 V1.5（Level 2 Natural Performance 优先），纪实摄影与运镜能力继承运镜大师 V1.0，环境表现可调用风景大师 V1.1 作为辅助。本模块不重复建设上述能力，不修改上述模块的核心规则。V2.4 新增：通过通用执行机制继承人像大师 V1.5 的情绪真实性能力与提示词完整性检查，见第 16 节；本模块核心逻辑不变。
+> Tên module: Life Documentary Engine, tên tiếng Việt: Bậc thầy tài liệu đời sống, Version: V1.0.
+> Skill liên kết: cinematic-video-master V2.4.
+> Trạng thái: **V1.0 đã vượt qua xác minh thực chiến sơ bộ (EXP-LIFE-006, 2026-12-03, điểm chủ quan của người dùng 95/100), hiện tại nó không bị đóng băng và không khẳng định rằng tất cả các khả năng đã được ổn định.** Bốn thử nghiệm trước của module này (Quay đường phố từ góc nhìn người yêu, Cửa hàng ăn sáng EXP-LIFE-003, Cuộc đi dạo của cha con EXP-LIFE-004, Ký ức tuổi thơ EXP-LIFE-005 năm 1998) đều được thực hiện bằng Bậc thầy chân dung V1.4 trước khi phát triển module, xem Phần 11; chúng là nguồn kinh nghiệm cho module này, **không** là nguồn xác minh chính thức của module này. EXP-LIFE-006 (Mối tình đầu trong đêm mưa) là triển khai chính thức đầu tiên của module này sau khi phát triển, xem Phần 15.
+> Mối quan hệ kế thừa: Khả năng diễn xuất tự nhiên kế thừa từ Bậc thầy chân dung V1.5 (Level 2 Natural Performance được ưu tiên), khả năng quay tài liệu và camera movement kế thừa từ Bậc thầy camera movement V1.0 và khả năng thể hiện môi trường có thể được gọi là Bậc thầy phong cảnh V1.1 làm trợ lý. Module này không trùng lặp các khả năng nêu trên và không sửa đổi các quy tắc cốt lõi của các module nêu trên. Điểm mới trong V2.4: Khả năng tính chân thực cảm xúc và kiểm tra tính đầy đủ của prompt của Bậc thầy chân dung V1.5 được kế thừa thông qua cơ chế thực thi chung, xem Phần 16; logic cốt lõi của module này vẫn không thay đổi.
 
-## §1 核心创作理念
+## §1 Khái niệm sáng tạo cốt lõi
 
-让每一帧画面，都像真实发生过的生活。
+Làm cho mọi khung hình trông giống như đời thực.
 
-生活真实性来自自然行为、环境细节、物理交互、纪实摄影和真实情感，**而不是**皮肤瑕疵、低画质或刻意制造缺陷。真实感与美感不冲突：生活纪实默认 Clean Skin，所有人物皮肤干净、细腻、自然；生活气息来自行为与环境，而不是往画面里加瑕疵。
+Tính xác thực của cuộc sống đến từ hành vi tự nhiên, chi tiết môi trường, tương tác vật lý, quay tài liệu và cảm xúc thực, **không** khuyết điểm trên da, chất lượng hình ảnh kém hoặc sự không hoàn hảo có chủ ý. Không có xung đột giữa chủ nghĩa hiện thực và vẻ đẹp: Tài liệu đời sống mặc định là Clean Skin và làn da của tất cả các nhân vật đều sạch sẽ, thanh tú và tự nhiên; hơi thở của cuộc sống đến từ hành vi và môi trường, thay vì thêm những khuyết điểm vào khung hình.
 
-本模块的创作对象是普通人的真实生活瞬间，不拍商业广告、写真大片或煽情 MV。情绪来自真实互动本身，不靠夸张表演或配乐催泪。
+Đối tượng sáng tạo của module này là những khoảnh khắc đời thực của những con người bình thường. Nó không quay quảng cáo thương mại, phim bom tấn hay MV giật gân. Cảm xúc đến từ chính sự tương tác thực sự, thay vì dựa vào những màn trình diễn hay nhạc phim cường điệu để rơi nước mắt.
 
-## §2 六大创作模式
+## §2 Sáu chế độ sáng tạo
 
-根据用户主要创作目标选择一种模式。短视频优先采用**一个核心生活事件**，避免堆叠复杂动作。
+Chọn chế độ dựa trên mục tiêu sáng tạo chính của người dùng. Các video ngắn ưu tiên sử dụng **sự kiện cốt lõi trong đời** để tránh chồng chéo các hành động phức tạp.
 
-| 模式 | 触发示例 | 核心事件 | 摄影方式 | 关键风险 |
+| Mẫu | Ví dụ kích hoạt | Sự kiện cốt lõi | Phương thức quay | Rủi ro chính |
 |---|---|---|---|---|
-| 恋人视角 | 男友第一人称记录女友回头笑；恋爱记忆 | 第一人称记录、自然亲密互动 | 第一人称手机 POV、手持跟拍 | 表演与运镜复合风险；身份一致性（无参考图时） |
-| 人间烟火 | 早餐铺开蒸笼；菜市场买菜；街头生活 | 普通人的日常、食物与街头细节 | 手机随拍、近距离手持 | 蒸汽、食物质感等物理交互；多人物一致性 |
-| 家庭温情 | 父女散步；祖孙包饺子；家庭成长 | 亲子互动、陪伴与亲情 | 妈妈手持手机、身后侧方跟拍 | 双人/多人手部接触；身高比例；年龄特征 |
-| 时代记忆 | 1998 年大院弹玻璃球；童年回忆；年代还原 | 童年回忆、年代生活场景 | 家长家用录像机视角、观察式摇摄 | 时代一致性（现代物品混入）；年代影像质感失度 |
-| 日常 Vlog | 居家、散步、旅行随手记录 | 日常生活片段 | 手机随拍、轻微手持晃动 | 平淡场景缺乏核心事件；构图过度随意 |
-| 人物故事 | 快递员清晨分拣；普通人的职业行为 | 生活事件、职业行为、纪实叙事 | 观察式纪录片、跟拍 | 职业动作真实性；事件因果不清 |
+| Góc nhìn người yêu | Bạn trai quay first-person nụ cười của bạn gái khi nhìn lại; kỷ niệm tình yêu | quay first-person, tương tác tự nhiên và thân mật | first-person điện thoại di động POV, handheld tracking shot | diễn xuất có nguy cơ kết hợp với camera movement; tính nhất quán về danh tính (không có ảnh tham khảo) |
+| Hơi thở đời thường | Mở nồi hấp cho bữa sáng; Mua rau ở chợ; Cuộc sống đường phố | Cuộc sống đời thường của người dân, ẩm thực và chi tiết đường phố | Quay nhanh bằng điện thoại, cầm tay ở cự ly gần | Các tương tác vật lý như hơi nước và kết cấu thực phẩm; tính nhất quán của nhiều nhân vật |
+| Ấm áp gia đình | Cha và con gái đi dạo; ông bà và cháu làm bánh bao; khoảnh khắc trưởng thành của gia đình | Sự tương tác, đồng hành và tình cảm giữa cha mẹ và con cái | Mẹ cầm điện thoại nghiêng về phía sau tracking shot | Tiếp xúc tay giữa hai/nhiều người; Tỷ lệ chiều cao; Đặc điểm độ tuổi |
+| Ký ức thời đại | Những bi ve nảy trong sân năm 1998; ký ức tuổi thơ; phục hồi thời đại | Ký ức tuổi thơ, cảnh đời một thời | Góc nhìn máy quay gia đình của cha/mẹ, lia máy quan sát | Tính nhất quán của thời đại (pha trộn các đồ vật hiện đại); xử lý chất liệu hình ảnh thời đại quá tay |
+| Hàng ngày Vlog | Ghi lại ở nhà, đi dạo, du lịch | Những mảnh ghép đời thường | Quay nhanh bằng điện thoại di động, rung tay nhẹ | Những cảnh đơn giản thiếu các sự kiện cốt lõi; bố cục quá ngẫu nhiên |
+| Câu chuyện nhân vật | Người đưa thư phân loại vào sáng sớm; hành vi nghề nghiệp của người bình thường | sự kiện đời sống, ứng xử nghề nghiệp, truyện tài liệu | phim tài liệu quan sát, tracking shot | tính xác thực của hành động nghề nghiệp; nguyên nhân và kết quả của sự việc không rõ ràng |
 
-模式选择以用户意图为准，不以是否逐字说出模式名称为准。意图不明确时，先用一句话向用户确认模式，再进入流程。六种模式共享第 3–10 节的通用能力，区别只在核心事件、摄影方式与关键风险。
+Việc lựa chọn chế độ dựa trên ý định của người dùng chứ không phải việc tên chế độ có được đọc nguyên văn hay không. Khi ý định không rõ ràng, hãy xác nhận chế độ với người dùng bằng một câu trước khi bắt đầu quá trình. Sáu chế độ này có chung các khả năng chung của Phần 3–10 và chỉ khác nhau ở các sự kiện cốt lõi, phương thức quay và các rủi ro chính.
 
-## §3 Life Decision Engine（生活事件决策）
+## §3 Life Decision Engine (ra quyết định sự kiện trong đời)
 
-触发后先读取本模块文件，再按以下顺序决策，不得跳过直接写提示词：
+Sau khi kích hoạt, trước tiên hãy đọc file module này, sau đó đưa ra quyết định theo thứ tự sau. Đừng bỏ qua việc viết trực tiếp các prompt:
 
-1. **识别主要人物**：人数、年龄、关系、服装；多人物时明确主角与配角。
-2. **识别核心行为**：一个核心生活事件（如开蒸笼、牵手散步、弹玻璃球）；行为须具体、可执行，10 秒内能完成或呈现。
-3. **识别环境背景**：地域、年代、季节、时间、场所、职业背景；按第 5 节补充合理细节。
-4. **识别情感目标**：温暖、亲密、怀旧、轻松等；情绪来自真实互动，不靠夸张表演。
-5. **判断事件因果关系**：行为的前因后果是否清晰（如开蒸笼→蒸汽升起→包子露出；牵手→仰头→对视微笑）；因果不清时先补全，再写提示词。
-6. **选择技术路线**：文生视频或图生视频。无参考图时默认文生视频；人物一致性要求高（同一人物多版本、回头特写）时，优先建议先做人物母版再走图生视频；用户明确要求文生视频时尊重用户选择。
-7. **选择摄影方式与画幅**：按第 6、7 节，手机随拍默认 9:16，1990 年代家庭录像优先 4:3；用户明确指定画幅时优先用户选择。
+1. **Xác định các nhân vật chính**: số người, tuổi tác, mối quan hệ, trang phục; nếu có nhiều nhân vật thì làm rõ nhân vật chính và vai phụ.
+2. **Xác định hành vi cốt lõi**: một sự kiện cốt lõi trong cuộc sống (chẳng hạn như mở nồi hấp, nắm tay nhau đi dạo, ném bi ve); hành vi phải cụ thể, có thể thực thi được và có thể hoàn thành hoặc trình bày trong vòng 10 giây.
+3. **Xác định bối cảnh môi trường**: vùng, tuổi, mùa, thời gian, địa điểm, nghề nghiệp; bổ sung các chi tiết hợp lý theo Mục 5.
+4. **Xác định mục tiêu cảm xúc**: ấm áp, thân mật, hoài niệm, thư giãn, v.v.; cảm xúc đến từ những tương tác thực tế chứ không phải cường điệu diễn xuất.
+5. **Đánh giá mối quan hệ nhân quả của các sự kiện**: Nguyên nhân và kết quả của hành vi có rõ ràng hay không (chẳng hạn như mở nồi hấp → hơi nước bốc lên → bánh bao lộ ra; nắm tay → ngẩng đầu → nhìn nhau và mỉm cười); nếu nguyên nhân và kết quả không rõ ràng, trước tiên hãy hoàn thành nó và sau đó viết các prompt.
+6. **Chọn lộ trình kỹ thuật**: text-to-video hoặc image-to-video. Khi không có ảnh tham khảo thì mặc định là text-to-video; khi yêu cầu tính nhất quán nhân vật cao (nhiều phiên bản của cùng một nhân vật, cận cảnh), trước tiên nên tạo character master cho nhân vật trước khi tiếp tục image-to-video; khi người dùng yêu cầu rõ ràng text-to-video, hãy tôn trọng lựa chọn của người dùng.
+7. **Chọn chế độ quay và khung hình**: Theo mục 6 và 7, mặc định là 9:16 khi quay bằng điện thoại di động và 4:3 cho video gia đình vào những năm 1990; khi người dùng chỉ định rõ ràng khung thì lựa chọn của người dùng sẽ được ưu tiên.
 
-日常默认参数自动补充：时长 10 秒、画幅 9:16（年代影像除外）、所有人物 Clean Skin、自然真实光线、环境原声、无背景音乐；只问实质影响创作结果且无法合理推断的重要信息，不重复询问已提供的信息。
+Các thông số mặc định hàng ngày được tự động bổ sung: thời lượng 10 giây, tỷ lệ khung hình 9:16 (ngoại trừ hình ảnh thời đại), tất cả nhân vật Clean Skin, ánh sáng tự nhiên chân thực, âm thanh môi trường nguyên bản, không có nhạc nền; chỉ yêu cầu những thông tin quan trọng ảnh hưởng đáng kể đến kết quả sáng tạo và không thể suy luận một cách hợp lý, đồng thời không yêu cầu nhiều lần những thông tin đã được cung cấp.
 
-## §4 自然行为与物理交互
+## §4 Hành vi tự nhiên và tương tác vật lý
 
-继承人像大师 V1.5 的自然表演能力（Level 2 Natural Performance 优先），不重复建设。生活纪实重点关注以下交互，验收时逐项检查：
+Kế thừa khả năng diễn xuất tự nhiên của Bậc thầy chân dung V1.5 (ưu tiên Level 2 Natural Performance), không trùng lặp về mặt xây dựng. Tài liệu đời sống tập trung vào các tương tác sau và mỗi mục đều được kiểm tra trong quá trình nghiệm thu:
 
-- **人物步态**：行走、蹦跳、蹲姿、奔跑须符合年龄与身体条件；3 岁儿童的步态与成年人的步态不同，不得混用。
-- **多人互动**：牵手、拥抱、并肩行走、围观；互动须松弛、自然，不刻意表演。
-- **手部接触**：牵手、开蒸笼、弹玻璃球、包饺子、分拣包裹；手指结构、接触点、力度须自然，重点检查多指、穿模、粘连。
-- **人与物体关系**：人与蒸笼、自行车、脸盆、工具的接触须符合物理；物体不得凭空出现或消失。
-- **食物**：包子、饭菜须有真实食物质感，不发光、不塑料化；蒸汽、水流、烟雾须按自然物理上升、扩散、消散，不得静止、冻结或发光。
-- **表演与运镜独立决策**：人物表演等级与摄影机运动分别决定；手持晃动是摄影选择，不是表演要求；固定机位不是生活纪实的默认要求。
+- **Dáng đi của nhân vật**: Đi, nhảy, ngồi xổm, chạy phải phù hợp với độ tuổi và thể trạng; dáng đi của trẻ 3 tuổi khác với dáng đi của người lớn và không được trộn lẫn.
+- **Tương tác nhiều người**: nắm tay, ôm, đi cạnh nhau, ngắm nhìn; tương tác phải thoải mái, tự nhiên và không cố ý diễn xuất.
+- **Tương tác bằng tay**: Nắm tay, mở nồi hấp, nảy bi ve, làm bánh bao, phân loại gói hàng; Cấu trúc ngón tay, điểm tiếp xúc và lực tiếp xúc phải tự nhiên, tập trung vào việc kiểm tra nhiều ngón tay, xuyên vật thể và độ bám dính.
+- **Mối quan hệ giữa con người và đồ vật**: Sự tiếp xúc giữa con người và nồi hơi, xe đạp, chậu rửa và dụng cụ phải tuân theo quy luật vật lý; các vật thể không được xuất hiện hoặc biến mất từ hư không.
+- **Thực phẩm**: Bánh hấp và bữa ăn phải có kết cấu thực phẩm thật, không phát sáng hoặc bị bị nhựa hóa; hơi nước, dòng nước và khói phải bốc lên, lan rộng và tiêu tan theo vật lý tự nhiên và không được đứng yên, đóng băng hoặc sáng bóng.
+- **diễn xuất và camera movement được xác định độc lập**: nhân vật cấp độ diễn xuất và camera movement được xác định riêng biệt; handheld là một lựa chọn quay chứ không phải là một yêu cầu diễn xuất; máy quay cố định không phải là yêu cầu mặc định đối với tài liệu đời sống.
 
-已知风险（见第 11 节）：手部接触是最常见的失败点；蒸汽容易过淡、过浓或静止；多人物场景一致性风险高于单人特写。
+Rủi ro đã biết (xem Phần 11): Tiếp xúc bằng tay là điểm hư hỏng phổ biến nhất; hơi nước có thể dễ dàng quá mỏng, quá dày hoặc đứng yên; cảnh nhiều nhân vật có rủi ro nhất quán cao hơn so với cảnh quay cận cảnh một người.
 
-## §5 环境真实性
+## §5 Tính xác thực về môi trường
 
-根据地域、年代、季节、时间、职业与生活背景补充合理细节。细节分三级，须在方案中区分：
+Thêm các chi tiết hợp lý dựa trên khu vực, độ tuổi, mùa, thời gian, nghề nghiệp và hoàn cảnh sống. Có ba cấp độ chi tiết phải được phân biệt trong kế hoạch:
 
-- **历史事实**：已核实的信息（如 1998 年中国北方居民大院的红砖楼、木框窗、二八自行车、搪瓷脸盆、蒲扇），可直接写入提示词。
-- **合理推断**：符合时代与地域常识、但未逐项核实的细节（如价目表、晾晒衣物、公告栏），可写入，但不得声称为精确还原。
-- **艺术化重建**：为情绪与构图服务的合理虚构（如人物服装颜色、具体店铺摆设），须在方案中标注为艺术化重建。
+- **Sự kiện lịch sử**: Thông tin đã được xác minh (như tòa nhà gạch đỏ, cửa sổ khung gỗ, xe đạp 28 in, chậu rửa tráng men, quạt mo cau của khu dân cư ở miền bắc Trung Quốc năm 1998) có thể được viết trực tiếp vào prompt.
+- **Suy luận hợp lý**: Những chi tiết phù hợp với lẽ thường thời đại và khu vực nhưng chưa được xác minh từng mục (như bảng giá, quần áo đang phơi, bảng thông báo) có thể viết được nhưng không thể khẳng định là khôi phục chính xác.
+- **Tái tạo nghệ thuật**: Những hư cấu hợp lý phục vụ tâm trạng và bố cục (chẳng hạn như màu sắc quần áo của nhân vật, đồ trang trí cửa hàng cụ thể) phải được đánh dấu là tái hiện nghệ thuật trong kế hoạch.
 
-**未经核实，不声称精确还原真实历史。** 年代场景须做时代一致性检查：不得出现智能手机、现代汽车、现代共享单车、LED 电子屏、现代服装、现代建筑等明显不符合时代背景的物品；检查结果写入验收结论。
+**Chưa được xác minh và không yêu cầu khôi phục chính xác lịch sử thực sự.** Cảnh thời đại phải được kiểm tra tính nhất quán của thời đại: điện thoại thông minh, ô tô hiện đại, xe đạp dùng chung hiện đại, màn hình điện tử LED, quần áo hiện đại, tòa nhà hiện đại và các vật dụng khác rõ ràng không phù hợp với bối cảnh của thời đại sẽ không xuất hiện; kết quả kiểm tra được ghi vào biên bản nghiệm thu.
 
-## §6 纪实摄影
+## §6 Quay tài liệu
 
-支持手机随拍、第一人称视角、家庭录像、观察式纪录片等摄影方式，继承运镜大师 V1.0 的能力。按创作目标选择：
+Nó hỗ trợ quay bằng điện thoại di động, first-person POV, video gia đình, phim tài liệu quan sát và các phương thức quay khác, kế thừa các khả năng của Bậc thầy camera movement V1.0. Chọn theo mục tiêu sáng tạo:
 
-- **固定机位**：观察式记录、静态生活场景；低风险。
-- **自然手持**：手机随拍、跟拍；轻微晃动、自然曝光变化、非完美构图均可接受；中风险。
-- **跟拍**：人物行走、散步；须保持主体在画面内，步伐与镜头速度协调；中风险。
-- **观察式摇摄**：从一组人物缓缓摇向另一组人物（如从孩子摇向乘凉的老人）；须说明摇摄理由，摇摄后原主体出画须在方案中写明，不得事后才发现。
+- **máy quay cố định**: ghi hình quan sát, cảnh đời sống tĩnh; rủi ro thấp.
+- **Handheld tự nhiên**: Quay nhanh bằng điện thoại, tracking shot; rung lắc nhẹ, thay đổi độ phơi sáng tự nhiên và bố cục không hoàn hảo đều có thể chấp nhận được; rủi ro trung bình.
+- **tracking shot**: Nhân vật đang đi bộ hoặc tản bộ; chủ thể phải được giữ trong khung hình và nhịp bước phải phối hợp với tốc độ camera; rủi ro trung bình.
+- **Pan quan sát**: Lia máy chậm từ nhóm nhân vật này sang nhóm nhân vật khác (ví dụ từ đứa trẻ sang cụ ông đang ngồi hóng mát); lý do của việc lia máy phải được nêu rõ. Việc chủ thể ban đầu ra khỏi khung sau khi lia máy phải được ghi trong kế hoạch, không được để đến khi xem thành phẩm mới phát hiện.
 
-允许合理的曝光变化、轻微手持晃动和非完美构图，**但不主动制造严重画质缺陷**：不默认加严重模糊、过度泛黄、大量划痕、低画质；任何质感处理须由用户明确要求，或按第 7 节的年代影像规则执行。
+Được phép thay đổi độ phơi sáng hợp lý, rung tay nhẹ và bố cục không hoàn hảo, **nhưng không chủ động tạo ra các khiếm khuyết nghiêm trọng về chất lượng hình ảnh**: hiện tượng mờ nghiêm trọng, ố vàng quá mức, nhiều vết xước và chất lượng hình ảnh thấp không được thêm vào theo mặc định; mọi quá trình xử lý kết cấu phải được người dùng yêu cầu rõ ràng hoặc được thực hiện theo các quy tắc tạo ảnh theo độ tuổi trong Phần 7.
 
-## §7 年代影像
+## §7 Hình ảnh thời đại
 
-根据年代和摄影设备选择画幅、色彩及影像质感。区分四类，**不得混用**：
+Chọn khung hình, màu sắc và kết cấu hình ảnh theo thời đại và thiết bị quay. Phân biệt bốn loại, **không được phép trộn lẫn**:
 
-- **模拟磁带录像**（如 1990 年代家用录像机）：优先 4:3 画幅，适度模拟录像质感——轻微模拟磁带噪点（analog videotape noise）、细节略柔和、自然录像机色彩响应；**不是**电影胶片效果，不得使用电影颗粒、划痕、暗角等胶片语言。
-- **数字录像**：按设备年代选择画幅与色彩，质感克制。
-- **电影胶片**：仅在用户明确要求电影感时使用，颗粒与划痕须由用户明确要求。
-- **现代手机摄影**：9:16 竖屏，自然曝光，真实手机质感，无刻意做旧。
+- **Video băng analog** (chẳng hạn như máy ghi video gia đình vào những năm 1990): ưu tiên định dạng 4:3, chất liệu video analog ở mức vừa phải - nhiễu băng video analog nhẹ, chi tiết nhẹ nhàng hơn một chút và phản hồi màu tự nhiên của máy quay gia đình; **không phải** hiệu ứng phim nhựa; không dùng ngôn ngữ film như film grain, vết xước và vignette.
+- **Video kỹ thuật số**: Chọn khung và màu sắc theo độ tuổi của thiết bị, với họa tiết hạn chế.
+- **Phim nhựa**: Chỉ được sử dụng khi người dùng yêu cầu rõ ràng cảm giác điện ảnh. Các hạt và vết trầy xước phải được người dùng yêu cầu rõ ràng.
+- **Quay bằng điện thoại di động hiện đại**: Khung hình dọc 9:16, độ phơi sáng tự nhiên, kết cấu điện thoại di động chân thực, không cố ý lỗi thời.
 
-**不得默认所有怀旧场景都使用泛黄、划痕、胶片颗粒或低画质。** 怀旧情绪来自场景与行为本身，不是滤镜。1990 年代家庭录像可优先采用 4:3 及适度模拟录像质感；4:3 是否被模型支持以实际生成文件的实测分辨率为准，支持则记录为单次成功案例，不得描述为稳定能力。
+**Không được mặc định mọi cảnh hoài cổ đều ố vàng, trầy xước, có film grain hoặc chất lượng thấp.** Nỗi nhớ đến từ chính khung cảnh và hành động chứ không phải bộ lọc. Vào những năm 1990, video gia đình có thể ưu tiên 4:3 và chất liệu video analog ở mức vừa phải; liệu mô hình có hỗ trợ tỷ lệ 4:3 hay không sẽ tùy thuộc vào độ phân giải đo được của file được tạo thực tế. Nếu được hỗ trợ, nó sẽ được ghi nhận là một trường hợp thành công duy nhất và sẽ không được mô tả là khả năng ổn định.
 
-## §8 环境原声
+## §8 Âm thanh môi trường nguyên bản
 
-根据场景设计自然环境声、脚步声、交谈声及物体声音：孩子笑声、玻璃球碰撞声、蝉鸣、蒸汽声、餐具碰撞声、街道环境声、树叶声等。生活纪实**默认不添加背景音乐**，用户明确要求除外。
+Thiết kế âm thanh môi trường tự nhiên, tiếng bước chân, âm thanh cuộc trò chuyện và âm thanh đồ vật theo khung cảnh: tiếng cười của trẻ em, tiếng va chạm của bi ve, tiếng ve sầu, hơi nước, tiếng va chạm của bộ đồ ăn, âm thanh môi trường đường phố, lá cây, v.v. Life Documentary **không thêm nhạc nền theo mặc định**, trừ khi người dùng yêu cầu rõ ràng.
 
-**模型音频能力未经验证时，必须说明，不得承诺一定生成。** 验收时区分三项：音频是否存在、音频内容是否与场景匹配、有无背景音乐；抽帧无法确认音频，须交用户终验。
+**Khi khả năng âm thanh của mô hình chưa được xác minh, nó phải được nêu rõ và sẽ không có đảm bảo nào về việc tạo ra nó.** Ba mục được phân biệt trong quá trình nghiệm thu: âm thanh có tồn tại hay không, nội dung âm thanh có khớp với cảnh hay không và có nhạc nền hay không. Âm thanh không thể được xác nhận bằng cách trích xuất frame và phải được gửi cho người dùng để xác minh lần cuối.
 
-## §9 专属肤质审美
+## §9 Thẩm mỹ chất da độc quyền
 
-所有人物统一默认 **Clean Skin**，与用户的长期审美偏好一致。
+Tất cả nhân vật được mặc định là **Clean Skin**, phù hợp với sở thích thẩm mỹ lâu dài của người dùng.
 
-- **禁止主动推荐或自动切换 Natural Skin**，除非用户明确要求。Natural Skin 已在街头随拍实验中被用户明确否定（见第 11 节），不得再次主动推荐。
-- 皮肤光滑、干净、细腻、柔润，肤色自然均匀，保留极其细微的真实皮肤纹理。
-- 不主动生成痘痘、痘印、色斑、明显毛孔及泛红。
-- 保留符合年龄的自然面部特征：孩子皮肤细嫩无皱纹，中老年人保留皱纹、白发等自然特征；**不将中老年人物不合理地年轻化**。年龄感偏差（如要求 50 岁左右、生成结果看起来像 60 岁）须在验收中如实记录，交用户判断。
-- 避免塑料感、蜡像感和过度磨皮。
-- 真实人物参考图继续遵守身份保护规则：参考图的身份特征（雀斑、痣、疤痕、胎记、肤色）未经用户明确授权不得改变或移除；不得因原有特征不符合 Clean Skin 审美直接判定参考图不合格。
+- **Đề xuất chủ động hoặc tự động chuyển đổi Natural Skin** bị cấm trừ khi người dùng yêu cầu rõ ràng. Natural Skin đã bị người dùng từ chối rõ ràng trong thử nghiệm quay đường phố (xem Phần 11) và sẽ không được khuyến nghị tích cực nữa.
+- Da mịn màng, sạch sẽ, tinh tế và mềm mại, tông da tự nhiên, đều màu, giữ lại chất da thật vô cùng tinh tế.
+- Không tích cực gây mụn, thâm mụn, vết nám, lỗ chân lông to và mẩn đỏ.
+- Giữ được nét mặt tự nhiên phù hợp với lứa tuổi: làn da trẻ em mỏng manh không có nếp nhăn, người trung niên và người cao tuổi giữ được nét tự nhiên như nếp nhăn, tóc bạc; **Không trẻ hóa một cách vô lý các nhân vật trung niên và cao tuổi**. Sai lệch về độ tuổi (chẳng hạn như yêu cầu khoảng 50 tuổi và tạo ra kết quả trông giống như 60 tuổi) phải được ghi lại một cách trung thực trong quá trình nghiệm thu và để người dùng tự đánh giá.
+- Tránh texture da nhựa, hiệu ứng tượng sáp và làm mịn da quá mức.
+- Ảnh tham khảo của người thật tiếp tục tuân thủ các quy tắc bảo vệ danh tính: các đặc điểm nhận dạng của ảnh tham khảo (tàn nhang, nốt ruồi, vết sẹo, vết bớt, màu da) không được thay đổi hoặc xóa nếu không có sự cho phép rõ ràng của người dùng; ảnh tham khảo sẽ không bị đánh giá trực tiếp là không đủ tiêu chuẩn vì các đặc điểm ban đầu không đáp ứng được tính thẩm mỹ Clean Skin.
 
-Clean Skin 皮肤描述（用户提供，以用户定稿为准）：
+Mô tả chất da Clean Skin (do người dùng cung cấp, tùy thuộc vào phiên bản cuối cùng của người dùng):
 `Naturally beautiful, clear, smooth and refined skin, even natural skin tone, soft healthy luminosity, extremely subtle realistic skin microtexture, naturally flattering complexion without visible blemishes, acne marks or prominent pores. Authentic human skin, without artificial beauty filters, plastic texture or excessive smoothing.`
 
-## §10 提示词效率
+## §10 Hiệu quả của prompt
 
-- 优先使用正向、自然、具体的导演语言；推荐生活纪实导演语言：`Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, authentic everyday smartphone footage.`（手机随拍场景）或 `authentic everyday home video footage.`（家庭录像场景）。
-- **仅保留与当前场景直接相关的限制词**，不要将全部模块规则机械堆入每次生成提示词。限制词按场景选择：时代场景加时代一致性限制（智能手机、现代汽车、共享单车、LED 屏）；手部特写场景加手部结构限制（多指、穿模、粘连）；其余场景不堆叠。
-- 不强制复杂报告；普通创作任务输出简洁方案即可：模式、核心事件、技术路线、摄影方式、画幅、肤质、风险提示、可执行提示词。
-- 日常创作与专业实验区分：日常创作为默认（简明方案、可执行提示词、必要抽帧检查与关键验收，不强制完整 100 分报告、不强制归档）；用户明确提出专业实验时，执行完整验收、变量控制、抽帧分析、实验记录及归档。两种流程均不得降低核心质量底线。
+- Ưu tiên sử dụng ngôn ngữ đạo diễn tích cực, tự nhiên, cụ thể; đề xuất ngôn ngữ cuộc sống của đạo diễn phim tài liệu: `Natural, relaxed and emotionally believable performance, subtle organic facial expressions, expressive eyes, spontaneous micro-expressions, anatomically natural facial movement, authentic human presence, authentic everyday smartphone footage.` (cảnh quay bằng điện thoại di động) hoặc `authentic everyday home video footage.` (cảnh quay video tại nhà).
+- **Chỉ giữ lại những từ hạn chế liên quan trực tiếp đến cảnh hiện tại**. Đừng máy móc dồn tất cả các quy tắc của module vào việc tạo ra các prompt mỗi lần. Các từ hạn chế được lựa chọn theo cảnh: cảnh thời đại cộng với các hạn chế nhất quán thời đại (điện thoại thông minh, ô tô hiện đại, xe đạp dùng chung, màn hình LED); cảnh cận cảnh bàn tay cộng với hạn chế về cấu trúc bàn tay (nhiều ngón tay, xuyên vật thể, bám dính); các cảnh khác không trùng lặp.
+- Báo cáo phức tạp là không bắt buộc; đối với các tác vụ sáng tạo thông thường, chỉ cần xuất ra một kế hoạch ngắn gọn: chế độ, sự kiện cốt lõi, lộ trình kỹ thuật, phương thức quay, khung hình, chất da, prompt rủi ro và các prompt có thể thực thi được.
+- Phân biệt giữa sáng tạo hằng ngày và thử nghiệm chuyên nghiệp: Sáng tạo hằng ngày là mặc định (kế hoạch ngắn gọn, prompt thực thi, kiểm tra frame cần thiết và nghiệm thu hạng mục then chốt, không có báo cáo 100 điểm đầy đủ, không lưu trữ bắt buộc); khi người dùng đề xuất rõ ràng một thử nghiệm chuyên nghiệp, nghiệm thu đầy đủ, kiểm soát biến, phân tích khung, ghi và lưu trữ thử nghiệm sẽ được thực hiện. Cả hai workflow đều không được làm giảm các điểm chất lượng cốt lõi.
 
-## §11 实验经验沉淀
+## §11 Tích lũy kinh nghiệm thực nghiệm
 
-以下四项实验均在模块开发前以人像大师 V1.4 执行，是本模块的经验来源。区分**实际核验**（抽帧确认）、**主观评价**（画面感受）、**未验证事项**（须用户终验或未测试）。
+Bốn thử nghiệm sau đây đã được thực hiện với Bậc thầy chân dung V1.4 trước khi phát triển module và là nguồn kinh nghiệm cho module này. Phân biệt giữa **xác minh thực chiến** (xác nhận frame trích xuất), **đánh giá chủ quan** (trải nghiệm trên màn hình) và **các vấn đề chưa được xác minh** (yêu cầu xác minh người dùng cuối cùng hoặc chưa được kiểm tra).
 
-### 恋人视角：街头随拍（2026-12-03）
+### Góc nhìn người yêu: quay đường phố (2026-12-03)
 
-- 任务：24 岁中国女生，白色 T 恤、浅蓝牛仔裤，夏日傍晚普通街道，男友第一人称手机 POV，女生回头自然笑；生活真实感优先。
-- Natural Skin 版：media file (not included in this release)，720×1280，24fps，10.00s，MD5 `[hash removed]`。实际核验：表演弧线达成（背影→转身→大笑），Natural Skin 可见毛孔、轻微泛红，无塑料感；街道极真实。**用户明确否定 Natural Skin，不符合其个人审美**，要求切换 Clean Skin。此为长期 Clean Skin 偏好的直接来源：此后所有人像创作默认 Clean Skin，禁止主动推荐或自动切换 Natural Skin。
-- Clean Skin 版：media file (not included in this release)，720×1280，24fps，10.00s，MD5 `[hash removed]`。实际核验：Clean Skin 达成（干净、光滑、细腻、均匀、无可见瑕疵、无塑料感），表演弧线达成，结尾 9.5 秒闭眼为大笑本身的眯眼，非持续闭眼缺陷。
-- 重要教训：**两个版本是不同女性**（不同面孔、不同街道），文生视频无参考图时一致性仅限单条内；同一人物多版本须先做人物母版再走图生视频。**重复文件交付问题**：用户两次重复发送相同确认消息，助理均未重新生成，重新交付已生成视频并注明重复；相同确认不得视为新的生成授权。
+- Nhiệm vụ: Cô gái Trung Quốc 24 tuổi, áo phông trắng, quần jean xanh nhạt, trên con phố bình thường vào buổi tối mùa hè, bạn trai first-person điện thoại di động POV, cô gái nhìn lại và mỉm cười tự nhiên; thực tế cuộc sống được ưu tiên.
+- Phiên bản Natural Skin: file media (không có trong bản phát hành này), 720×1280, 24fps, 10,00s, MD5 `[hash removed]`. Xác minh thực chiến: đạt cung diễn xuất (lưng → xoay → cười), Natural Skin lỗ chân lông lộ rõ, hơi đỏ, không có texture da nhựa; đường phố cực kỳ chân thực. **Người dùng đã từ chối rõ ràng Natural Skin, điều này không phù hợp với thẩm mỹ cá nhân của người dùng** và yêu cầu chuyển sang Clean Skin. Đây là nguồn trực tiếp của tùy chọn dài hạn Clean Skin: từ nay trở đi, tất cả tác phẩm chân dung sẽ mặc định là Clean Skin và chủ động đề xuất hoặc tự động chuyển sang Natural Skin đều bị cấm.
+- Phiên bản Clean Skin: file media (không có trong bản phát hành này), 720×1280, 24fps, 10,00s, MD5 `[hash removed]`. Xác minh thực chiến: đạt được Clean Skin (sạch, mịn, tinh tế, đều, không có khuyết điểm nhìn thấy được, không có texture da nhựa), đạt được vòng cung diễn xuất, thời gian nhắm mắt 9,5 giây ở cuối là bản thân mắt nheo lại khi cười lớn chứ không phải lỗi nhắm mắt liên tục.
+- Bài học quan trọng: **Hai phiên bản là những người phụ nữ khác nhau** (khuôn mặt khác nhau, đường phố khác nhau). text-to-video Khi không có ảnh tham khảo, tính nhất quán bị giới hạn ở một video đơn; nhiều phiên bản của cùng một nhân vật trước tiên phải tạo một nhân vật chính trước khi tiếp tục image-to-video. **Sự cố gửi file trùng lặp**: Người dùng liên tục gửi cùng một thông báo xác nhận hai lần và trợ lý không tạo lại thông báo đó. Video đã tạo được giao lại và bị đánh dấu là trùng lặp; cùng một xác nhận sẽ không được coi là ủy quyền tạo mới.
 
-### EXP-LIFE-003：早餐铺（2026-12-03）
+### EXP-LIFE-003: Quán ăn sáng (2026-12-03)
 
-- 任务：夏日清晨 7 点，老居民街传统早餐铺，50 岁左右老板娘开竹蒸笼，热气升起露出新鲜包子；等候顾客、偶尔骑车人；手机随拍、近距离手持。
-- 成片：media file (not included in this release)，720×1280，24fps，10.00s，MD5 `[hash removed]`。
-- 实际核验：手部与蒸笼接触自然；蒸汽上升、扩散符合物理（偏淡）；包子形态与食物质感真实；背景顾客与路人自然；中国街头生活气息强；手机随手拍质感达成。
-- **年龄偏差**：老板娘看起来比“50 岁左右”更老，更像 60 岁上下（灰白头发、皱纹）；面部有可见老年斑样小黑点，按“保留符合年龄的自然面部特征”合理，按严格 Clean Skin“干净无瑕疵”标准则不算完全干净。两点均已如实报告，交用户判断。教训：年龄感偏差是生活纪实的常见风险，验收须明确记录。
-- **中文文字生成局限**：招牌文字部分乱码（大红横幅文字扭曲、重复笔画，价目表个别乱码），为常见 AI 中文文字问题，验收须单列。
-- 未验证事项：动态平滑度与手持晃动自然度、原生音频（顾客交谈声、街道环境声、餐具碰撞声、无背景音乐），须用户终验；用户 verdict 尚未给出。
+- Nhiệm vụ: Vào lúc 7 giờ sáng mùa hè, tại một quán ăn sáng truyền thống trong một khu dân cư cũ, bà chủ khoảng 50 tuổi mở một chiếc nồi hấp bằng tre, hơi nóng bốc lên để lộ ra những chiếc bánh tươi; chờ đợi khách hàng và người đi xe đạp thỉnh thoảng; quay cận cảnh cầm tay bằng điện thoại ở cự ly gần.
+- Video thành phẩm: file media (không có trong bản phát hành này), 720×1280, 24fps, 10.00s, MD5 `[hash removed]`.
+- Xác minh thực chiến: Tay và nồi hấp tiếp xúc tự nhiên; hơi nước bốc lên và lan truyền theo quy luật vật lý tự nhiên; hình dạng bánh mì và kết cấu thực phẩm giống như thật; khách hàng nền và người qua đường là tự nhiên; không khí cuộc sống đường phố Trung Quốc rất sôi động; kết cấu của điện thoại di động đã đạt được.
+- **Độ lệch tuổi**: Bà chủ trông già hơn "khoảng 50 tuổi", giống 60 tuổi hơn (tóc bạc, nếp nhăn); trên mặt có những đốm đen nhỏ giống như vết đồi mồi, điều này là hợp lý theo tiêu chí "bảo tồn các đặc điểm tự nhiên trên khuôn mặt phù hợp với độ tuổi", nhưng không hoàn toàn sạch theo tiêu chuẩn nghiêm ngặt Clean Skin "sạch và không tì vết". Cả hai điểm đều đã được báo cáo trung thực và tùy theo đánh giá của người dùng. Bài học: Sự thiên vị về tuổi tác là rủi ro thường gặp trong tài liệu đời sống và Việc nghiệm thu phải được ghi lại rõ ràng.
+- **Hạn chế khi tạo chữ trong hình**: Một số văn bản trên bảng hiệu bị crop (chữ trên biểu ngữ lớn màu đỏ bị méo và lặp đi lặp lại, một số bảng giá bị crop). Đây là vấn đề phổ biến khi AI tạo chữ trong hình và Việc nghiệm thu phải ở các cột riêng biệt.
+- Các mục chưa được xác minh: Độ mượt mà và tự nhiên khi handheld, âm thanh gốc (cuộc trò chuyện của khách hàng, âm thanh môi trường đường phố, âm thanh va chạm giữa bát đĩa, không có nhạc nền) phải được người dùng xác minh cuối cùng; phán quyết của người dùng vẫn chưa được đưa ra.
 
-### EXP-LIFE-004：父女散步（2026-12-03）
+### EXP-LIFE-004: Hai cha con đi dạo (2026-12-03)
 
-- 任务：夏日傍晚，35 岁左右中国父亲牵 3 岁女儿的手在普通居民小区散步；女儿浅黄色小裙子，蹦蹦跳跳，仰头看爸爸，爸爸低头自然微笑；妈妈手机从身后侧方随手记录。
-- 成片：media file (not included in this release)，720×1280，24fps，10.00s，MD5 `[hash removed]`；交付文件 `EXP-LIFE-004-Family-Walk.mp4`（MD5 一致）。
-- 实际核验：牵手全程不断，手部结构正常，无多指、无穿模、无粘连；女儿身高约到父亲膝盖上方，符合 3 岁儿童与成年男性的真实比例；女儿仰头、爸爸低头微笑，视线方向一致，眼神交流达成；双人服装与发型全程一致；手机随手拍质感达成；Clean Skin 通过。
-- **重复文件交付问题**：交付前核实实际文件内容（抽帧确认是父女散步而非此前实验素材），再提供下载入口；文件命名 `EXP-LIFE-004-Family-Walk.mp4`，MD5 与原始生成文件一致。
-- 未验证事项：原生音频（孩子笑声、脚步声、树叶声、小区环境声、无背景音乐），须用户终验；用户 verdict 尚未给出。
+- Nhiệm vụ: Vào một buổi tối mùa hè, một người cha người Trung Quốc 35 tuổi nắm tay cô con gái 3 tuổi đi dạo trong một khu dân cư bình thường; cô con gái nhảy cẫng lên trong bộ váy màu vàng nhạt, ngước nhìn bố cúi đầu mỉm cười tự nhiên; người mẹ dùng điện thoại quay bất chợt từ phía sau.
+- Video thành phẩm: file media (không có trong bản phát hành này), 720×1280, 24fps, 10,00s, MD5 `[hash removed]`; file bàn giao `EXP-LIFE-004-Family-Walk.mp4` (MD5 nhất quán).
+- Xác minh thực chiến: Việc cầm tay liên tục trong suốt quá trình, cấu trúc bàn tay bình thường, không có ngón thừa, không xuyên vật thể, không bị bám dính; chiều cao của con gái cao hơn đầu gối của bố, phù hợp với tỷ lệ thực tế của trẻ 3 tuổi và nam giới trưởng thành; con gái ngẩng đầu lên, người cha cúi đầu mỉm cười, ánh mắt cùng một hướng, đạt được giao tiếp bằng mắt; quần áo và kiểu tóc của cả hai người đều nhất quán trong suốt quá trình; đạt được chất liệu footage đời thường quay bằng điện thoại; Clean Skin đã vượt qua.
+- **Vấn đề bàn giao file trùng lặp**: Xác minh nội dung file thực tế trước khi bàn giao (trích xuất frame xác nhận rằng đó là hai cha con đang đi bộ chứ không phải tài liệu thử nghiệm trước đó), sau đó cung cấp lối vào tải xuống; tên file `EXP-LIFE-004-Family-Walk.mp4`, MD5 phù hợp với file được tạo ban đầu.
+- Các mục chưa được xác minh: Âm thanh gốc (tiếng cười của trẻ em, tiếng bước chân, tiếng lá cây, âm thanh môi trường cộng đồng, không có nhạc nền) yêu cầu xác minh người dùng cuối cùng; phán quyết của người dùng vẫn chưa được đưa ra.
 
-### EXP-LIFE-005：1998 年童年记忆（2026-12-03）
+### EXP-LIFE-005: Ký ức tuổi thơ từ năm 1998 (2026-12-03)
 
-- 任务：1998 年中国北方普通居民大院，夏日傍晚，七八岁孩子弹玻璃球；老式二八自行车、水泥地面、红砖楼、木框窗、晾晒衣物、搪瓷脸盆、乘凉老人、蒲扇；家长家用录像机视角；模拟 1998 年家用录像机质感（非电影胶片效果）；优先 4:3 画幅。
-- 成片：media file (not included in this release)，**1088×816（4:3），24fps，10.00s**，MD5 `[hash removed]`；交付文件 `EXP-LIFE-005-Childhood-1998.mp4`（MD5 一致）。
-- **4:3 画幅成功案例**：模型支持了 4:3 优先选择，实测分辨率 1088×816。**单次成功，不得描述为稳定能力**；后续实验须继续记录画幅支持情况。
-- 实际核验：年代一致性通过（红砖楼、木框窗、二八自行车、搪瓷脸盆、蒲扇、竹椅、九十年代服装）；未见智能手机、现代汽车、共享单车、LED 屏；玻璃球弹射手势与小球自然；家用录像机质感达成（画面略柔和、色彩偏暖偏暗、轻微噪点感，无严重模糊、不过度泛黄、无人工划痕）；孩子们笑容真实，情绪感染力强；Clean Skin 通过。
-- **镜头结构观察**：镜头从孩子们（0–2 秒）缓缓摇向乘凉的老人（6–9.5 秒），玻璃球游戏在 4 秒后基本出画，后半段主角变成老人聊天。按“家长随手记录”可理解为拍摄者自然转移视线，但须在方案中写明摇摄理由与原主体出画情况，不得事后才发现。
-- 未验证事项：玻璃球滚动连续性（静态抽帧无法完全确认）、原生音频（孩子笑声、玻璃球碰撞声、蝉鸣、居民聊天声、无背景音乐），须用户终验；用户 verdict 尚未给出。
+- Nhiệm vụ: Năm 1998, tại một khu dân cư bình thường ở miền bắc Trung Quốc, vào buổi tối mùa hè, những đứa trẻ bảy, tám tuổi tung những bi ve lên; xe đạp 28 in cổ, sàn xi măng, nhà gạch đỏ, cửa sổ khung gỗ, phơi quần áo, chậu rửa tráng men, người già hóng mát, quạt mo cau; góc nhìn của máy ghi hình tại nhà của cha mẹ; mô phỏng chất liệu máy quay video gia đình năm 1998 (không phải hiệu ứng phim nhựa); ưu tiên cho định dạng 4:3.
+- Video thành phẩm: file media (không có trong bản phát hành này), **1088×816 (4:3), 24fps, 10,00s**, MD5 `[hash removed]`; file bàn giao `EXP-LIFE-005-Childhood-1998.mp4` (MD5 nhất quán).
+- **Trường hợp thành công định dạng 4:3**: Model hỗ trợ lựa chọn ưu tiên 4:3 và độ phân giải đo được là 1088×816. **Thành công đơn lẻ không thể coi là khả năng ổn định**; các thí nghiệm tiếp theo phải tiếp tục ghi lại hỗ trợ khung.
+- Xác thực thực tế: đạt tính nhất quán thời đại (nhà gạch đỏ, cửa sổ khung gỗ, xe đạp 28 in, chậu rửa tráng men, quạt mo cau, ghế tre, quần áo thập niên 1990); không có điện thoại thông minh, ô tô hiện đại, xe đạp dùng chung, màn hình LED; cử chỉ bắn bi ve tự nhiên và nhỏ gọn; đạt được kết cấu của máy quay video gia đình (hình ảnh hơi mềm, màu ấm và tối, có tiếng ồn nhẹ, không bị nhòe nghiêm trọng, không bị ố vàng quá mức, không có vết xước nhân tạo); nụ cười của trẻ em là thật và cảm xúc của chúng rất dễ lây lan; Clean Skin đã vượt qua.
+- **Quan sát cấu trúc camera**: Camera lia chậm từ trẻ em (0–2 giây) đến cụ ông đang hóng mát (6–9,5 giây). Trò chơi bi ve về cơ bản bắt đầu sau 4 giây. Ở nửa sau, nhân vật chính trở thành một ông già trò chuyện. Với góc máy gia đình của cha/mẹ có thể hiểu là nhiếp ảnh gia tự nhiên chuyển ánh nhìn, nhưng lý do lia máy và việc chủ thể ban đầu ra khỏi khung phải được nêu trong kế hoạch, không được phát hiện sau khi thực tế.
+- Vấn đề chưa được xác minh: Tính liên tục của bi ve lăn (không thể xác nhận hoàn toàn chỉ bằng frame tĩnh), âm thanh gốc (tiếng cười của trẻ em, tiếng va chạm của bi ve, tiếng ve sầu, tiếng trò chuyện của cư dân, không có nhạc nền), yêu cầu xác minh người dùng cuối cùng; phán quyết của người dùng vẫn chưa được đưa ra.
 
-### 通用教训（四项实验共性）
+### Bài học chung (đặc điểm chung của 4 thí nghiệm)
 
-- **不将单次成功描述为稳定能力**：4:3 画幅、蒸汽物理、牵手连续性均为单次成功，种子不可控，不得宣称为模型稳定能力。
-- **物理交互风险**：手部接触、蒸汽、玻璃球、食物质感是生活纪实的核心难点，验收须逐项检查，不得凭整体观感通过。
-- **中文文字生成局限**：招牌、价目表等中文文字容易乱码，验收须单列，不得忽略。
-- **年龄偏差风险**：生成人物的年龄感可能偏离设定，验收须明确记录设定年龄与观感年龄。
-- **重复文件交付问题**：用户重复发送相同确认时不得重新生成；交付前核实实际文件内容（抽帧确认与本次任务一致），再提供下载入口；实验视频采用唯一编号及场景名称命名。
+- **Đừng mô tả một thành công duy nhất là khả năng ổn định**: Tỷ lệ 4:3, vật lý hơi nước và tính liên tục khi cầm tay đều là những thành công duy nhất. Seed không kiểm soát được và không thể được coi là khả năng ổn định kiểu mẫu.
+- **Rủi ro tương tác vật lý**: Tiếp xúc bằng tay, hơi nước, bi ve và kết cấu thực phẩm là những khó khăn cốt lõi của tài liệu đời sống. Việc nghiệm thu phải được kiểm tra từng mục một và không thể được thông qua dựa trên ấn tượng tổng thể.
+- **Hạn chế khi tạo chữ trong hình**: chữ trong hình như biển hiệu, bảng giá dễ bị crop nên Việc nghiệm thu phải nằm trong một cột duy nhất và không thể bỏ qua.
+- **Rủi ro sai lệch độ tuổi**: Cảm nhận về độ tuổi của các nhân vật được tạo có thể sai lệch so với cài đặt. Việc nghiệm thu phải ghi rõ độ tuổi quy định và độ tuổi cảm nhận.
+- **Vấn đề gửi file trùng lặp**: Người dùng không được phép tạo lại khi gửi cùng một xác nhận nhiều lần; xác minh nội dung file thực tế trước khi bàn giao (trích xuất frame để xác nhận sự phù hợp với nhiệm vụ này), sau đó cung cấp lối vào tải xuống; video thử nghiệm được đặt tên bằng một số và tên cảnh duy nhất.
 
-## §12 质量验收与安全
+## §12 Nghiệm thu chất lượng và an toàn
 
-继承现有生成授权、成本控制及失败停止机制（SKILL.md Operating Rules 第 2、6、7、10、11、12 条）：
+Kế thừa cơ chế ủy quyền tạo, kiểm soát chi phí và dừng sự cố hiện có (SKILL.md Operating Rules Điều 2, 6, 7, 10, 11, 12):
 
-- **未经用户确认不得生成视频**；快捷口令本身不是生成授权，只是调用模块、开始了解需求。
-- **不得自动重试**：一次生成后，无论结果是否理想，不得自动重新生成或额外消耗额度；重新生成须经用户明确确认。
-- **同一问题连续两次失败后重新评估路线**：优先重新评估技术路线，不盲目重复生成；重新评估后仍需生成时，须在方案中写明前两次未改善的事实、本次改变的技术路线、以及本次的验收标准，并经用户明确确认后才生成。
-- **保留原始素材，不删除或覆盖**：不得覆盖、删除或替换用户提供的原始参考图、原始视频文件和已交付的成片；需要新版本时另存新文件。
-- **实验视频采用唯一编号及场景名称命名**：格式 `EXP-LIFE-NNN-<场景英文名>.mp4`（如 `EXP-LIFE-004-Family-Walk.mp4`）；交付前核实实际文件内容（抽帧确认与本次任务一致），再提供下载入口。
-- **区分三类验收**：抽帧验收（静态帧可见的项目：人物、服装、场景、肤质、时代一致性、手部结构）、连续动态验收（抽帧无法确认的项目：步伐协调、蒸汽/水流动态、镜头运动自然度、玻璃球滚动连续性）、音频验收（抽帧无法确认：环境声、笑声、脚步声、有无背景音乐）；动态与音频项目须标注待验收，交用户终验，不得编造。
-- 生活纪实验收项目（按任务选择适用项）：核心生活事件是否成立；自然行为与物理交互（步态、手部接触、人与物体、食物、蒸汽、水流）；环境真实性与时代一致性；纪实摄影质感（手持、曝光、构图）；年代影像质感（画幅、色彩、噪点类型）；情绪感染力；Clean Skin 肤质审美符合度；有无明显现代物品（时代场景）；原生音频是否符合要求。
-- 验收结论区分实际核验、主观评价和未验证事项；不编造评分；不将视觉美感抵消核心指令执行失败。
+- **Không được phép tạo video nếu không có xác nhận của người dùng**; Bản thân Câu lệnh nhanh không tạo ra ủy quyền, nó chỉ gọi module và bắt đầu hiểu nhu cầu.
+- **Không tự động thử lại**: Sau một lần tạo, dù kết quả có lý tưởng hay không cũng không được phép tự động tái tạo hoặc tiêu tốn hạn mức bổ sung; việc tái tạo phải được người dùng xác nhận rõ ràng.
+- **Đánh giá lại lộ trình sau hai lần thất bại liên tiếp cho cùng một vấn đề**: Ưu tiên đánh giá lại lộ trình kỹ thuật và không tạo lại một cách mù quáng; nếu nó vẫn cần được tạo ra sau khi đánh giá lại thì thực tế là nó chưa được cải thiện trong hai lần trước, lộ trình kỹ thuật lần này đã thay đổi và tiêu chí chấp nhận phải được ghi trong kế hoạch và phải được người dùng xác nhận rõ ràng trước khi nó được tạo.
+- **Giữ nguyên tài liệu gốc, không xóa hoặc ghi đè**: Không được ghi đè, xóa hoặc thay thế các ảnh tham khảo gốc, file video gốc và file đã giao do người dùng cung cấp; lưu các file mới khi cần một phiên bản mới.
+- **Video thử nghiệm được đặt tên bằng số và tên cảnh duy nhất**: định dạng `EXP-LIFE-NNN-<scene-name-english>.mp4` (chẳng hạn như `EXP-LIFE-004-Family-Walk.mp4`); xác minh nội dung file thực tế trước khi bàn giao (trích xuất frame để xác nhận rằng nó phù hợp với nhiệm vụ này), sau đó cung cấp lối vào tải xuống.
+- **Chia thành ba loại chấp nhận**: nghiệm thu frame (các mục hiển thị trong khung tĩnh: nhân vật, quần áo, cảnh, chất da, tính nhất quán thời đại, cấu trúc bàn tay), nghiệm thu chuyển động liên tục (các mục không thể xác nhận trong khung: phối hợp nhịp độ, động lực của hơi nước/dòng nước, độ tự nhiên của camera movement, tính liên tục khi bi ve lăn), nghiệm thu âm thanh (không thể xác nhận khung hình: âm thanh môi trường, tiếng cười, tiếng bước chân, sự hiện diện hay vắng mặt của nhạc nền); các mục động và âm thanh phải được đánh dấu để nghiệm thu và gửi cho người dùng để kiểm tra lần cuối và không được chế tạo.
+- Các hạng mục nghiệm thu tài liệu đời sống (chọn các hạng mục áp dụng theo nhiệm vụ): Các sự kiện cốt lõi trong cuộc đời có được thiết lập hay không; hành vi tự nhiên và tương tác vật lý (dáng đi, tiếp xúc bằng tay, con người và đồ vật, thức ăn, hơi nước, dòng nước); tính xác thực của môi trường và tính nhất quán của thời đại; kết cấu quay tài liệu (cầm tay, phơi sáng, bố cục); chất liệu hình ảnh thời đại (khung, màu sắc, loại nhiễu); sự hấp dẫn về mặt cảm xúc; tuân thủ thẩm mỹ chất da Clean Skin; liệu có những đồ vật hiện đại rõ ràng hay không (cảnh thời đại); liệu âm thanh gốc có đáp ứng yêu cầu hay không.
+- Kết luận nghiệm thu phân biệt giữa xác minh thực chiến, đánh giá chủ quan và vấn đề chưa được xác minh; không bịa điểm; không sử dụng vẻ đẹp trực quan để bù đắp những lỗi thực hiện lệnh cốt lõi.
 
-## §13 与其他模块的调用关系
+## §13 Quan hệ gọi với các module khác
 
-- **主模块选择**：以生活事件、日常场景、家庭互动、时代记忆为核心时，主模块为生活纪实大师；以单人特写、面部表演、肤质为核心时，主模块为人像大师；以自然环境、地貌、航拍为核心时，主模块为风景大师；以多镜头叙事、分镜规划、运镜设计为核心时，主模块为运镜大师。
-- **继承与辅助**：生活纪实任务中，人物表演继承人像大师 V1.5（Level 2 Natural Performance 优先，Level 1/3 按场景选择）；纪实摄影与运镜继承运镜大师 V1.0（景别、运镜、风险分级）；环境表现可调用风景大师 V1.1 作为辅助（真实地点还原、自然光线、空间表现）；多镜头生活纪实可调用运镜大师的分镜引擎规划，但须说明单次生成约 10 秒，不得将分镜规划冒充一次性长视频生成能力。
-- **不允许模块规则直接冲突**：生活纪实的手持、跟拍、观察式摇摄与人像模块的固定机位、最小动作可能冲突时，以主模块的摄影规则为准，并在方案中说明；生活纪实的 Clean Skin 默认与人像模块的三肤质模式不冲突（人像模块默认亦为 Clean Skin，Natural Skin 与 Luxury Beauty 仅在用户明确要求时使用）；生活纪实的年代影像质感（模拟磁带噪点）与人像模块“默认不添加电影颗粒”不冲突（模拟磁带噪点不是电影颗粒，且须由用户明确要求或按第 7 节年代规则执行）。
-- **验收体系**：生活纪实按本模块第 12 节验收（抽帧/动态/音频三类区分），不混用人像、风景、运镜的 100 分体系；同时涉及多模块时分别验收、分别记录；人像表演与肤质部分可引用人像模块的验收标准，但不得将人像 100 分体系直接套用于生活纪实整体。
-- **未经用户明确授权，不修改已冻结模块的核心规则**：人像 V1.5 暂不冻结、等待实战验证；风景 V1.1 阶段性可用、暂时冻结；运镜 V1.0 尚未经过正式实战验证。解冻须由用户明确授权，且仅在出现明确且具有改进价值的问题时考虑针对性升级；今后以实际创作为主。
+- **Lựa chọn module chính**: Khi trọng tâm là các sự kiện trong cuộc sống, cảnh đời thường, sự tương tác trong gia đình và ký ức của thời đại, module chính là bậc thầy về tài liệu đời sống; khi trọng tâm là cận cảnh nhân vật, diễn xuất và chất da, module chính là module chân dung; khi tập trung vào môi trường tự nhiên, địa hình và quay flycam, module chính là module phong cảnh; khi tập trung vào tường thuật nhiều cảnh, lập kế hoạch phân cảnh và thiết kế camera movement, module chính là bậc thầy camera movement.
+- **Kế thừa và hỗ trợ**: Trong tác vụ tài liệu đời sống, nhân vật diễn xuất kế thừa Bậc thầy chân dung V1.5 (Level 2 Natural Performance được ưu tiên, Level 1/3 được chọn tùy theo cảnh); quay tài liệu và camera movement kế thừa Bậc thầy camera movement V1.0 (phong cảnh, camera movement, phân loại rủi ro); khả năng thể hiện môi trường có thể gọi Bậc thầy phong cảnh V1.1 là một công cụ hỗ trợ (tái hiện địa điểm thật, ánh sáng tự nhiên, biểu hiện không gian); Tài liệu đời sống nhiều cảnh quay có thể sử dụng công cụ lập kế hoạch storyboard của bậc thầy camera movement, nhưng phải nói rõ rằng một lần tạo duy nhất có thời lượng khoảng 10 giây và việc lập kế hoạch storyboard không được coi là khả năng tạo video dài một lần.
+- **Không được phép xung đột trực tiếp với các quy tắc module**: Khi handheld, tracking shot và quay phim quan sát tài liệu đời sống có thể xung đột với máy quay cố định và các chuyển động tối thiểu của module chân dung, thì các quy tắc quay của module chính sẽ được áp dụng và được giải thích trong kế hoạch; theo mặc định, Clean Skin tài liệu đời sống không xung đột với ba chế độ chất da của module chân dung (module chân dung cũng mặc định là Clean Skin, Natural Skin và Luxury Beauty chỉ được sử dụng khi người dùng yêu cầu rõ ràng); chất liệu hình ảnh thời đại của tài liệu đời sống (nhiễu băng analog) không xung đột với module chân dung "film grain không được thêm theo mặc định" (nhiễu băng analog không phải là film grain và phải được người dùng yêu cầu rõ ràng hoặc thực hiện theo quy định về độ tuổi trong Phần 7).
+- **Hệ thống nghiệm thu**: Tài liệu đời sống được nghiệm thu theo Mục 12 của module này (ba loại: trích xuất frame/động/âm thanh) và không trộn lẫn hệ thống 100 điểm cho ảnh chân dung, phong cảnh và camera movement; khi có nhiều module tham gia cùng lúc thì được chấp nhận và ghi riêng; Tiêu chuẩn nghiệm thu của module chân dung có thể được trích dẫn cho các phần chân dung diễn xuất và chất da, nhưng hệ thống 100 điểm cho ảnh chân dung không được áp dụng trực tiếp cho toàn bộ video tài liệu cuộc đời.
+- **Các quy tắc cốt lõi của module bị đóng băng sẽ không được sửa đổi nếu không có sự cho phép rõ ràng từ người dùng**: Portrait V1.5 hiện không bị đóng băng và đang chờ xác minh thực chiến; phong cảnh V1.1 có sẵn theo từng giai đoạn và tạm thời bị đóng băng; module camera movement V1.0 vẫn chưa được kiểm chứng chính thức trong thực chiến. Việc giải phóng phải được người dùng cho phép rõ ràng và các nâng cấp có mục tiêu sẽ chỉ được xem xét khi phát sinh các vấn đề rõ ràng và đáng cải thiện; trong tương lai, việc sáng tạo thực tế sẽ là trọng tâm chính.
 
-## §14 状态与待验证事项
+## §14 Tình trạng và vấn đề cần xác minh
 
-- V1.0 初步实战验证通过（EXP-LIFE-006，2026-12-03），暂不冻结，不宣称全部能力已经稳定。本模块为纯文本开发，不得宣称已经提升实际视频生成质量。
-- V2.4 继承：本模块核心逻辑不变，仅通过通用执行机制继承人像大师 V1.5 的情绪真实性能力与提示词完整性检查，见第 16 节；验收仍按本模块第 12 节执行，不混用人像 100 分体系。
-- 四项前置实验（恋人视角街头随拍、EXP-LIFE-003、EXP-LIFE-004、EXP-LIFE-005）均在模块开发前以人像大师 V1.4 执行，是经验来源，不是本模块自身的正式验证；实验记录保留在原执行记录中，未修改。
-- 待验证事项：六大创作模式在本模块下的实际生成效果（仅恋人视角完成一次正式实战，其余五种模式尚未实战验证）；多人物场景的一致性与手部接触稳定性；蒸汽、食物、水流等物理交互的重复稳定性；4:3 画幅的重复支持情况；原生音频的实际生成能力（未验证，不得承诺；EXP-LIFE-006 的音频及连续动态尚未完成独立验收）；时代一致性的重复通过率；中文文字乱码的改善情况（EXP-LIFE-006 本次招牌清晰可读，单次结果，不得推广为文字能力已改善）。
+- V1.0 đã vượt qua quá trình xác minh thực chiến sơ bộ (EXP-LIFE-006, 2026-12-03). Hiện tại nó không bị đóng băng và không khẳng định rằng mọi khả năng đã được ổn định. Module này hoàn toàn dựa trên văn bản và có thể không khẳng định là đã cải thiện chất lượng tạo video thực tế.
+- Kế thừa V2.4: Logic cốt lõi của module này không thay đổi. Nó chỉ kế thừa khả năng chân thực về mặt cảm xúc và khả năng kiểm tra tính đầy đủ của prompt của Bậc thầy chân dung V1.5 thông qua cơ chế thực thi chung, xem Phần 16; Việc nghiệm thu vẫn được thực hiện theo Mục 12 của module này và hệ thống 100 điểm chân dung không bị trộn lẫn.
+- Bốn thử nghiệm trước (Quay đường phố từ góc nhìn người yêu, EXP-LIFE-003, EXP-LIFE-004, EXP-LIFE-005) đều được thực hiện bằng Bậc thầy chân dung V1.4 trước khi phát triển module. Chúng là nguồn kinh nghiệm và không phải là sự xác minh chính thức của module; các bản ghi thử nghiệm được giữ lại trong các bản ghi thực thi ban đầu và chưa được sửa đổi.
+- Mục cần được xác minh: Hiệu ứng tạo thực tế của sáu chế độ sáng tạo trong module này (chỉ góc nhìn người yêu đã hoàn thành một lần xác minh thực chiến chính thức, năm chế độ còn lại chưa được xác minh trong thực chiến); tính nhất quán của các cảnh nhiều nhân vật và sự ổn định khi tiếp xúc bằng tay; tính lặp lại của các tương tác vật lý như hơi nước, thức ăn, dòng nước, v.v.; sự hỗ trợ lặp lại của tỷ lệ 4:3; khả năng tạo thực tế của âm thanh gốc (chưa được xác minh, không có cam kết; EXP-LIFE-006 Âm thanh và động lực liên tục vẫn chưa hoàn thành quá trình nghiệm thu độc lập); tỷ lệ đạt lặp lại của tính nhất quán thời đại; khả năng cải thiện chữ trong hình bị crop (EXP-LIFE-006 Biển hiệu có thể đọc được rõ ràng, một kết quả duy nhất và sẽ không được quảng cáo là khả năng văn bản được cải thiện).
 
-## §15 初步实战验证记录（EXP-LIFE-006，2026-12-03）
+## §15 Biên bản xác minh sơ bộ thực chiến (EXP-LIFE-006, 2026-12-03)
 
-- 任务：初恋雨夜，夏日傍晚小雨，24 岁中国女生与男朋友共撑一把伞走在普通街道，女生偶尔转头看向男友、自然开心笑；男友第一人称手机随拍；街边店铺暖光、湿润路面倒映灯光。模式：恋人视角。技术路线：文生视频，一次生成，无自动重试。
-- 成片：media file (not included in this release)，10.00 秒，9:16，720×1280，24fps，7,523,098 字节，MD5 `[hash removed]`；交付文件 `EXP-LIFE-006-First-Love-Rain.mp4`（MD5 一致）。
-- 抽帧验收（0、2、4、6、8、9.5 秒）：初恋情绪、Clean Skin 肤质、转头对视微笑连贯性、第一人称手机摄影真实性、共伞物理合理性、雨滴与湿路面灯光、人物一致性与生活气息共七项通过；原生音频抽帧无法确认，待用户终验。
-- 用户验收结论：**正式确认画面验收通过，综合主观评分 95/100**；用户已独立核对视频规格、MD5 及六个关键抽帧；音频及连续动态尚未完成独立验收。
-- 结论：V1.0 标记为初步实战验证通过，暂不冻结，不宣称全部能力已经稳定。完整记录见 实验记录（未包含在本发布包中）。
+- Nhiệm vụ: Đó là một đêm mưa của mối tình đầu, một cơn mưa nhẹ trong buổi tối mùa hè, một cô gái Trung Quốc 24 tuổi cùng bạn trai chung một chiếc ô đi trên một con phố bình thường. Cô gái thỉnh thoảng quay lại nhìn bạn trai, mỉm cười vui vẻ tự nhiên; bạn trai first-person quay bằng điện thoại di động; ánh sáng ấm áp của những hàng quán ven đường và ánh đèn phản chiếu trên con đường ướt. Chế độ: Góc nhìn người yêu. Lộ trình kỹ thuật: text-to-video, được tạo một lần, không tự động thử lại.
+- Video thành phẩm: file media (không có trong bản phát hành này), 10,00 giây, 9:16, 720×1280, 24fps, 7.523.098 byte, MD5 `[hash removed]`; file bàn giao `EXP-LIFE-006-First-Love-Rain.mp4` (MD5 nhất quán).
+- Nghiệm thu frame (0, 2, 4, 6, 8, 9,5 giây): Tổng cộng bảy hạng mục đạt: cảm xúc mối tình đầu, Clean Skin chất da, quay đầu mỉm cười, tính chân thực của footage first-person quay bằng điện thoại, tính hợp lý vật lý của việc dùng chung ô, hạt mưa và ánh đèn đường ướt, tính nhất quán của các nhân vật và hơi thở của cuộc sống; Không thể xác nhận việc trích xuất frame âm thanh gốc và đang chờ người dùng xác minh lần cuối.
+- Kết luận nghiệm thu của người dùng: **Chính thức xác nhận rằng Việc nghiệm thu màn hình đã được thông qua, với điểm chủ quan toàn diện là 95/100**; người dùng đã kiểm tra độc lập các thông số kỹ thuật của video, MD5 và sáu khung hình chính; âm thanh và động lực liên tục vẫn chưa hoàn thành sự chấp nhận độc lập.
+- Kết luận: V1.0 được đánh dấu là đã vượt qua xác minh thực chiến sơ bộ và không bị đóng băng trong thời điểm hiện tại. Nó không cho rằng tất cả các khả năng đã được ổn định. Để có bản ghi đầy đủ, hãy xem Bản ghi thử nghiệm (không có trong gói phát hành này).
 
-## §16 情绪真实性与提示词完整性检查的继承（V2.4 新增）
+## §16 Kế thừa tính chân thực cảm xúc và kiểm tra tính đầy đủ của prompt (mới trong V2.4)
 
-- 本模块核心逻辑不变（六大创作模式、Life Decision Engine、自然行为与物理交互、环境真实性、纪实摄影、年代影像、环境原声、Clean Skin 审美、提示词效率、质量验收与安全均未修改）；仅通过通用执行机制继承人像大师 V1.5 第 21 节中适用于生活场景的能力，不重复建设，不修改人像模块的核心规则。
-- 继承的适用能力：
-  - **情绪动机（第 21.1 节）**：生活事件本身即是动机来源（一次告别、一顿早餐、一次散步）；动机来自人物关系与事件因果，不靠夸张表演或配乐催泪。
-  - **情绪强度（第 21.2 节）**：按生活事件的真实分量选择强度；克制不等于面无表情，真实不等于必须克制。
-  - **注意力变化（第 21.3 节）**：人物视线与注意对象（恋人、孩子、食物、街景）须有合理关系；**恋人视角模式须在提示词中明确写出镜头即男友视点且男友完全不入镜**（EXP-EMOTION-003/003B 的教训），弱表述无效。
-  - **情绪生命周期（第 21.4 节）**：生活事件的情绪按产生、发展、峰值、消退、余韵设计；不强制每个生活镜头都有完整弧线，不为展示微表情而制造表演。
-  - **肤质时序一致性（第 21.5 节）**：全部人物适用；保持参考图原始肤质及人物身份，不凭空增加雀斑、红点、痘痘、色素沉着或人工皮肤瑕疵；允许自然潮红与真实皮肤纹理。
-  - **提示词完整性检查（第 21.6 节）**：生成前按 `references/prompt-template.md` 的核对清单逐项核实，尤其核对第一人称视角约束、肤质约束、时代一致性约束是否真正写入提示词。
-- 验收仍按本模块第 12 节执行（抽帧/动态/音频三类区分），不混用人像 100 分体系；人像表演与肤质部分可引用人像模块的验收标准。
+- Logic cốt lõi của module này không thay đổi (sáu chế độ sáng tạo chính, Life Decision Engine, hành vi tự nhiên và tương tác vật lý, tính chân thực của môi trường, quay tài liệu, hình ảnh thời đại, âm thanh gốc của môi trường, thẩm mỹ Clean Skin, hiệu quả prompt, nghiệm thu chất lượng và an toàn chưa được sửa đổi); chỉ những khả năng áp dụng cho các cảnh đời sống trong Phần 21 của Bậc thầy chân dung V1.5 mới được kế thừa thông qua cơ chế thực thi chung và không có sự trùng lặp về cấu trúc cũng như không sửa đổi các quy tắc cốt lõi của module chân dung.
+- Kế thừa khả năng áp dụng:
+ - **Động lực cảm xúc (Phần 21.1)**: Bản thân sự kiện trong đời là nguồn gốc của động lực (chia tay, ăn sáng, đi dạo); động lực đến từ mối quan hệ giữa các nhân vật và nhân quả của sự kiện, chứ không dựa vào cường điệu diễn xuất hay âm nhạc giật gân.
+ - **Cường độ cảm xúc (Phần 21.2)**: Chọn cường độ dựa trên sức nặng thực sự của các sự kiện trong cuộc sống; kiềm chế không có nghĩa là vô cảm, và tính xác thực không có nghĩa là cần phải kiềm chế.
+ - **Thay đổi về sự chú ý (Mục 21.3)**: Phải có mối quan hệ hợp lý giữa tầm nhìn của nhân vật và đối tượng chú ý (người yêu, trẻ em, đồ ăn, khung cảnh đường phố); **Chế độ góc nhìn người yêu phải nêu rõ trong prompt rằng camera là góc nhìn của bạn trai và bạn trai hoàn toàn không có trong khung hình** (bài học từ EXP-EMOTION-003/003B). Tuyên bố yếu là không hợp lệ.
+ - **Vòng đời cảm xúc (Phần 21.4)**: Cảm xúc của các sự kiện trong cuộc đời được thiết kế theo sự sinh ra, phát triển, đỉnh cao, lắng đọng và dư vị; không bắt buộc mỗi cảnh quay phải có một vòng cung hoàn chỉnh và nó không được tạo ra để thể hiện những biểu cảm vi mô diễn xuất.
+ - **Tính nhất quán chất da theo thời gian (Mục 21.5)**: Áp dụng cho tất cả nhân vật; duy trì ảnh tham khảo chất da ban đầu và nhận dạng nhân vật, đồng thời không tự ý thêm tàn nhang, đốm đỏ, mụn trứng cá, nám hoặc các khuyết điểm trên da nhân tạo; cho phép đỏ ửng tự nhiên và chất da thật.
+ - **Kiểm tra tính đầy đủ của prompt (Phần 21.6)**: Xác minh từng mục theo danh sách kiểm tra `references/prompt-template.md` trước khi tạo, đặc biệt kiểm tra xem các ràng buộc first-person POV, ràng buộc chất da và ràng buộc nhất quán thời đại có thực sự được ghi vào các prompt hay không.
+- Việc nghiệm thu vẫn thực hiện theo Mục 12 của module này (ba loại trích khung/động/âm thanh) và hệ thống 100 điểm cho ảnh chân dung không trộn lẫn; tiêu chí chấp nhận của module chân dung có thể được trích dẫn cho các phần diễn xuất chân dung và chất da.
