@@ -351,7 +351,7 @@ Tình trạng bằng chứng được nêu trung thực: 4 thí nghiệm đều 
 
 ### 21.2 Emotional Intensity — cường độ cảm xúc
 
-- Lựa chọn thích ứng cường độ cảm xúc theo nhu cầu và kịch bản của người dùng: bình tĩnh, mỉm cười, cười tự nhiên, buồn bã, v.v.; cường độ được chỉ định trong kế hoạch và tạm thời không được sử dụng trong các prompt.
+- Lựa chọn thích ứng cường độ cảm xúc theo nhu cầu và kịch bản của người dùng: bình tĩnh, mỉm cười, cười tự nhiên, buồn bã, v.v.; cường độ phải được ghi rõ trong kế hoạch và đưa đúng vào prompt, không để prompt tự ứng biến ngoài cường độ đã chọn.
 - **Kiềm chế không có nghĩa là vô cảm, và tính chân thực không có nghĩa là phải kiềm chế.** Trong những cảnh bị kiềm chế, sau khi bình tĩnh lại, mắt vẫn phải giữ lại dư vị cảm xúc mờ nhạt (EXP-EMOTION-004: 9,5 giây để lấy lại bình tĩnh nhưng vẫn còn dư vị u sầu, chấp nhận đã qua); trong các cảnh thực, được phép cười tự nhiên, lộ răng và nheo mắt (EXP-EMOTION-003B: tiếng cười tối đa là 4~7 giây, chấp nhận đã qua).
 - Không áp dụng lại các hạn chế cơ học chung về lộ răng, nhắm mắt, quay đầu, cau mày, thay đổi biểu cảm; Định nghĩa kiểm soát chặt chẽ của riêng Level 1 (phần 8.1) là yêu cầu cấp độ do người dùng chọn, không phải là hạn chế mặc định và không được khái quát hóa thành quy tắc mặc định cho tất cả các chân dung.
 - Mô tả đồng bộ về cường độ và rủi ro: cường độ càng cao thì nguy cơ lệch danh tính, chất da mất kiểm soát, mất kiểm soát ánh nhìn càng cao. Điều này phải được ghi vào kế hoạch và được nghiệm thu theo Mục 10 và 14.
