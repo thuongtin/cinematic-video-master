@@ -226,7 +226,7 @@ Mỗi phương pháp phải được hiểu theo bảy khía cạnh: định ngh
 - **Các tình huống áp dụng:** Đi bộ, chạy, khám phá, góc nhìn chủ quan trong đối thoại và dòng chảy cuộc sống.
 - **Lệnh tiếng Anh:** `first-person POV, the camera is the character's eyes, natural head movement, hands occasionally visible at the frame edge`. Phải nêu rõ những ràng buộc mạnh mẽ như "người cầm máy tuyệt đối không xuất hiện trong khung hình" hay "chỉ thỉnh thoảng bàn tay hoặc cẳng tay mới được phép xuất hiện ở rìa khung hình". Xem `references/prompt-template.md` POV để biết các biến thể.
 - **Rủi ro khi thực thi mô hình:** Rủi ro cao. Mô hình dễ khiến người xuất hiện trong khung hình, góc nhìn nhảy vọt, vị trí đặt tay sai, phạm vi chuyển động quá lớn gây chóng mặt.
-- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem góc nhìn có luôn nhất quán hay không, người có trong khung hình hay không và bàn tay có xuất hiện theo các ràng buộc hay không; nếu có người trong khung sẽ bị ghi là sai lệch nghiêm trọng.
+- **Cách nghiệm thu:** Trích xuất frame để kiểm tra xem góc nhìn có luôn nhất quán hay không, người sở hữu góc nhìn/người cầm máy có lọt vào khung hình hay không và bàn tay có xuất hiện đúng ràng buộc hay không; nếu người sở hữu góc nhìn/người cầm máy lọt vào khung hình thì ghi là sai lệch nghiêm trọng.
 
 ### 3.13 Drone aerial shot
 
