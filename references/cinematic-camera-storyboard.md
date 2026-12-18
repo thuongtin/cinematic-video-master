@@ -242,7 +242,7 @@ Mỗi phương pháp phải được hiểu theo bảy khía cạnh: định ngh
 
 - Theo mặc định, một cảnh quay 10 giây chỉ sử dụng một camera movement chính. Camera movement phức hợp (kết hợp hai hoặc nhiều camera movement quy mô lớn trong cùng một cảnh quay hoặc thay đổi độ cao, hướng, tiêu cự, góc tilt cùng lúc) là rủi ro cao và lý do cũng như rủi ro phải được nêu trong bước 7 và 8 của Decision Engine và phải được người dùng xác nhận rõ ràng.
 - Ưu tiên sử dụng các mô tả chuyển động vật lý ngắn gọn, rõ ràng và không xung đột cho prompt camera movement để tránh lặp đi lặp lại cùng một hành động; khi dòng thời gian được thay đổi thành một đoạn duy nhất từ 0-10 giây, camera movement sẽ chỉ xuất hiện một lần trong phần Ngôn ngữ camera. Đừng cho rằng việc đơn giản hóa các prompt chắc chắn sẽ cải thiện camera movement, xem module phong cảnh Phần 11.
-- Hướng dẫn camera movement phải được viết bằng phần Ngôn ngữ camera của prompt và phải phù hợp với bối cảnh, chủ thể, ánh sáng. Bạn không chỉ phải viết camera movement trong sơ đồ tiếng Việt mà còn phải bỏ qua camera movement trong các prompt tiếng Anh.
+- Hướng dẫn camera movement phải được viết trong phần Ngôn ngữ camera của prompt và phải phù hợp với cỡ cảnh, chủ thể, ánh sáng. Không được chỉ viết camera movement trong phương án tiếng Việt rồi bỏ sót camera movement trong prompt tiếng Anh.
 - Về Việc nghiệm thu camera movement, xem Phần 10: 20 điểm về độ chính xác khi thực hiện các hướng dẫn camera movement và 15 điểm về tính tự nhiên của camera movement. Các chuyển động thực tế phải được kiểm tra từng mục theo prompt. Không được sử dụng "Trông giống nhau" thay cho nghiệm thu.
 
 ## 4. Camera Decision Engine
